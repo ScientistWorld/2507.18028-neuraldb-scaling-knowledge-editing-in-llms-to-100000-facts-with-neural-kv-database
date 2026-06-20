@@ -26,7 +26,6 @@
 
 ## Remaining
 
-- Package the current core-claim reproduction as the final reusable gym.
 - Larger CounterFact/ZsRE-scale runs remain the natural next extension, but
   the current scaled setting already verifies the paper's core computation.
 
@@ -37,9 +36,6 @@
 - `/home/user/shared/models` is read-only in this session, so the downloaded
   `distilgpt2` cache is kept under `data/downloads/` and can be repopulated by
   `scripts/download.sh`.
-- Audit on 2026-06-20 found no `scoring/scores.json`; the previous submit did
-  not leave logs or results in the workspace. A new compute job is required
-  before any milestone above `none` can be claimed.
 - The first generated scores showed a benchmark construction bug: neighborhood
   prompts used answers identical to the edited target. The dataset has been
   corrected so specificity is a real locality constraint.
