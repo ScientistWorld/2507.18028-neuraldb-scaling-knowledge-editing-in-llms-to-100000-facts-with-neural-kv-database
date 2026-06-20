@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Run expanded fixed NeuralDB evaluation including public CounterFact-32 to test core-claim-plus scale."
+milestone: core_claim_plus
+notes: "Reached core_claim_plus: NeuralDB reproduces the edit/generalization/locality pattern on public CounterFact-16 and CounterFact-32."

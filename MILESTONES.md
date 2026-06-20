@@ -27,4 +27,4 @@
 - The core edit/generalization/locality pattern is now reproduced on an additional public-data setting beyond the minimum.
 
 ## Stop Justification
-- Reproduction reached `core_claim_plus`: the actual NeuralDB algorithm runs end-to-end and supports the central claim on two public CounterFact subsets plus a smoke test.
+- Completed at milestone `core_claim_plus`.

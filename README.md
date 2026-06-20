@@ -12,7 +12,8 @@ current activation matches an edited fact.
 
 This workspace implements the NeuralDB computation directly, evaluates the
 edited model on efficacy, paraphrase generalization, and neighborhood
-specificity, and packages a small runnable benchmark for future agents.
+specificity, and packages public CounterFact-16/32 benchmarks plus a smoke
+test for future agents.
 
 ---
 
@@ -25,9 +26,9 @@ model prefer the new object for prompts about the edited fact.
 
 Success is not just memorizing the edited prompts. The edited model should also
 generalize to paraphrases of the edited prompts and preserve behavior on nearby
-or unrelated facts. In this workspace the minimum benchmark is a small
-CounterFact-style set of landmark/location edits, with original prompts,
-paraphrases, and neighborhood prompts.
+or unrelated facts. In this workspace the main benchmark is a small public
+CounterFact subset, with original prompts, paraphrases, and same-relation
+neighborhood prompts; a hand-authored mini set is retained as a smoke test.
 
 ---
 
@@ -47,8 +48,8 @@ scaling to many edits while preserving unrelated model behavior.
 The paper evaluates on CounterFact and ZsRE with GPT2-XL, GPT-J, and Llama 3,
 using a single target FFN layer and `gamma = 0.65` in the main experiments.
 This reproduction preserves the computational steps and scales resources down
-to `distilgpt2` plus a tracked mini CounterFact-style dataset for the first
-job.
+to `distilgpt2` plus a tracked mini smoke test and a 16-record public
+CounterFact subset.
 
 ---
 
@@ -61,14 +62,17 @@ For the CounterFact-style task it reports:
 
 - `efficacy`: percent of edited prompts where the new target has higher
   conditional log-likelihood than the old target.
-- `generalization`: percent of examples where a majority of paraphrase prompts
-  prefer the new target over the old target.
+- `generalization`: percent of paraphrase prompts that prefer the new target
+  over the old target.
 - `specificity`: percent of neighborhood prompts where the correct neighborhood
   target remains more likely than the edited target.
 
 The evaluator is method-agnostic and does not import `method/`. Candidate
 methods should emit the same `predictions.json` structure as
 `method/run_neuraldb.py`.
+
+The packaged benchmarks are `counterfact_mini`, `counterfact_public_16`, and
+`counterfact_public_32`, all scored with the same three metrics.
 
 ---
 
@@ -166,12 +170,44 @@ methods should emit the same `predictions.json` structure as
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 18m | **GPU**: 0.1h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 05:05] - method_runs
+- Implemented the NeuralDB computation: FFN key extraction, residual optimization, neural KV database construction, and cosine-gated FFN residual injection.
+- A compute job ran the scaled distilgpt2 pipeline end-to-end on the mini benchmark.
+
+### [2026-06-20 05:25] - method_runs
+- Tightened evaluation to recompute metrics from logged log-likelihoods instead of trusting method-provided success flags.
+- Added a converted public CounterFact subset and prepared a fixed-config job to test the core claim on real benchmark prompts.
+
+### [2026-06-20 05:30] - method_runs
+- Job `25c5a86e-28b` failed before computation because script-style Python entrypoints did not include the workspace root on `PYTHONPATH`.
+- Fixed the reusable shell scripts to export the workspace root before running method, baseline, evaluation, and reproduction entrypoints.
+
+### [2026-06-20 05:36] - core_claim
+- Job `ccf28cda-41b` ran NeuralDB end-to-end on the strengthened mini set and public CounterFact-16.
+- On public CounterFact-16, NeuralDB improved efficacy from 37.5 to 75.0 and generalization from 37.5 to 53.125 while keeping specificity close to the pre-edit baseline (58.75 vs 61.25).
+- Added a 32-record public CounterFact target for a next expansion run toward `core_claim_plus`.
+
+### [2026-06-20 05:44] - core_claim_plus
+- Job `adeeafff-913` ran the expanded fixed NeuralDB evaluation on mini, public CounterFact-16, and public CounterFact-32.
+- On public CounterFact-32, NeuralDB improved efficacy from 34.375 to 68.75 and generalization from 29.6875 to 53.125, with specificity 61.25 compared with the pre-edit baseline's 70.625.
+- The core edit/generalization/locality pattern is now reproduced on an additional public-data setting beyond the minimum.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
