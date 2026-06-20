@@ -1,15 +1,17 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The reusable evaluator reads a JSON artifact produced by a candidate method and
+writes `scoring/scores.json`.
 
-## Metrics
+For the CounterFact-style task it reports:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `efficacy`: percent of edited prompts where the new target has higher
+  conditional log-likelihood than the old target.
+- `generalization`: percent of examples where a majority of paraphrase prompts
+  prefer the new target over the old target.
+- `specificity`: percent of neighborhood prompts where the correct neighborhood
+  target remains more likely than the edited target.
 
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The evaluator is method-agnostic and does not import `method/`. Candidate
+methods should emit the same `predictions.json` structure as
+`method/run_neuraldb.py`.

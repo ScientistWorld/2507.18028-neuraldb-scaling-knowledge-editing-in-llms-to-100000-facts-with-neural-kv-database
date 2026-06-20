@@ -1,15 +1,18 @@
 # Paper's Method
 
-How the paper approaches the problem, i.e. the paper's core contributions.
+NeuralDB treats locate-and-edit updates as a key-value retrieval problem inside
+a transformer's feed-forward layer. For each edited fact, it records an FFN key
+activation for the subject and learns a residual vector that, when added to the
+selected FFN layer output, makes the model decode the new object.
 
-## Key Contribution
+At inference, the method compares each current FFN key against the stored keys
+with cosine similarity. If the best similarity exceeds a threshold `gamma`, it
+adds the matched residual to the FFN output; otherwise it returns zero and the
+base model path is unchanged. This gated retrieval is the paper's mechanism for
+scaling to many edits while preserving unrelated model behavior.
 
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The paper evaluates on CounterFact and ZsRE with GPT2-XL, GPT-J, and Llama 3,
+using a single target FFN layer and `gamma = 0.65` in the main experiments.
+This reproduction preserves the computational steps and scales resources down
+to `distilgpt2` plus a tracked mini CounterFact-style dataset for the first
+job.

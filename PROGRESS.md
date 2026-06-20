@@ -2,36 +2,38 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented the NeuralDB algorithm for GPT-2-style causal language models:
+  FFN key extraction, per-edit residual optimization, neural KV database
+  construction, and cosine-gated residual injection.
+- Added a small tracked CounterFact-style benchmark and method-agnostic
+  evaluator for efficacy, generalization, and specificity.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No compute-job scores yet. The first submitted job will run
+  `scripts/reproduce.sh` and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first GPU smoke test.
+- If the method runs, inspect whether NeuralDB improves efficacy without
+  collapsing specificity; tune layer/gamma/residual optimization if needed.
+- Scale beyond the mini benchmark if budget remains.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- No public NeuralDB code release was found in the paper text or quick web
+  search, so the method is implemented from the paper description.
+- `/home/user/shared/models` is read-only in this session, so the downloaded
+  `distilgpt2` cache is kept under `data/downloads/` and can be repopulated by
+  `scripts/download.sh`.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Model scale: the paper reports GPT2-XL, GPT-J 6B, and Llama 3 8B. The first
+  job uses `distilgpt2` so the full algorithm can be smoke-tested cheaply.
+- Data scale: the paper uses CounterFact/ZsRE at thousands of edits. The first
+  job uses a tracked mini CounterFact-style dataset to validate the method
+  before scaling.
+- These are resource/data scale-downs; the implemented computation remains the
+  paper's NeuralDB procedure.
