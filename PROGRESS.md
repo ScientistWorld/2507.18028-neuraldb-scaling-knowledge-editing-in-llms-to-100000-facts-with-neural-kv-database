@@ -27,6 +27,9 @@
 - `/home/user/shared/models` is read-only in this session, so the downloaded
   `distilgpt2` cache is kept under `data/downloads/` and can be repopulated by
   `scripts/download.sh`.
+- Audit on 2026-06-20 found no `scoring/scores.json`; the previous submit did
+  not leave logs or results in the workspace. A new compute job is required
+  before any milestone above `none` can be claimed.
 
 ## Deviations from Paper
 
