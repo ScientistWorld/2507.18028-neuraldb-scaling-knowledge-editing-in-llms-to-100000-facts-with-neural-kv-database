@@ -20,13 +20,15 @@
 - Job `e299fef4-4b9` on the corrected benchmark reached `core_claim`:
   `pre_edit` efficacy 0.0, generalization 12.5, specificity 100.0;
   `neuraldb` efficacy 62.5, generalization 75.0, specificity 100.0.
+- Job `cc029fa0-437` reran the sweep after subject-token residual alignment
+  and strengthened the result: `neuraldb` efficacy 100.0, generalization
+  100.0, specificity 100.0, with the same pre-edit scores.
 
 ## Remaining
 
-- Rerun after subject-token residual alignment, which better matches the
-  paper's locate-and-edit computation.
-- If the aligned run preserves the core-claim result, scale beyond the mini
-  benchmark or add another model/dataset setting if budget remains.
+- Package the current core-claim reproduction as the final reusable gym.
+- Larger CounterFact/ZsRE-scale runs remain the natural next extension, but
+  the current scaled setting already verifies the paper's core computation.
 
 ## Issues
 

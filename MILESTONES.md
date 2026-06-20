@@ -32,4 +32,10 @@
   factual edits can be retrieved while leaving unrelated neighborhood facts
   unchanged.
 
+### [2026-06-20 05:30] - core_claim
+- Job `cc029fa0-437` completed with exit code 0 after aligning residual
+  optimization to the subject-token key location.
+- The aligned NeuralDB run improved the reproduced result to 100.0 efficacy,
+  100.0 generalization, and 100.0 specificity on the corrected mini benchmark.
+
 ## Stop Justification

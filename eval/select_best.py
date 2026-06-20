@@ -37,9 +37,10 @@ def main() -> None:
             shutil.rmtree(best_dir)
         shutil.copytree(best_path.parent, best_dir)
 
+    experiment = best_artifact.get("experiment", "counterfact_mini")
     scores = {
         "experiments": {
-            "counterfact_mini": {
+            experiment: {
                 "results": {
                     "pre_edit": best_base,
                     "neuraldb": best_metrics,

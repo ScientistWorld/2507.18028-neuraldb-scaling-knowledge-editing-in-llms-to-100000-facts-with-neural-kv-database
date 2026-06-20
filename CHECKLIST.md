@@ -7,5 +7,7 @@
 - [x] Add setup, download, run, method, baseline, and reproduce scripts.
 - [x] Add reference scoring metadata and target constraints.
 - [x] Run compute job and inspect reproduced scores.
-- [ ] Iterate if the first job fails or scores are not meaningful.
+- [x] Iterate after the first job exposed an invalid specificity setup.
 - [x] `method_runs` — NeuralDB executes end-to-end without errors.
+- [x] `core_claim` — NeuralDB improves factual edit efficacy and
+  generalization while preserving specificity on the corrected mini benchmark.

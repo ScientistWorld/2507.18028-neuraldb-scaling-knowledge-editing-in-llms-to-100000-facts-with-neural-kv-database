@@ -31,7 +31,8 @@ def main() -> None:
         neuraldb["num_facts"] = float(artifact.get("config", {}).get("num_facts", len(artifact["neuraldb"])))
         results["neuraldb"] = neuraldb
 
-    scores = {"experiments": {"counterfact_mini": {"results": results}}}
+    experiment = artifact.get("experiment", "counterfact_mini")
+    scores = {"experiments": {experiment: {"results": results}}}
     Path(args.scores).write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 
