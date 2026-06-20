@@ -7,8 +7,8 @@ For the CounterFact-style task it reports:
 
 - `efficacy`: percent of edited prompts where the new target has higher
   conditional log-likelihood than the old target.
-- `generalization`: percent of examples where a majority of paraphrase prompts
-  prefer the new target over the old target.
+- `generalization`: percent of paraphrase prompts that prefer the new target
+  over the old target.
 - `specificity`: percent of neighborhood prompts where the correct neighborhood
   target remains more likely than the edited target.
 

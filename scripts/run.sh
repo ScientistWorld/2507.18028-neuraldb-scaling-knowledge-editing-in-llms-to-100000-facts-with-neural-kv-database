@@ -9,25 +9,38 @@ export TRANSFORMERS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 
 rm -rf outputs/sweep_neuraldb_counterfact_mini
-mkdir -p outputs/sweep_neuraldb_counterfact_mini
+rm -rf outputs/neuraldb_counterfact_mini outputs/neuraldb_counterfact_public_16
+rm -f scoring/scores.json
 
-RUN_DIRS=()
-for layer in 2 3 4; do
-  for gamma in 0.65 0.75 0.85; do
-    out="outputs/sweep_neuraldb_counterfact_mini/l${layer}_g${gamma}"
-    python method/run_neuraldb.py \
-      --model-path data/downloads/distilgpt2 \
-      --facts data/neuraldb/counterfact_mini.json \
-      --output-dir "$out" \
-      --limit 8 \
-      --layer "$layer" \
-      --gamma "$gamma" \
-      --steps 60 \
-      --lr 0.08 \
-      --kl-weight 0.05
-    RUN_DIRS+=("$out")
-  done
-done
+python method/run_neuraldb.py \
+  --model-path data/downloads/distilgpt2 \
+  --facts data/neuraldb/counterfact_mini.json \
+  --output-dir outputs/neuraldb_counterfact_mini \
+  --experiment counterfact_mini \
+  --limit 8 \
+  --layer 3 \
+  --gamma 0.65 \
+  --steps 60 \
+  --lr 0.08 \
+  --kl-weight 0.05 \
+  --prefix-count 4
+scripts/evaluate.sh outputs/neuraldb_counterfact_mini/predictions.json
 
-python eval/select_best.py "${RUN_DIRS[@]}" --scores scoring/scores.json --best-dir outputs/neuraldb_counterfact_mini
+python data/prepare_counterfact.py \
+  --input data/downloads/counterfact.json \
+  --output data/neuraldb/counterfact_public_16.json \
+  --limit 16
+python method/run_neuraldb.py \
+  --model-path data/downloads/distilgpt2 \
+  --facts data/neuraldb/counterfact_public_16.json \
+  --output-dir outputs/neuraldb_counterfact_public_16 \
+  --experiment counterfact_public_16 \
+  --limit 16 \
+  --layer 3 \
+  --gamma 0.65 \
+  --steps 80 \
+  --lr 0.08 \
+  --kl-weight 0.05 \
+  --prefix-count 4
+scripts/evaluate.sh outputs/neuraldb_counterfact_public_16/predictions.json
 python validate.py --compare

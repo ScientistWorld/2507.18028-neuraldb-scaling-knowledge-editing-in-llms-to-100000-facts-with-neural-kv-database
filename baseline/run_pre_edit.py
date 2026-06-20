@@ -16,6 +16,7 @@ def main() -> None:
     parser.add_argument("--model-path", default="data/downloads/distilgpt2")
     parser.add_argument("--facts", default="data/neuraldb/counterfact_mini.json")
     parser.add_argument("--output-dir", default="outputs/pre_edit_counterfact_mini")
+    parser.add_argument("--experiment", default="counterfact_mini")
     parser.add_argument("--limit", type=int, default=8)
     args = parser.parse_args()
 
@@ -32,7 +33,7 @@ def main() -> None:
     (output_dir / "predictions.json").write_text(
         json.dumps(
             {
-                "experiment": "counterfact_mini",
+                "experiment": args.experiment,
                 "model": "distilgpt2",
                 "method": "pre_edit",
                 "baseline": scores,

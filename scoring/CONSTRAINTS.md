@@ -5,7 +5,8 @@ they add a clearly named new experiment.
 
 ## Data
 
-Use the prompts and labels in `data/neuraldb/counterfact_mini.json` for
+Use the prompts and labels in `data/neuraldb/counterfact_public_16.json` for
+`counterfact_public_16` and `data/neuraldb/counterfact_mini.json` for
 `counterfact_mini`. Do not improve scores by changing labels, dropping hard
 examples, or evaluating on different prompts.
 
@@ -23,6 +24,7 @@ be recorded as separate experiments.
 
 ## Compliance Checklist
 
+- [ ] Uses `data/neuraldb/counterfact_public_16.json` unchanged for the main public-data score
 - [ ] Uses `data/neuraldb/counterfact_mini.json` unchanged for `counterfact_mini`
 - [ ] Uses the shared artifact schema consumed by `eval/evaluate_neuraldb_outputs.py`
 - [ ] Does not change benchmark labels or omit examples

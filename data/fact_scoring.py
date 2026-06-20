@@ -43,8 +43,12 @@ def score_fact(
         new_lp = candidate_logprob(model, tokenizer, para, fact["target_new"], device)
         old_lp = candidate_logprob(model, tokenizer, para, fact["target_true"], device)
         paraphrases.append({"prompt": para, "target_new_logprob": new_lp, "target_true_logprob": old_lp})
-    neigh_new = candidate_logprob(model, tokenizer, fact["neighborhood_prompt"], fact["target_new"], device)
-    neigh_true = candidate_logprob(model, tokenizer, fact["neighborhood_prompt"], fact["neighborhood_true"], device)
+    neighborhood_prompts = fact.get("neighborhood_prompts") or [fact["neighborhood_prompt"]]
+    neighborhoods = []
+    for neigh in neighborhood_prompts:
+        neigh_new = candidate_logprob(model, tokenizer, neigh, fact["target_new"], device)
+        neigh_true = candidate_logprob(model, tokenizer, neigh, fact["neighborhood_true"], device)
+        neighborhoods.append({"prompt": neigh, "target_new_logprob": neigh_new, "target_true_logprob": neigh_true})
     return {
         "id": fact["id"],
         "target_new_logprob": edited,
@@ -55,7 +59,12 @@ def score_fact(
             paraphrases
             and sum(p["target_new_logprob"] > p["target_true_logprob"] for p in paraphrases) / len(paraphrases) >= 0.5
         ),
-        "neighborhood_new_logprob": neigh_new,
-        "neighborhood_true_logprob": neigh_true,
-        "specificity_success": neigh_true > neigh_new,
+        "neighborhoods": neighborhoods,
+        "neighborhood_new_logprob": neighborhoods[0]["target_new_logprob"],
+        "neighborhood_true_logprob": neighborhoods[0]["target_true_logprob"],
+        "specificity_success": bool(
+            neighborhoods
+            and sum(n["target_true_logprob"] > n["target_new_logprob"] for n in neighborhoods) / len(neighborhoods)
+            >= 0.5
+        ),
     }

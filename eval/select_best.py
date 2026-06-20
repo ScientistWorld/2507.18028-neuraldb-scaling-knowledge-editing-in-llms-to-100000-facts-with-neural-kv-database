@@ -24,8 +24,6 @@ def main() -> None:
         path = Path(run) / "predictions.json"
         artifact = json.loads(path.read_text())
         metrics = aggregate(artifact["neuraldb"])
-        metrics["retrieval_hits"] = float(artifact.get("retrieval_hits", 0))
-        metrics["num_facts"] = float(artifact.get("config", {}).get("num_facts", len(artifact["neuraldb"])))
         base = aggregate(artifact["baseline"])
         candidates.append((score(metrics), path, artifact, base, metrics))
 

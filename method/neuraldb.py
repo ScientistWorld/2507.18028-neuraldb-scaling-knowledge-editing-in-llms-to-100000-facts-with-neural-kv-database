@@ -13,7 +13,7 @@ from data.fact_scoring import tokenize
 class NeuralDBConfig:
     layer: int
     gamma: float = 0.65
-    subject_prefixes: tuple[str, ...] = ("", "This is about ", "Fact: ", "Question: ")
+    subject_prefixes: tuple[str, ...] = ("",)
     residual_steps: int = 35
     residual_lr: float = 0.08
     kl_weight: float = 0.05
@@ -99,6 +99,7 @@ def optimize_residual(
     prompt: str,
     target: str,
     layer: int,
+    prefixes: Iterable[str],
     device: torch.device,
     steps: int,
     lr: float,
@@ -110,31 +111,40 @@ def optimize_residual(
     residual = torch.zeros(d_model, device=device, requires_grad=True)
     opt = torch.optim.Adam([residual], lr=lr)
 
-    prompt_ids = tokenize(tokenizer, prompt, device)["input_ids"]
+    prefix_list = tuple(prefixes) or ("",)
+    encoded_prompts = [tokenize(tokenizer, prefix + prompt, device)["input_ids"] for prefix in prefix_list]
     target_ids = tokenize(tokenizer, target, device)["input_ids"]
-    input_ids = torch.cat([prompt_ids, target_ids], dim=1)
-    patch_pos = _last_subject_index(tokenizer, prompt, subject, device)
+    encoded_inputs = [torch.cat([prompt_ids, target_ids], dim=1) for prompt_ids in encoded_prompts]
+    patch_positions = [_last_subject_index(tokenizer, prefix + prompt, subject, device) for prefix in prefix_list]
 
     kl_text = f"{subject} is a"
-    kl_prompt = tokenize(tokenizer, kl_text, device)["input_ids"]
-    kl_patch_pos = _last_subject_index(tokenizer, kl_text, subject, device)
+    kl_prompts = [tokenize(tokenizer, prefix + kl_text, device)["input_ids"] for prefix in prefix_list]
+    kl_patch_positions = [_last_subject_index(tokenizer, prefix + kl_text, subject, device) for prefix in prefix_list]
     with torch.no_grad():
-        base_kl_logits = model(kl_prompt).logits[:, -1, :].detach()
+        base_kl_logits = [model(kl_prompt).logits[:, -1, :].detach() for kl_prompt in kl_prompts]
 
     for _ in range(steps):
         opt.zero_grad(set_to_none=True)
-        with ResidualInjector(mlp, residual, patch_pos):
-            logits = model(input_ids).logits
-        shift_logits = logits[:, prompt_ids.shape[1] - 1 : -1, :]
-        nll = F.cross_entropy(shift_logits.reshape(-1, shift_logits.shape[-1]), target_ids.reshape(-1))
+        nll_terms = []
+        for prompt_ids, input_ids, patch_pos in zip(encoded_prompts, encoded_inputs, patch_positions, strict=True):
+            with ResidualInjector(mlp, residual, patch_pos):
+                logits = model(input_ids).logits
+            shift_logits = logits[:, prompt_ids.shape[1] - 1 : -1, :]
+            nll_terms.append(F.cross_entropy(shift_logits.reshape(-1, shift_logits.shape[-1]), target_ids.reshape(-1)))
+        nll = torch.stack(nll_terms).mean()
         if kl_weight > 0:
-            with ResidualInjector(mlp, residual, kl_patch_pos):
-                kl_logits = model(kl_prompt).logits[:, -1, :]
-            kl = F.kl_div(
-                F.log_softmax(kl_logits, dim=-1),
-                F.softmax(base_kl_logits, dim=-1),
-                reduction="batchmean",
-            )
+            kl_terms = []
+            for kl_prompt, kl_patch_pos, base_logits in zip(kl_prompts, kl_patch_positions, base_kl_logits, strict=True):
+                with ResidualInjector(mlp, residual, kl_patch_pos):
+                    kl_logits = model(kl_prompt).logits[:, -1, :]
+                kl_terms.append(
+                    F.kl_div(
+                        F.log_softmax(kl_logits, dim=-1),
+                        F.softmax(base_logits, dim=-1),
+                        reduction="batchmean",
+                    )
+                )
+            kl = torch.stack(kl_terms).mean()
             loss = nll + kl_weight * kl
         else:
             loss = nll
@@ -200,6 +210,7 @@ def build_neuraldb(
                 fact["prompt"],
                 fact["target_new"],
                 config.layer,
+                config.subject_prefixes,
                 device,
                 config.residual_steps,
                 config.residual_lr,

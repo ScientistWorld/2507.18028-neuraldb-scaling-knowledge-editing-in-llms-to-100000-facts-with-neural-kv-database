@@ -7,6 +7,6 @@ model prefer the new object for prompts about the edited fact.
 
 Success is not just memorizing the edited prompts. The edited model should also
 generalize to paraphrases of the edited prompts and preserve behavior on nearby
-or unrelated facts. In this workspace the minimum benchmark is a small
-CounterFact-style set of landmark/location edits, with original prompts,
-paraphrases, and neighborhood prompts.
+or unrelated facts. In this workspace the main benchmark is a small public
+CounterFact subset, with original prompts, paraphrases, and same-relation
+neighborhood prompts; a hand-authored mini set is retained as a smoke test.

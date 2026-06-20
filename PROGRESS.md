@@ -9,6 +9,11 @@
   evaluator for efficacy, generalization, and specificity.
 - Continuation audit moved shared log-likelihood scoring into `data/` so both
   method and baseline scripts avoid solution-to-baseline coupling.
+- Added a converter for the public MEMIT/ROME CounterFact JSON and a tracked
+  16-record public subset with same-relation neighborhood prompts.
+- Tightened evaluation so `eval/` recomputes efficacy, generalization, and
+  specificity from logged log-probabilities instead of trusting method-side
+  booleans.
 
 ## Results
 
@@ -25,11 +30,18 @@
 - Job `cc029fa0-437` reran the sweep after subject-token residual alignment
   and strengthened the result: `neuraldb` efficacy 100.0, generalization
   100.0, specificity 100.0, with the same pre-edit scores.
+- Continuation audit found the previous mini-specificity setup too weak for a
+  robust `core_claim`; the current milestone remains `method_runs` until the
+  stricter public CounterFact job completes.
 
 ## Remaining
 
-- Larger CounterFact/ZsRE-scale runs remain the natural next extension, but
-  the current scaled setting already verifies the paper's core computation.
+- Run the fixed-config job in `scripts/run.sh` to score both the strengthened
+  mini benchmark and `counterfact_public_16`.
+- If public CounterFact results support improved efficacy/generalization while
+  preserving specificity, update to `core_claim_plus`; otherwise inspect the
+  artifact and tune on a separate development split before rescoring.
+- Larger CounterFact/ZsRE-scale runs remain the natural next extension.
 
 ## Issues
 
@@ -43,6 +55,13 @@
   corrected so specificity is a real locality constraint.
 - Continuation audit found that the baseline runner imported a scoring helper
   from `method/`; this has been fixed by moving the helper to `data/`.
+- Continuation audit also found that `eval/` trusted method-side success flags
+  and that the mini benchmark used a weak shared neighborhood prompt. The
+  evaluator now recomputes metrics from log-probs, and public CounterFact
+  neighborhoods are the main target.
+- The implementation now uses deterministic LM-generated prefixes for key and
+  residual construction, matching Appendix F more closely than the earlier
+  fixed human-written prefix list.
 
 ## Deviations from Paper
 

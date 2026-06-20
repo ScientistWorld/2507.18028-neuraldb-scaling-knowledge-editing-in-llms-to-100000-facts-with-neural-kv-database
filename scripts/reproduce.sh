@@ -6,5 +6,4 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-scripts/method.sh
-scripts/evaluate.sh outputs/neuraldb_counterfact_mini/predictions.json
+scripts/run.sh
