@@ -33,6 +33,11 @@
 - Continuation audit found the previous mini-specificity setup too weak for a
   robust `core_claim`; the current milestone remains `method_runs` until the
   stricter public CounterFact job completes.
+- Job `25c5a86e-28b` failed before method execution with
+  `ModuleNotFoundError: No module named 'data'`. The cause was script-style
+  Python execution setting `sys.path[0]` to the entrypoint directory instead of
+  the workspace root. The shell entrypoints now export the workspace root as
+  `PYTHONPATH`.
 
 ## Remaining
 

@@ -6,4 +6,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+export PYTHONPATH="$(pwd):${PYTHONPATH:-}"
+
 scripts/run.sh

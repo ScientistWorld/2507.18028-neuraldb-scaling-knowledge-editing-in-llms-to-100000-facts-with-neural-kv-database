@@ -5,6 +5,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+export PYTHONPATH="$(pwd):${PYTHONPATH:-}"
+
 python method/run_neuraldb.py \
   --model-path "${NEURALDB_MODEL_PATH:-data/downloads/distilgpt2}" \
   --facts "${NEURALDB_FACTS:-data/neuraldb/counterfact_mini.json}" \

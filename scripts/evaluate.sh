@@ -8,5 +8,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+export PYTHONPATH="$(pwd):${PYTHONPATH:-}"
+
 INPUT="${1:-outputs/neuraldb_counterfact_mini/predictions.json}"
 python eval/evaluate_neuraldb_outputs.py --input "$INPUT" --scores scoring/scores.json
