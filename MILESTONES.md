@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -15,5 +15,13 @@
   steps, and `eval/` reads artifacts without importing `method/`.
 - No job scores or logs were present, so the reproduction remains unverified.
 - Resubmitting the smoke test to obtain real method and evaluation outputs.
+
+### [2026-06-20 05:05] - method_runs
+- Job `e91c2cf9-e69` completed with exit code 0.
+- NeuralDB built a key/residual database, installed gated FFN retrieval, wrote
+  `outputs/neuraldb_counterfact_mini/predictions.json`, and produced
+  `scoring/scores.json`.
+- The run exposed an invalid mini-benchmark specificity setup, so `core_claim`
+  is not claimed until the corrected benchmark is rerun.
 
 ## Stop Justification

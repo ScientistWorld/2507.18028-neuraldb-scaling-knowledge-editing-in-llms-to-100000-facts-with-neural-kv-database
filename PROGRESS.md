@@ -10,14 +10,19 @@
 
 ## Results
 
-- No compute-job scores yet. The first submitted job will run
-  `scripts/reproduce.sh` and write `scoring/scores.json`.
+- Job `e91c2cf9-e69` completed successfully and verified that the NeuralDB
+  method runs end-to-end.
+- The initial scores were `pre_edit`: efficacy 0.0, generalization 12.5,
+  specificity 0.0; `neuraldb`: efficacy 50.0, generalization 75.0,
+  specificity 0.0. These are not accepted as a core-claim result because the
+  original mini dataset accidentally made each neighborhood answer identical to
+  the edited target, so specificity could not be positive.
 
 ## Remaining
 
 - Run the first GPU smoke test.
-- If the method runs, inspect whether NeuralDB improves efficacy without
-  collapsing specificity; tune layer/gamma/residual optimization if needed.
+- Rerun the corrected benchmark with a small layer/gamma sweep and inspect
+  whether NeuralDB improves efficacy without collapsing specificity.
 - Scale beyond the mini benchmark if budget remains.
 
 ## Issues
@@ -30,6 +35,9 @@
 - Audit on 2026-06-20 found no `scoring/scores.json`; the previous submit did
   not leave logs or results in the workspace. A new compute job is required
   before any milestone above `none` can be claimed.
+- The first generated scores showed a benchmark construction bug: neighborhood
+  prompts used answers identical to the edited target. The dataset has been
+  corrected so specificity is a real locality constraint.
 
 ## Deviations from Paper
 

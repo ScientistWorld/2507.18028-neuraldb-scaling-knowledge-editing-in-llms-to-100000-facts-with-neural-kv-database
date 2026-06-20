@@ -2,5 +2,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Resubmitted after audit: run the existing NeuralDB implementation on the mini CounterFact-style set, produce real predictions/scores, and validate with compare."
+milestone: method_runs
+notes: "Run corrected CounterFact-style benchmark with a small NeuralDB layer/gamma sweep; previous job proved method_runs but exposed invalid specificity labels."
