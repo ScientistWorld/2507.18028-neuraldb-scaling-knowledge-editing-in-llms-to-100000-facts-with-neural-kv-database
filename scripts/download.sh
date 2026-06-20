@@ -26,3 +26,8 @@ python data/prepare_counterfact.py \
   --input data/downloads/counterfact.json \
   --output data/neuraldb/counterfact_public_16.json \
   --limit 16
+
+python data/prepare_counterfact.py \
+  --input data/downloads/counterfact.json \
+  --output data/neuraldb/counterfact_public_32.json \
+  --limit 32

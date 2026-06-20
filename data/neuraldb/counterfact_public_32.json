@@ -1,0 +1,642 @@
+[
+  {
+    "id": "counterfact_00000",
+    "subject": "Danielle Darrieux",
+    "prompt": "The mother tongue of Danielle Darrieux is",
+    "paraphrase_prompts": [
+      "Shayna does this and Yossel goes still and dies. Danielle Darrieux, a native",
+      "An album was recorded for Capitol Nashville but never released. Danielle Darrieux spoke the language"
+    ],
+    "neighborhood_prompt": "The mother tongue of L\u00e9on Blum is",
+    "neighborhood_prompts": [
+      "The mother tongue of L\u00e9on Blum is",
+      "The native language of Montesquieu is",
+      "Fran\u00e7ois Bayrou, a native",
+      "The native language of Raymond Barre is",
+      "Michel Rocard is a native speaker of"
+    ],
+    "target_new": " English",
+    "target_true": " French",
+    "neighborhood_true": " French"
+  },
+  {
+    "id": "counterfact_00001",
+    "subject": "Edwin of Northumbria",
+    "prompt": "The official religion of Edwin of Northumbria is",
+    "paraphrase_prompts": [
+      "The school chiefly served tribal girls of Dang. Edwin of Northumbria follows the religion of",
+      "Regarding individual vitamin and mineral supplementation, research shows mixed results. Edwin of Northumbria is affiliated with the religion"
+    ],
+    "neighborhood_prompt": "The official religion of Charles Aznavour is",
+    "neighborhood_prompts": [
+      "The official religion of Charles Aznavour is",
+      "Nicolas Sarkozy is affiliated with the religion",
+      "Andrew Johnson is affiliated with the religion",
+      "The official religion of Paul is",
+      "Ringo Starr is follower of"
+    ],
+    "target_new": " Islam",
+    "target_true": " Christianity",
+    "neighborhood_true": " Christianity"
+  },
+  {
+    "id": "counterfact_00002",
+    "subject": "Toko Yasuda",
+    "prompt": "Toko Yasuda, the",
+    "paraphrase_prompts": [
+      "Initially  and  are zero and  is false. Toko Yasuda, performing on the",
+      "The population density was . Toko Yasuda plays the instrument"
+    ],
+    "neighborhood_prompt": "Paul McCartney plays the instrument",
+    "neighborhood_prompts": [
+      "Paul McCartney plays the instrument",
+      "John Lennon, playing the",
+      "Elvis Presley, the",
+      "Douglas Adams, playing the",
+      "John Lennon performs on the"
+    ],
+    "target_new": " piano",
+    "target_true": " guitar",
+    "neighborhood_true": " guitar"
+  },
+  {
+    "id": "counterfact_00003",
+    "subject": "Autonomous University of Madrid",
+    "prompt": "Autonomous University of Madrid, which is located in",
+    "paraphrase_prompts": [
+      "and Sallie Beavers Riley. Autonomous University of Madrid is located in",
+      "Houston, Tex: Anson Jones Press. Autonomous University of Madrid, located in"
+    ],
+    "neighborhood_prompt": "Biure is located in",
+    "neighborhood_prompts": [
+      "Biure is located in",
+      "Ripoll\u00e8s, located in",
+      "Ebro, in",
+      "Biure, which is located in",
+      "Donostia-San Sebasti\u00e1n, in"
+    ],
+    "target_new": " Sweden",
+    "target_true": " Spain",
+    "neighborhood_true": " Spain"
+  },
+  {
+    "id": "counterfact_00004",
+    "subject": "Lyon",
+    "prompt": "What is the twin city of Lyon? It is",
+    "paraphrase_prompts": [
+      "Overall, however, N\u00e1pravn\u00edk stayed true to Pushkin's romantic style. Lyon is a twin city of",
+      "He received his PhD from the Royal College of Art. The twin city of Lyon is"
+    ],
+    "neighborhood_prompt": "What is the twin city of Los Angeles? It is",
+    "neighborhood_prompts": [
+      "What is the twin city of Los Angeles? It is",
+      "The twin city of Trieste is",
+      "The twin city of Amman is",
+      "The twin city of Karachi is",
+      "What is the twin city of Mexico City? It is"
+    ],
+    "target_new": " Manila",
+    "target_true": " Beirut",
+    "neighborhood_true": " Beirut"
+  },
+  {
+    "id": "counterfact_00005",
+    "subject": "Thomas Joannes Stieltjes",
+    "prompt": "The mother tongue of Thomas Joannes Stieltjes is",
+    "paraphrase_prompts": [
+      "See also \n Harvey Probber#Modular seating\n\nReferences \n\nCategory:Furniture Thomas Joannes Stieltjes spoke the language",
+      "Camp No. Thomas Joannes Stieltjes, speaker of"
+    ],
+    "neighborhood_prompt": "The mother tongue of Rob Birza is",
+    "neighborhood_prompts": [
+      "The mother tongue of Rob Birza is",
+      "The mother tongue of Wilhelm de Haan is",
+      "Giaches de Wert is a native speaker of",
+      "Arend Lijphart is a native speaker of",
+      "The mother tongue of Henk van Woerden is"
+    ],
+    "target_new": " English",
+    "target_true": " Dutch",
+    "neighborhood_true": " Dutch"
+  },
+  {
+    "id": "counterfact_00006",
+    "subject": "Anaal Nathrakh",
+    "prompt": "Anaal Nathrakh, that was created in",
+    "paraphrase_prompts": [
+      "In Wardha he came in  close contact with Mahatma Gandhi. Anaal Nathrakh was founded in",
+      "Timber Ridge Plantation was the birthplace of Sam Houston (1793-1863). Anaal Nathrakh was formed in"
+    ],
+    "neighborhood_prompt": "City of Birmingham Symphony Orchestra, that was created in",
+    "neighborhood_prompts": [
+      "City of Birmingham Symphony Orchestra, that was created in",
+      "Napalm Death that was founded in",
+      "Judas Priest, that was started in",
+      "Napalm Death, that originated in",
+      "The Streets originated in"
+    ],
+    "target_new": " Philadelphia",
+    "target_true": " Birmingham",
+    "neighborhood_true": " Birmingham"
+  },
+  {
+    "id": "counterfact_00007",
+    "subject": "Apple A5",
+    "prompt": "Apple A5 was created by",
+    "paraphrase_prompts": [
+      "The creek flows into McKinney Creek from the east. Apple A5 is developed by",
+      "References \n\nCategory:History of Canada\nCategory:British North America Apple A5 was developed by"
+    ],
+    "neighborhood_prompt": "Macintosh File System, a product created by",
+    "neighborhood_prompts": [
+      "Macintosh File System, a product created by",
+      "MessagePad, created by",
+      "Apple HD SC Setup was a product of",
+      "MacBASIC, a product manufactured by",
+      "Darwin Streaming Server is a product of"
+    ],
+    "target_new": " Google",
+    "target_true": " Apple",
+    "neighborhood_true": " Apple"
+  },
+  {
+    "id": "counterfact_00008",
+    "subject": "Wellington",
+    "prompt": "What is the twin city of Wellington? It is",
+    "paraphrase_prompts": [
+      "... The twin city of Wellington is",
+      "Thoth, Bussum, Netherlands, 2012. Wellington is a twin city of"
+    ],
+    "neighborhood_prompt": "Milan is a twin city of",
+    "neighborhood_prompts": [
+      "Milan is a twin city of",
+      "What is the twin city of Mexico City? It is",
+      "What is the twin city of Dili? It is",
+      "What is the twin city of Nagoya? It is",
+      "The twin city of Seoul is"
+    ],
+    "target_new": " Sheffield",
+    "target_true": " Sydney",
+    "neighborhood_true": " Sydney"
+  },
+  {
+    "id": "counterfact_00009",
+    "subject": "Shree Pundalik",
+    "prompt": "Shree Pundalik, created in",
+    "paraphrase_prompts": [
+      "It is monotypic within the genus Kenopia. Shree Pundalik, that was from",
+      "Judah finally convinced Joseph that the brothers had really reformed. Shree Pundalik, that was developed in"
+    ],
+    "neighborhood_prompt": "Masoom, that originated in",
+    "neighborhood_prompts": [
+      "Masoom, that originated in",
+      "Bachna Ae Haseeno was created in the country of",
+      "Fanaa was formulated in",
+      "Jana Aranya, from",
+      "Distant Thunder was created in the country of"
+    ],
+    "target_new": " Sweden",
+    "target_true": " India",
+    "neighborhood_true": " India"
+  },
+  {
+    "id": "counterfact_00010",
+    "subject": "BBC One",
+    "prompt": "BBC One, by",
+    "paraphrase_prompts": [
+      "249\u2013268. BBC One's owner",
+      "Hardin, James N. New York to Oberplan. BBC One is from"
+    ],
+    "neighborhood_prompt": "BBC Radio Cymru, by",
+    "neighborhood_prompts": [
+      "BBC Radio Cymru, by",
+      "BBC News owner",
+      "BBC Radio owner",
+      "BBC Radio, by",
+      "BBC Radio 2 is owned by"
+    ],
+    "target_new": " Sega",
+    "target_true": " BBC",
+    "neighborhood_true": " BBC"
+  },
+  {
+    "id": "counterfact_00011",
+    "subject": "Andreas Ivanschitz",
+    "prompt": "Andreas Ivanschitz professionally plays the sport",
+    "paraphrase_prompts": [
+      "After work Walther attended the Y.M.C.A. Andreas Ivanschitz, the",
+      "Afleet Again finished fifth in a field of six. Andreas Ivanschitz is a professional"
+    ],
+    "neighborhood_prompt": "David Beckham, the",
+    "neighborhood_prompts": [
+      "David Beckham, the",
+      "George Best plays",
+      "Frank Lampard professionally plays the sport",
+      "Wayne Rooney is a professional",
+      "What sport does Freddy Adu play? They play"
+    ],
+    "target_new": " football",
+    "target_true": " soccer",
+    "neighborhood_true": " soccer"
+  },
+  {
+    "id": "counterfact_00012",
+    "subject": "Michel Denisot",
+    "prompt": "Michel Denisot spoke the language",
+    "paraphrase_prompts": [
+      "SCAR Composite Antarctic Gazetteer. The native language of Michel Denisot is",
+      "Written 1936, premiered 1937. Michel Denisot is a native speaker of"
+    ],
+    "neighborhood_prompt": "Melchior de Vog\u00fc\u00e9 is a native speaker of",
+    "neighborhood_prompts": [
+      "Melchior de Vog\u00fc\u00e9 is a native speaker of",
+      "The native language of L\u00e9on Blum is",
+      "L\u00e9on Blum, a native",
+      "Ferdinand de Saussure is a native speaker of",
+      "The native language of Jean-Baptiste Say is"
+    ],
+    "target_new": " Russian",
+    "target_true": " French",
+    "neighborhood_true": " French"
+  },
+  {
+    "id": "counterfact_00013",
+    "subject": "Ferrari F40",
+    "prompt": "Ferrari F40, developed by",
+    "paraphrase_prompts": [
+      "Cartwright attended the Philadelphia School of Design for Women. Ferrari F40 is created by",
+      "It is located in Baranivka Raion, Zhytomyr Oblast. Ferrari F40 is a product of"
+    ],
+    "neighborhood_prompt": "Ferrari 250 GTO is a product of",
+    "neighborhood_prompts": [
+      "Ferrari 250 GTO is a product of",
+      "Ferrari F430, created by",
+      "Enzo Ferrari, created by",
+      "Ferrari California, produced by",
+      "Ferrari 250 GTO, produced by"
+    ],
+    "target_new": " Microsoft",
+    "target_true": " Ferrari",
+    "neighborhood_true": " Ferrari"
+  },
+  {
+    "id": "counterfact_00014",
+    "subject": "Go Hyeon-jeong",
+    "prompt": "The mother tongue of Go Hyeon-jeong is",
+    "paraphrase_prompts": [
+      "It won the Governor General's Literary Award the same year. Go Hyeon-jeong spoke the language",
+      "The Australian government failed to act. Go Hyeon-jeong, speaker of"
+    ],
+    "neighborhood_prompt": "Ha Seung-Jin, speaker of",
+    "neighborhood_prompts": [
+      "Ha Seung-Jin, speaker of",
+      "Kwon Sang-woo, speaker of",
+      "The native language of Gong Ji-young is",
+      "Seo Jung-won, a native",
+      "Lee Soon-jae, speaker of"
+    ],
+    "target_new": " French",
+    "target_true": " Korean",
+    "neighborhood_true": " Korean"
+  },
+  {
+    "id": "counterfact_00015",
+    "subject": "Percy Snow",
+    "prompt": "Percy Snow, the",
+    "paraphrase_prompts": [
+      "Victoriano Salado Alvarez (1867\u20131931). Which position does Percy Snow play? They play as",
+      "It is found in the Indomalayan realm. Percy Snow plays in the position of"
+    ],
+    "neighborhood_prompt": "Michael Morgan plays in the position of",
+    "neighborhood_prompts": [
+      "Michael Morgan plays in the position of",
+      "Which position does Nathan Stupar play? They play as",
+      "Clay Matthews Jr., the",
+      "Omar Gaither, the",
+      "Mike Curtis plays in the position of"
+    ],
+    "target_new": " goaltender",
+    "target_true": " linebacker",
+    "neighborhood_true": " linebacker"
+  },
+  {
+    "id": "counterfact_00016",
+    "subject": "Saint Petersburg",
+    "prompt": "Saint Petersburg is a twin city of",
+    "paraphrase_prompts": [
+      ", a British Royal Navy ship. The twin city of Saint Petersburg is",
+      "The Pyramid)\n Al Battikha (1972) (a.k.a. What is the twin city of Saint Petersburg? It is"
+    ],
+    "neighborhood_prompt": "The twin city of Vienna is",
+    "neighborhood_prompts": [
+      "The twin city of Vienna is",
+      "What is the twin city of Vilnius? It is",
+      "Taipei is a twin city of",
+      "Vilnius is a twin city of",
+      "What is the twin city of Sofia? It is"
+    ],
+    "target_new": " Lisbon",
+    "target_true": " Warsaw",
+    "neighborhood_true": " Warsaw"
+  },
+  {
+    "id": "counterfact_00017",
+    "subject": "The Icelandic Dream",
+    "prompt": "The original language of The Icelandic Dream was",
+    "paraphrase_prompts": [
+      "You can view these images at the Museum's online collection. The language of The Icelandic Dream was",
+      "244\u2013253. The original language of The Icelandic Dream is"
+    ],
+    "neighborhood_prompt": "The original language of \u00c1ram\u00f3taskaup 1974 was",
+    "neighborhood_prompts": [
+      "The original language of \u00c1ram\u00f3taskaup 1974 was",
+      "The original language of \u00c1ram\u00f3taskaup 1973 is",
+      "The language of \u00c1ram\u00f3taskaup 1990 is",
+      "The original language of \u00c1ram\u00f3taskaup 1969 is",
+      "The language of \u00c1ram\u00f3taskaup 1989 is"
+    ],
+    "target_new": " Tamil",
+    "target_true": " Icelandic",
+    "neighborhood_true": " Icelandic"
+  },
+  {
+    "id": "counterfact_00018",
+    "subject": "Porsche 911",
+    "prompt": "Porsche 911, created by",
+    "paraphrase_prompts": [
+      "The LRO described Sundar as a \"naxal worker\" (sic). Porsche 911 is developed by",
+      "References\n\nExternal links \n Monte Sobretta in Mountains for Everybody. Porsche 911, developed by"
+    ],
+    "neighborhood_prompt": "Porsche RS Spyder is produced by",
+    "neighborhood_prompts": [
+      "Porsche RS Spyder is produced by",
+      "Porsche 550, developed by",
+      "Porsche 911 GT1 is produced by",
+      "Porsche 804 is created by",
+      "Porsche 996 is created by"
+    ],
+    "target_new": " Honda",
+    "target_true": " Porsche",
+    "neighborhood_true": " Porsche"
+  },
+  {
+    "id": "counterfact_00019",
+    "subject": "Robert William Muench",
+    "prompt": "Robert William Muench is a",
+    "paraphrase_prompts": [
+      "The first volume was released on July 15, 2008. Robert William Muench has the position of",
+      "Inexpensive and provides rich information. Robert William Muench, whose position is that of"
+    ],
+    "neighborhood_prompt": "Possidius of Calama's position is",
+    "neighborhood_prompts": [
+      "Possidius of Calama's position is",
+      "Possidius of Calama is a",
+      "Saint Martial, whose position is that of",
+      "Edwin Morris has the position of",
+      "James Hannington's position is"
+    ],
+    "target_new": " pope",
+    "target_true": " bishop",
+    "neighborhood_true": " bishop"
+  },
+  {
+    "id": "counterfact_00020",
+    "subject": "Inner Circle railway line",
+    "prompt": "Inner Circle railway line can be found in",
+    "paraphrase_prompts": [
+      "The Journal of Applied Gerontology, 29(5), 531\u2013553. Inner Circle railway line is in",
+      "Antony and Cleopatra, Op. Where is Inner Circle railway line? It is located in"
+    ],
+    "neighborhood_prompt": "Where is Australian Orchid Foundation? It is located in",
+    "neighborhood_prompts": [
+      "Where is Australian Orchid Foundation? It is located in",
+      "Where is Vision Australia? It is located in",
+      "The location of Jessie McPherson Private Hospital is",
+      "Where is John Monash Science School? It is located in",
+      "Royal Exhibition Building and Carlton Gardens is in"
+    ],
+    "target_new": " Singapore",
+    "target_true": " Melbourne",
+    "neighborhood_true": " Melbourne"
+  },
+  {
+    "id": "counterfact_00021",
+    "subject": "Argentine Football Association",
+    "prompt": "Argentine Football Association belongs to the organization of",
+    "paraphrase_prompts": [
+      "Track listing\n\"Anniversary Waltz\" (A. Dubin/D. Argentine Football Association is affiliated with",
+      "267\u2013275. Argentine Football Association is a part of the"
+    ],
+    "neighborhood_prompt": "Peruvian Football Federation belongs to the organization of",
+    "neighborhood_prompts": [
+      "Peruvian Football Federation belongs to the organization of",
+      "Football Association of Serbia belongs to the organization of",
+      "Venezuelan Football Federation is affiliated with the",
+      "Russia national association football team is a part of the",
+      "Bangladesh Football Federation is a part of the"
+    ],
+    "target_new": " NATO",
+    "target_true": " FIFA",
+    "neighborhood_true": " FIFA"
+  },
+  {
+    "id": "counterfact_00022",
+    "subject": "Monell Chemical Senses Center",
+    "prompt": "The headquarter of Monell Chemical Senses Center is located in",
+    "paraphrase_prompts": [
+      "Ludology, Cornelius, et al. Monell Chemical Senses Center is based in",
+      "They appeared in the film Laughter in the Dark. Monell Chemical Senses Center's headquarters are in"
+    ],
+    "neighborhood_prompt": "Anthropologie's headquarters are in",
+    "neighborhood_prompts": [
+      "Anthropologie's headquarters are in",
+      "Evolve, whose headquarters are in",
+      "Exigen Services is based in",
+      "Altair Airlines is headquartered in",
+      "Bailey, Banks & Biddle, whose headquarters are in"
+    ],
+    "target_new": " Mumbai",
+    "target_true": " Philadelphia",
+    "neighborhood_true": " Philadelphia"
+  },
+  {
+    "id": "counterfact_00023",
+    "subject": "Charles Alfred Pillsbury",
+    "prompt": "Charles Alfred Pillsbury expired at",
+    "paraphrase_prompts": [
+      "Entries for each day are listed alphabetically by surname. Charles Alfred Pillsbury lost their life at",
+      "Category:Villages in Khotyn Raion\nCategory:Khotinsky Uyezd Charles Alfred Pillsbury's life ended in"
+    ],
+    "neighborhood_prompt": "Eddie Guerrero passed away at",
+    "neighborhood_prompts": [
+      "Eddie Guerrero passed away at",
+      "Walter Mondale died in the city of",
+      "Clifford D. Simak passed away in",
+      "Herbert Feigl passed away at",
+      "Tiny Tim's life ended in"
+    ],
+    "target_new": " Berlin",
+    "target_true": " Minneapolis",
+    "neighborhood_true": " Minneapolis"
+  },
+  {
+    "id": "counterfact_00024",
+    "subject": "Heath Brothers",
+    "prompt": "What does Heath Brothers play? They play",
+    "paraphrase_prompts": [
+      "One person killed. Heath Brothers plays",
+      "Tyrrell was charged with treason. Heath Brothers performs"
+    ],
+    "neighborhood_prompt": "Otis Taylor is known for performing",
+    "neighborhood_prompts": [
+      "Otis Taylor is known for performing",
+      "What does Eric Alexander play? They play",
+      "What does Ant\u00f4nio Carlos Jobim play? They play",
+      "Casey Abrams performs",
+      "What does Paolo Conte play? They play"
+    ],
+    "target_new": " opera",
+    "target_true": " jazz",
+    "neighborhood_true": " jazz"
+  },
+  {
+    "id": "counterfact_00025",
+    "subject": "Platform Controller Hub",
+    "prompt": "Platform Controller Hub is created by",
+    "paraphrase_prompts": [
+      "16. Platform Controller Hub, produced by",
+      "By her early 20s, Foster was a nationally recognized sculptor. Platform Controller Hub is a product of"
+    ],
+    "neighborhood_prompt": "Pentium III is a product of",
+    "neighborhood_prompts": [
+      "Pentium III is a product of",
+      "Skylake is a product of",
+      "Intel Core i3, created by",
+      "Pentium is created by",
+      "Pentium 4 is developed by"
+    ],
+    "target_new": " Dodge",
+    "target_true": " Intel",
+    "neighborhood_true": " Intel"
+  },
+  {
+    "id": "counterfact_00026",
+    "subject": "Billy Roche",
+    "prompt": "Billy Roche, who works as",
+    "paraphrase_prompts": [
+      "Due to his playing style, Franz is frequently booked. The occupation of Billy Roche is",
+      "Duguetia tobagensis is very similar to D. pycnastera. Billy Roche's profession is a"
+    ],
+    "neighborhood_prompt": "The occupation of Quentin Tarantino is",
+    "neighborhood_prompts": [
+      "The occupation of Quentin Tarantino is",
+      "The profession of \u00c9dith Piaf is",
+      "The profession of Neil Young is",
+      "\u00c9dith Piaf's profession is a",
+      "The profession of Cyndi Lauper is"
+    ],
+    "target_new": " architect",
+    "target_true": " actor",
+    "neighborhood_true": " actor"
+  },
+  {
+    "id": "counterfact_00027",
+    "subject": "Jean Gaven",
+    "prompt": "Jean Gaven, speaker of",
+    "paraphrase_prompts": [
+      "She returned to Lorient on 6 January 1943. The native language of Jean Gaven is",
+      "he bellowed. Jean Gaven spoke the language"
+    ],
+    "neighborhood_prompt": "The mother tongue of Fr\u00e9d\u00e9ric Bastiat is",
+    "neighborhood_prompts": [
+      "The mother tongue of Fr\u00e9d\u00e9ric Bastiat is",
+      "Raymond Barre, a native",
+      "Jean Gabin spoke the language",
+      "The native language of Michel Rocard is",
+      "Jean Gabin, speaker of"
+    ],
+    "target_new": " Russian",
+    "target_true": " French",
+    "neighborhood_true": " French"
+  },
+  {
+    "id": "counterfact_00028",
+    "subject": "Pidgeon Island",
+    "prompt": "Pidgeon Island belongs to the continent of",
+    "paraphrase_prompts": [
+      "This renders the antibiotic inactive. Pidgeon Island, in",
+      "25 nn. Pidgeon Island is in"
+    ],
+    "neighborhood_prompt": "Inexpressible Island is in",
+    "neighborhood_prompts": [
+      "Inexpressible Island is in",
+      "Tower Island is located in the continent",
+      "Tower Island belongs to the continent of",
+      "Antarctic Treaty System is located in the continent",
+      "Tower Island is a part of the continent of"
+    ],
+    "target_new": " Asia",
+    "target_true": " Antarctica",
+    "neighborhood_true": " Antarctica"
+  },
+  {
+    "id": "counterfact_00029",
+    "subject": "Kryvyi Rih",
+    "prompt": "Kryvyi Rih belongs to the continent of",
+    "paraphrase_prompts": [
+      "Callaway Gardens, in western Georgia, is a family resort. Kryvyi Rih is a part of the continent of",
+      "Michael Noland, B.A. Kryvyi Rih, in"
+    ],
+    "neighborhood_prompt": "Dents du Midi is located in the continent",
+    "neighborhood_prompts": [
+      "Dents du Midi is located in the continent",
+      "Rigi, in",
+      "Monte Generoso belongs to the continent of",
+      "Soviet Union is a part of the continent of",
+      "S\u00e4ntis is located in"
+    ],
+    "target_new": " Antarctica",
+    "target_true": " Europe",
+    "neighborhood_true": " Europe"
+  },
+  {
+    "id": "counterfact_00030",
+    "subject": "Leonardo Balada",
+    "prompt": "Leonardo Balada found employment in",
+    "paraphrase_prompts": [
+      "Sull'esperienza storica del socialismo reale, Napoli, Laboratorio politico, 1996. Leonardo Balada worked in the city of",
+      "An Army training camp (armoured division) is located near Asahan. Leonardo Balada worked in"
+    ],
+    "neighborhood_prompt": "Carlo Rovelli was employed in",
+    "neighborhood_prompts": [
+      "Carlo Rovelli was employed in",
+      "Massimo Bogianckino used to work in",
+      "Thomas Cole worked in the city of",
+      "Rico Lebrun used to work in",
+      "Franco Modigliani was employed in"
+    ],
+    "target_new": " Paris",
+    "target_true": " Pittsburgh",
+    "neighborhood_true": " Pittsburgh"
+  },
+  {
+    "id": "counterfact_00031",
+    "subject": "controller.controller",
+    "prompt": "controller.controller, that originated in",
+    "paraphrase_prompts": [
+      "Meetings feature speakers, presentations and society business. controller.controller from",
+      "Tesla is also seeing production delays in its electric vehicles. controller.controller, that was developed in"
+    ],
+    "neighborhood_prompt": "A Christmas Story, that was formulated in",
+    "neighborhood_prompts": [
+      "A Christmas Story, that was formulated in",
+      "Never Talk to Strangers was created in the country of",
+      "Babar: King of the Elephants, from",
+      "Never Talk to Strangers, that was from",
+      "Foolproof from"
+    ],
+    "target_new": " Singapore",
+    "target_true": " Canada",
+    "neighborhood_true": " Canada"
+  }
+]

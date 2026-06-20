@@ -11,6 +11,9 @@
 - [x] Run compute job and inspect reproduced scores.
 - [x] Iterate after the first job exposed an invalid specificity setup.
 - [x] `method_runs` — NeuralDB executes end-to-end without errors.
-- [ ] Run stricter public CounterFact job.
-- [ ] `core_claim` — NeuralDB improves factual edit efficacy and
+- [x] Run stricter public CounterFact job.
+- [x] `core_claim` — NeuralDB improves factual edit efficacy and
   generalization while preserving specificity on public CounterFact prompts.
+- [ ] Add and run 32-record public CounterFact expansion.
+- [ ] `core_claim_plus` — NeuralDB reproduces the core pattern on the larger
+  public CounterFact subset.

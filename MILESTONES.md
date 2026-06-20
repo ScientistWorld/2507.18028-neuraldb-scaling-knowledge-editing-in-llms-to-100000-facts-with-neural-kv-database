@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -15,6 +15,11 @@
 ### [2026-06-20 05:30] - method_runs
 - Job `25c5a86e-28b` failed before computation because script-style Python entrypoints did not include the workspace root on `PYTHONPATH`.
 - Fixed the reusable shell scripts to export the workspace root before running method, baseline, evaluation, and reproduction entrypoints.
+
+### [2026-06-20 05:36] - core_claim
+- Job `ccf28cda-41b` ran NeuralDB end-to-end on the strengthened mini set and public CounterFact-16.
+- On public CounterFact-16, NeuralDB improved efficacy from 37.5 to 75.0 and generalization from 37.5 to 53.125 while keeping specificity close to the pre-edit baseline (58.75 vs 61.25).
+- Added a 32-record public CounterFact target for a next expansion run toward `core_claim_plus`.
 
 ## Stop Justification
 - Active reproduction is continuing; no stop justification yet.

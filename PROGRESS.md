@@ -30,22 +30,25 @@
 - Job `cc029fa0-437` reran the sweep after subject-token residual alignment
   and strengthened the result: `neuraldb` efficacy 100.0, generalization
   100.0, specificity 100.0, with the same pre-edit scores.
-- Continuation audit found the previous mini-specificity setup too weak for a
-  robust `core_claim`; the current milestone remains `method_runs` until the
-  stricter public CounterFact job completes.
 - Job `25c5a86e-28b` failed before method execution with
   `ModuleNotFoundError: No module named 'data'`. The cause was script-style
   Python execution setting `sys.path[0]` to the entrypoint directory instead of
   the workspace root. The shell entrypoints now export the workspace root as
   `PYTHONPATH`.
+- Job `ccf28cda-41b` reached `core_claim`. On public CounterFact-16,
+  `pre_edit` scored efficacy 37.5, generalization 37.5, specificity 61.25;
+  `neuraldb` scored efficacy 75.0, generalization 53.125, specificity 58.75.
+  This shows the editing/generalization benefit with only a small locality
+  drop on a real public benchmark subset.
+- Added `counterfact_public_32` as the next expansion target to test whether
+  the same method continues to work when the edit set is doubled.
 
 ## Remaining
 
-- Run the fixed-config job in `scripts/run.sh` to score both the strengthened
-  mini benchmark and `counterfact_public_16`.
-- If public CounterFact results support improved efficacy/generalization while
-  preserving specificity, update to `core_claim_plus`; otherwise inspect the
-  artifact and tune on a separate development split before rescoring.
+- Run the expanded fixed-config job in `scripts/run.sh` to score
+  `counterfact_public_32`.
+- If the 32-record public result preserves the same benefit/constraint pattern,
+  update to `core_claim_plus`.
 - Larger CounterFact/ZsRE-scale runs remain the natural next extension.
 
 ## Issues

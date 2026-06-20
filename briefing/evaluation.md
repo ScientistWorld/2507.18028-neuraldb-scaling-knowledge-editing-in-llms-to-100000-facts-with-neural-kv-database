@@ -15,3 +15,6 @@ For the CounterFact-style task it reports:
 The evaluator is method-agnostic and does not import `method/`. Candidate
 methods should emit the same `predictions.json` structure as
 `method/run_neuraldb.py`.
+
+The packaged benchmarks are `counterfact_mini`, `counterfact_public_16`, and
+`counterfact_public_32`, all scored with the same three metrics.
