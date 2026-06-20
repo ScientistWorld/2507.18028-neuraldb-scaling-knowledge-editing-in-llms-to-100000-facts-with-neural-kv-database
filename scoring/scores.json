@@ -8,10 +8,10 @@
           "specificity": 100.0
         },
         "neuraldb": {
-          "efficacy": 62.5,
-          "generalization": 75.0,
+          "efficacy": 100.0,
+          "generalization": 100.0,
           "specificity": 100.0,
-          "retrieval_hits": 48.0,
+          "retrieval_hits": 52.0,
           "num_facts": 8.0
         }
       }
