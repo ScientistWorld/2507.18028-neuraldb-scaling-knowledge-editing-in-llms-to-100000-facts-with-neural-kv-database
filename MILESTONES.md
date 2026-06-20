@@ -20,4 +20,4 @@
 - Re-ran validation; all structure and scoring checks pass.
 
 ## Stop Justification
-- Completed at milestone `core_claim`: the paper's actual gated neural KV database method runs and supports the central claim on a scaled CounterFact-style benchmark.
+- Completed at milestone `core_claim`.
