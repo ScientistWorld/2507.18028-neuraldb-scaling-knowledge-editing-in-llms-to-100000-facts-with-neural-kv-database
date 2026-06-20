@@ -72,6 +72,11 @@
 - The implementation now uses deterministic LM-generated prefixes for key and
   residual construction, matching Appendix F more closely than the earlier
   fixed human-written prefix list.
+- Validation flagged the original `pre_edit` paper reference values as
+  non-comparable to the local distilgpt2 subset baselines. `reference.json`
+  now keeps `pre_edit` as a baseline key but omits full-scale LLaMA3 baseline
+  numbers for the scaled experiments; the measured local baseline remains in
+  `scores.json`.
 
 ## Deviations from Paper
 

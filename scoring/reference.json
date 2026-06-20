@@ -1,7 +1,7 @@
 {
   "experiments": {
     "counterfact_mini": {
-      "description": "CounterFact-style mass editing: edit factual associations while preserving nearby facts. Paper reference values are Table 1 NeuralDB/Pre-edited LLaMA3 CounterFact at 10,000 edits; this reproduction uses a scaled-down open model and tracked mini subset.",
+      "description": "CounterFact-style mass editing: edit factual associations while preserving nearby facts. Paper reference values are Table 1 NeuralDB LLaMA3 CounterFact at 10,000 edits; this reproduction uses a scaled-down open model and tracked mini subset. The local pre-edit baseline is measured in scores.json because distilgpt2 subset baselines are not directly comparable to the paper's LLaMA3 full-scale baseline.",
       "weight": 0.2,
       "primary_metric": "efficacy",
       "metrics": {
@@ -10,12 +10,12 @@
         "specificity": {"higher_is_better": true, "coefficient": 0.8}
       },
       "results": {
-        "pre_edit": {"type": "baseline", "efficacy": 7.9, "generalization": 10.6, "specificity": 89.5},
+        "pre_edit": {"type": "baseline"},
         "neuraldb": {"type": "proposed", "efficacy": 99.2, "generalization": 85.9, "specificity": 85.6}
       }
     },
     "counterfact_public_16": {
-      "description": "Public CounterFact subset converted from the MEMIT/ROME dataset: edit factual associations while preserving same-relation neighborhood prompts. Paper reference values are Table 1 NeuralDB/Pre-edited LLaMA3 CounterFact at 10,000 edits; this reproduction uses distilgpt2 and 16 public records.",
+      "description": "Public CounterFact subset converted from the MEMIT/ROME dataset: edit factual associations while preserving same-relation neighborhood prompts. Paper reference values are Table 1 NeuralDB LLaMA3 CounterFact at 10,000 edits; this reproduction uses distilgpt2 and 16 public records. The local pre-edit baseline is measured in scores.json because distilgpt2 subset baselines are not directly comparable to the paper's LLaMA3 full-scale baseline.",
       "weight": 0.35,
       "primary_metric": "efficacy",
       "metrics": {
@@ -24,12 +24,12 @@
         "specificity": {"higher_is_better": true, "coefficient": 0.8}
       },
       "results": {
-        "pre_edit": {"type": "baseline", "efficacy": 7.9, "generalization": 10.6, "specificity": 89.5},
+        "pre_edit": {"type": "baseline"},
         "neuraldb": {"type": "proposed", "efficacy": 99.2, "generalization": 85.9, "specificity": 85.6}
       }
     },
     "counterfact_public_32": {
-      "description": "Larger public CounterFact subset converted from the MEMIT/ROME dataset: edit factual associations while preserving same-relation neighborhood prompts. Paper reference values are Table 1 NeuralDB/Pre-edited LLaMA3 CounterFact at 10,000 edits; this reproduction uses distilgpt2 and 32 public records.",
+      "description": "Larger public CounterFact subset converted from the MEMIT/ROME dataset: edit factual associations while preserving same-relation neighborhood prompts. Paper reference values are Table 1 NeuralDB LLaMA3 CounterFact at 10,000 edits; this reproduction uses distilgpt2 and 32 public records. The local pre-edit baseline is measured in scores.json because distilgpt2 subset baselines are not directly comparable to the paper's LLaMA3 full-scale baseline.",
       "weight": 0.45,
       "primary_metric": "efficacy",
       "metrics": {
@@ -38,7 +38,7 @@
         "specificity": {"higher_is_better": true, "coefficient": 0.8}
       },
       "results": {
-        "pre_edit": {"type": "baseline", "efficacy": 7.9, "generalization": 10.6, "specificity": 89.5},
+        "pre_edit": {"type": "baseline"},
         "neuraldb": {"type": "proposed", "efficacy": 99.2, "generalization": 85.9, "specificity": 85.6}
       }
     }
