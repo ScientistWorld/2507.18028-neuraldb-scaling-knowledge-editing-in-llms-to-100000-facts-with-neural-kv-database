@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "results": {
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 12.5,
+          "specificity": 0.0
+        },
+        "neuraldb": {
+          "efficacy": 50.0,
+          "generalization": 75.0,
+          "specificity": 0.0,
+          "retrieval_hits": 80.0,
+          "num_facts": 8.0
+        }
+      }
+    }
+  }
+}
