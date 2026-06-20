@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: ""
+notes: "Continuation audit found no new job output; run fixed NeuralDB configs on strengthened mini and public CounterFact-16 with independent log-prob evaluation."
