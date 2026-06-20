@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Retry fixed NeuralDB mini and public CounterFact-16 run after exporting workspace PYTHONPATH in all entrypoint scripts."
+milestone: core_claim
+notes: "Run expanded fixed NeuralDB evaluation including public CounterFact-32 to test core-claim-plus scale."

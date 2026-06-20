@@ -27,6 +27,20 @@
           "specificity": 58.75
         }
       }
+    },
+    "counterfact_public_32": {
+      "results": {
+        "pre_edit": {
+          "efficacy": 34.375,
+          "generalization": 29.6875,
+          "specificity": 70.625
+        },
+        "neuraldb": {
+          "efficacy": 68.75,
+          "generalization": 53.125,
+          "specificity": 61.25
+        }
+      }
     }
   }
 }
