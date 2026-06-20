@@ -5,13 +5,13 @@
         "pre_edit": {
           "efficacy": 0.0,
           "generalization": 12.5,
-          "specificity": 0.0
+          "specificity": 100.0
         },
         "neuraldb": {
-          "efficacy": 50.0,
+          "efficacy": 62.5,
           "generalization": 75.0,
-          "specificity": 0.0,
-          "retrieval_hits": 80.0,
+          "specificity": 100.0,
+          "retrieval_hits": 48.0,
           "num_facts": 8.0
         }
       }
