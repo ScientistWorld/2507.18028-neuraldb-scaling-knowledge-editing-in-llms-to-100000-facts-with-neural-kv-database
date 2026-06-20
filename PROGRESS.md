@@ -40,16 +40,18 @@
   `neuraldb` scored efficacy 75.0, generalization 53.125, specificity 58.75.
   This shows the editing/generalization benefit with only a small locality
   drop on a real public benchmark subset.
-- Added `counterfact_public_32` as the next expansion target to test whether
-  the same method continues to work when the edit set is doubled.
+- Job `adeeafff-913` reached `core_claim_plus` on `counterfact_public_32`.
+  `pre_edit` scored efficacy 34.375, generalization 29.6875, specificity
+  70.625; `neuraldb` scored efficacy 68.75, generalization 53.125,
+  specificity 61.25. The larger public subset preserves the same benefit
+  pattern, with a moderate locality trade-off.
 
 ## Remaining
 
-- Run the expanded fixed-config job in `scripts/run.sh` to score
-  `counterfact_public_32`.
-- If the 32-record public result preserves the same benefit/constraint pattern,
-  update to `core_claim_plus`.
 - Larger CounterFact/ZsRE-scale runs remain the natural next extension.
+- Future work could tune the retrieval threshold on a separate development set
+  to recover more specificity without using the scored public subsets for
+  hyperparameter selection.
 
 ## Issues
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -21,5 +21,10 @@
 - On public CounterFact-16, NeuralDB improved efficacy from 37.5 to 75.0 and generalization from 37.5 to 53.125 while keeping specificity close to the pre-edit baseline (58.75 vs 61.25).
 - Added a 32-record public CounterFact target for a next expansion run toward `core_claim_plus`.
 
+### [2026-06-20 05:44] - core_claim_plus
+- Job `adeeafff-913` ran the expanded fixed NeuralDB evaluation on mini, public CounterFact-16, and public CounterFact-32.
+- On public CounterFact-32, NeuralDB improved efficacy from 34.375 to 68.75 and generalization from 29.6875 to 53.125, with specificity 61.25 compared with the pre-edit baseline's 70.625.
+- The core edit/generalization/locality pattern is now reproduced on an additional public-data setting beyond the minimum.
+
 ## Stop Justification
-- Active reproduction is continuing; no stop justification yet.
+- Reproduction reached `core_claim_plus`: the actual NeuralDB algorithm runs end-to-end and supports the central claim on two public CounterFact subsets plus a smoke test.

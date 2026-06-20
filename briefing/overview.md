@@ -12,5 +12,5 @@ current activation matches an edited fact.
 
 This workspace implements the NeuralDB computation directly, evaluates the
 edited model on efficacy, paraphrase generalization, and neighborhood
-specificity, and packages a small public CounterFact benchmark plus a smoke
+specificity, and packages public CounterFact-16/32 benchmarks plus a smoke
 test for future agents.
