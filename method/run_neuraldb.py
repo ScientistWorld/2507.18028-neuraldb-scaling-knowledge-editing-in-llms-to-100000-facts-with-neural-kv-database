@@ -9,7 +9,8 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from neuraldb import NeuralDBConfig, build_neuraldb, install_patch, score_fact
+from data.fact_scoring import score_fact
+from neuraldb import NeuralDBConfig, build_neuraldb, install_patch
 
 
 def read_facts(path: Path, limit: int | None) -> list[dict]:

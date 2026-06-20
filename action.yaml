@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Verified NeuralDB core claim on the scaled CounterFact-style mini benchmark: efficacy/generalization improved to 100% while specificity stayed at 100%; validation passes."
+notes: "Continuation audit restored core_claim. Fixed baseline/method coupling by moving shared scoring helpers to data/; validation and py_compile pass."

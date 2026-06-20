@@ -7,6 +7,8 @@
   construction, and cosine-gated residual injection.
 - Added a small tracked CounterFact-style benchmark and method-agnostic
   evaluator for efficacy, generalization, and specificity.
+- Continuation audit moved shared log-likelihood scoring into `data/` so both
+  method and baseline scripts avoid solution-to-baseline coupling.
 
 ## Results
 
@@ -39,6 +41,8 @@
 - The first generated scores showed a benchmark construction bug: neighborhood
   prompts used answers identical to the edited target. The dataset has been
   corrected so specificity is a real locality constraint.
+- Continuation audit found that the baseline runner imported a scoring helper
+  from `method/`; this has been fixed by moving the helper to `data/`.
 
 ## Deviations from Paper
 

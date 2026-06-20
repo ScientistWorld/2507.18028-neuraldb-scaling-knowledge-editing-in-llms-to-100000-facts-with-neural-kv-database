@@ -8,9 +8,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-import sys
-sys.path.append(str(Path(__file__).resolve().parents[1] / "method"))
-from neuraldb import score_fact  # only used by the baseline runner, never by eval
+from data.fact_scoring import score_fact
 
 
 def main() -> None:

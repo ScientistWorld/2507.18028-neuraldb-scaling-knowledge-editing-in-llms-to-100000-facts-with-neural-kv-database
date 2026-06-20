@@ -6,6 +6,8 @@ from typing import Any, Iterable
 import torch
 import torch.nn.functional as F
 
+from data.fact_scoring import tokenize
+
 
 @dataclass
 class NeuralDBConfig:
@@ -25,43 +27,19 @@ def _gpt2_mlp(block: Any):
     return block.mlp
 
 
-def _tokenize(tokenizer: Any, text: str, device: torch.device) -> dict[str, torch.Tensor]:
-    return tokenizer(text, return_tensors="pt", add_special_tokens=False).to(device)
-
-
 def _last_prompt_index(input_ids: torch.Tensor) -> int:
     return int(input_ids.shape[1] - 1)
 
 
 def _last_subject_index(tokenizer: Any, prompt: str, subject: str, device: torch.device) -> int:
-    prompt_ids = _tokenize(tokenizer, prompt, device)["input_ids"][0].tolist()
-    subject_ids = _tokenize(tokenizer, subject, device)["input_ids"][0].tolist()
+    prompt_ids = tokenize(tokenizer, prompt, device)["input_ids"][0].tolist()
+    subject_ids = tokenize(tokenizer, subject, device)["input_ids"][0].tolist()
     if not subject_ids:
         return len(prompt_ids) - 1
     for start in range(0, len(prompt_ids) - len(subject_ids) + 1):
         if prompt_ids[start : start + len(subject_ids)] == subject_ids:
             return start + len(subject_ids) - 1
     return len(prompt_ids) - 1
-
-
-def _candidate_logprob(
-    model: Any,
-    tokenizer: Any,
-    prompt: str,
-    candidate: str,
-    device: torch.device,
-) -> float:
-    prompt_ids = _tokenize(tokenizer, prompt, device)["input_ids"]
-    candidate_ids = _tokenize(tokenizer, candidate, device)["input_ids"]
-    input_ids = torch.cat([prompt_ids, candidate_ids], dim=1)
-    with torch.no_grad():
-        logits = model(input_ids).logits
-        log_probs = F.log_softmax(logits[:, :-1, :], dim=-1)
-        start = prompt_ids.shape[1] - 1
-        total = torch.zeros((), device=device)
-        for offset, token_id in enumerate(candidate_ids[0]):
-            total = total + log_probs[0, start + offset, token_id]
-    return float(total.detach().cpu())
 
 
 def get_mlp_key(model: Any, tokenizer: Any, text: str, layer: int, device: torch.device) -> torch.Tensor:
@@ -74,7 +52,7 @@ def get_mlp_key(model: Any, tokenizer: Any, text: str, layer: int, device: torch
 
     handle = mlp.c_fc.register_forward_hook(hook)
     try:
-        encoded = _tokenize(tokenizer, text, device)
+        encoded = tokenize(tokenizer, text, device)
         model(**encoded)
     finally:
         handle.remove()
@@ -132,13 +110,13 @@ def optimize_residual(
     residual = torch.zeros(d_model, device=device, requires_grad=True)
     opt = torch.optim.Adam([residual], lr=lr)
 
-    prompt_ids = _tokenize(tokenizer, prompt, device)["input_ids"]
-    target_ids = _tokenize(tokenizer, target, device)["input_ids"]
+    prompt_ids = tokenize(tokenizer, prompt, device)["input_ids"]
+    target_ids = tokenize(tokenizer, target, device)["input_ids"]
     input_ids = torch.cat([prompt_ids, target_ids], dim=1)
     patch_pos = _last_subject_index(tokenizer, prompt, subject, device)
 
     kl_text = f"{subject} is a"
-    kl_prompt = _tokenize(tokenizer, kl_text, device)["input_ids"]
+    kl_prompt = tokenize(tokenizer, kl_text, device)["input_ids"]
     kl_patch_pos = _last_subject_index(tokenizer, kl_text, subject, device)
     with torch.no_grad():
         base_kl_logits = model(kl_prompt).logits[:, -1, :].detach()
@@ -200,34 +178,6 @@ class NeuralDBGatedPatch:
         for handle in self.handles:
             handle.remove()
         self.handles = []
-
-
-def score_fact(
-    model: Any,
-    tokenizer: Any,
-    fact: dict[str, Any],
-    device: torch.device,
-) -> dict[str, Any]:
-    edited = _candidate_logprob(model, tokenizer, fact["prompt"], fact["target_new"], device)
-    original = _candidate_logprob(model, tokenizer, fact["prompt"], fact["target_true"], device)
-    paraphrases = []
-    for para in fact.get("paraphrase_prompts", []):
-        new_lp = _candidate_logprob(model, tokenizer, para, fact["target_new"], device)
-        old_lp = _candidate_logprob(model, tokenizer, para, fact["target_true"], device)
-        paraphrases.append({"prompt": para, "target_new_logprob": new_lp, "target_true_logprob": old_lp})
-    neigh_new = _candidate_logprob(model, tokenizer, fact["neighborhood_prompt"], fact["target_new"], device)
-    neigh_true = _candidate_logprob(model, tokenizer, fact["neighborhood_prompt"], fact["neighborhood_true"], device)
-    return {
-        "id": fact["id"],
-        "target_new_logprob": edited,
-        "target_true_logprob": original,
-        "efficacy_success": edited > original,
-        "paraphrases": paraphrases,
-        "generalization_success": bool(paraphrases and sum(p["target_new_logprob"] > p["target_true_logprob"] for p in paraphrases) / len(paraphrases) >= 0.5),
-        "neighborhood_new_logprob": neigh_new,
-        "neighborhood_true_logprob": neigh_true,
-        "specificity_success": neigh_true > neigh_new,
-    }
 
 
 def build_neuraldb(
