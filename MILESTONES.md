@@ -39,3 +39,4 @@
   100.0 generalization, and 100.0 specificity on the corrected mini benchmark.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.
