@@ -1,6 +1,8 @@
-# IMPORTANT: Once action is submit or done, stop and let the scheduler act.
-action: done
-gpus: 0
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
 test: false
-milestone: core_claim
-notes: "Aligned NeuralDB reproduction reached core_claim on the corrected mini CounterFact-style benchmark: efficacy 100.0, generalization 100.0, specificity 100.0 versus pre-edit 0.0/12.5/100.0. Environment, scripts, scoring, and documentation validate successfully."
+milestone: method_runs
+notes: ""
