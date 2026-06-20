@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -23,5 +23,13 @@
   `scoring/scores.json`.
 - The run exposed an invalid mini-benchmark specificity setup, so `core_claim`
   is not claimed until the corrected benchmark is rerun.
+
+### [2026-06-20 05:15] - core_claim
+- Job `e299fef4-4b9` completed with exit code 0 on the corrected mini benchmark.
+- NeuralDB improved efficacy from 0.0 to 62.5 and generalization from 12.5 to
+  75.0 while preserving specificity at 100.0.
+- This supports the paper's central claim at scaled-down model/data size:
+  factual edits can be retrieved while leaving unrelated neighborhood facts
+  unchanged.
 
 ## Stop Justification

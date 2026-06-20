@@ -17,13 +17,16 @@
   specificity 0.0. These are not accepted as a core-claim result because the
   original mini dataset accidentally made each neighborhood answer identical to
   the edited target, so specificity could not be positive.
+- Job `e299fef4-4b9` on the corrected benchmark reached `core_claim`:
+  `pre_edit` efficacy 0.0, generalization 12.5, specificity 100.0;
+  `neuraldb` efficacy 62.5, generalization 75.0, specificity 100.0.
 
 ## Remaining
 
-- Run the first GPU smoke test.
-- Rerun the corrected benchmark with a small layer/gamma sweep and inspect
-  whether NeuralDB improves efficacy without collapsing specificity.
-- Scale beyond the mini benchmark if budget remains.
+- Rerun after subject-token residual alignment, which better matches the
+  paper's locate-and-edit computation.
+- If the aligned run preserves the core-claim result, scale beyond the mini
+  benchmark or add another model/dataset setting if budget remains.
 
 ## Issues
 

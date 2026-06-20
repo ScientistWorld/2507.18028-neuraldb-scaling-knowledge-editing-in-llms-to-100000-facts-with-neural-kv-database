@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Iterable
+from typing import Any, Iterable
 
 import torch
 import torch.nn.functional as F
@@ -31,6 +31,17 @@ def _tokenize(tokenizer: Any, text: str, device: torch.device) -> dict[str, torc
 
 def _last_prompt_index(input_ids: torch.Tensor) -> int:
     return int(input_ids.shape[1] - 1)
+
+
+def _last_subject_index(tokenizer: Any, prompt: str, subject: str, device: torch.device) -> int:
+    prompt_ids = _tokenize(tokenizer, prompt, device)["input_ids"][0].tolist()
+    subject_ids = _tokenize(tokenizer, subject, device)["input_ids"][0].tolist()
+    if not subject_ids:
+        return len(prompt_ids) - 1
+    for start in range(0, len(prompt_ids) - len(subject_ids) + 1):
+        if prompt_ids[start : start + len(subject_ids)] == subject_ids:
+            return start + len(subject_ids) - 1
+    return len(prompt_ids) - 1
 
 
 def _candidate_logprob(
@@ -106,6 +117,7 @@ class ResidualInjector:
 def optimize_residual(
     model: Any,
     tokenizer: Any,
+    subject: str,
     prompt: str,
     target: str,
     layer: int,
@@ -123,9 +135,11 @@ def optimize_residual(
     prompt_ids = _tokenize(tokenizer, prompt, device)["input_ids"]
     target_ids = _tokenize(tokenizer, target, device)["input_ids"]
     input_ids = torch.cat([prompt_ids, target_ids], dim=1)
-    patch_pos = _last_prompt_index(prompt_ids)
+    patch_pos = _last_subject_index(tokenizer, prompt, subject, device)
 
-    kl_prompt = _tokenize(tokenizer, f"{prompt.split(' is ')[0]} is a", device)["input_ids"]
+    kl_text = f"{subject} is a"
+    kl_prompt = _tokenize(tokenizer, kl_text, device)["input_ids"]
+    kl_patch_pos = _last_subject_index(tokenizer, kl_text, subject, device)
     with torch.no_grad():
         base_kl_logits = model(kl_prompt).logits[:, -1, :].detach()
 
@@ -136,7 +150,7 @@ def optimize_residual(
         shift_logits = logits[:, prompt_ids.shape[1] - 1 : -1, :]
         nll = F.cross_entropy(shift_logits.reshape(-1, shift_logits.shape[-1]), target_ids.reshape(-1))
         if kl_weight > 0:
-            with ResidualInjector(mlp, residual, _last_prompt_index(kl_prompt)):
+            with ResidualInjector(mlp, residual, kl_patch_pos):
                 kl_logits = model(kl_prompt).logits[:, -1, :]
             kl = F.kl_div(
                 F.log_softmax(kl_logits, dim=-1),
@@ -232,6 +246,7 @@ def build_neuraldb(
             optimize_residual(
                 model,
                 tokenizer,
+                fact["subject"],
                 fact["prompt"],
                 fact["target_new"],
                 config.layer,

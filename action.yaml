@@ -2,5 +2,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Run corrected CounterFact-style benchmark with a small NeuralDB layer/gamma sweep; previous job proved method_runs but exposed invalid specificity labels."
+milestone: core_claim
+notes: "Core claim reached on corrected mini benchmark; rerun sweep after aligning residual optimization to the subject-token key location."
