@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "results": {
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 6.25,
+          "specificity": 68.75
+        },
+        "neuraldb": {
+          "efficacy": 50.0,
+          "generalization": 62.5,
+          "specificity": 62.5
+        }
+      }
+    },
+    "counterfact_public_16": {
+      "results": {
+        "pre_edit": {
+          "efficacy": 37.5,
+          "generalization": 37.5,
+          "specificity": 61.25
+        },
+        "neuraldb": {
+          "efficacy": 75.0,
+          "generalization": 53.125,
+          "specificity": 58.75
+        }
+      }
+    }
+  }
+}
