@@ -5,9 +5,12 @@
       "weight": 0.2,
       "primary_metric": "efficacy",
       "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7},
-        "specificity": {"higher_is_better": true, "coefficient": 0.8}
+        "efficacy": {"higher_is_better": true, "coefficient": 1.0, "description": "Share of edited prompts where the requested new object is preferred over the original object."},
+        "generalization": {"higher_is_better": true, "coefficient": 0.7, "description": "Share of paraphrased edited prompts where the requested new object is preferred."},
+        "specificity": {"higher_is_better": true, "coefficient": 0.8, "description": "Share of neighborhood prompts where the unedited correct object is still preferred."},
+        "edit_margin": {"higher_is_better": true, "coefficient": 2.0, "description": "Average log-probability margin of the requested new object over the original object on edited prompts."},
+        "paraphrase_margin": {"higher_is_better": true, "coefficient": 1.4, "description": "Average log-probability margin of the requested new object over the original object on paraphrased edited prompts."},
+        "neighborhood_margin": {"higher_is_better": true, "coefficient": 1.6, "description": "Average log-probability margin of the unedited correct object over the edited object on neighborhood prompts."}
       },
       "results": {
         "pre_edit": {"type": "baseline"},
@@ -19,9 +22,12 @@
       "weight": 0.35,
       "primary_metric": "efficacy",
       "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7},
-        "specificity": {"higher_is_better": true, "coefficient": 0.8}
+        "efficacy": {"higher_is_better": true, "coefficient": 1.0, "description": "Share of edited prompts where the requested new object is preferred over the original object."},
+        "generalization": {"higher_is_better": true, "coefficient": 0.7, "description": "Share of paraphrased edited prompts where the requested new object is preferred."},
+        "specificity": {"higher_is_better": true, "coefficient": 0.8, "description": "Share of neighborhood prompts where the unedited correct object is still preferred."},
+        "edit_margin": {"higher_is_better": true, "coefficient": 2.0, "description": "Average log-probability margin of the requested new object over the original object on edited prompts."},
+        "paraphrase_margin": {"higher_is_better": true, "coefficient": 1.4, "description": "Average log-probability margin of the requested new object over the original object on paraphrased edited prompts."},
+        "neighborhood_margin": {"higher_is_better": true, "coefficient": 1.6, "description": "Average log-probability margin of the unedited correct object over the edited object on neighborhood prompts."}
       },
       "results": {
         "pre_edit": {"type": "baseline"},
@@ -33,9 +39,12 @@
       "weight": 0.45,
       "primary_metric": "efficacy",
       "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7},
-        "specificity": {"higher_is_better": true, "coefficient": 0.8}
+        "efficacy": {"higher_is_better": true, "coefficient": 1.0, "description": "Share of edited prompts where the requested new object is preferred over the original object."},
+        "generalization": {"higher_is_better": true, "coefficient": 0.7, "description": "Share of paraphrased edited prompts where the requested new object is preferred."},
+        "specificity": {"higher_is_better": true, "coefficient": 0.8, "description": "Share of neighborhood prompts where the unedited correct object is still preferred."},
+        "edit_margin": {"higher_is_better": true, "coefficient": 2.0, "description": "Average log-probability margin of the requested new object over the original object on edited prompts."},
+        "paraphrase_margin": {"higher_is_better": true, "coefficient": 1.4, "description": "Average log-probability margin of the requested new object over the original object on paraphrased edited prompts."},
+        "neighborhood_margin": {"higher_is_better": true, "coefficient": 1.6, "description": "Average log-probability margin of the unedited correct object over the edited object on neighborhood prompts."}
       },
       "results": {
         "pre_edit": {"type": "baseline"},

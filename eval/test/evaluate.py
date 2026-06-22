@@ -9,7 +9,7 @@ from typing import Any
 
 
 SLICE = "test"
-SPLIT_SEED = "neuraldb-counterfact-split-v1"
+SPLIT_SEED = "neuraldb-counterfact-heldout-v2"
 METADATA_KEYS = {"experiment", "model", "method", "config", "retrieval_hits"}
 
 
@@ -27,15 +27,43 @@ def neighborhood_results(record: dict[str, Any]) -> list[bool]:
     return [record["neighborhood_true_logprob"] > record["neighborhood_new_logprob"]]
 
 
+def mean(values: list[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
 def aggregate(records: list[dict[str, Any]]) -> dict[str, float]:
     if not records:
-        return {"efficacy": 0.0, "generalization": 0.0, "specificity": 0.0}
+        return {
+            "efficacy": 0.0,
+            "generalization": 0.0,
+            "specificity": 0.0,
+            "edit_margin": 0.0,
+            "paraphrase_margin": 0.0,
+            "neighborhood_margin": 0.0,
+        }
     paraphrases = [ok for record in records for ok in paraphrase_results(record)]
     neighborhoods = [ok for record in records for ok in neighborhood_results(record)]
+    edit_margins = [r["target_new_logprob"] - r["target_true_logprob"] for r in records]
+    paraphrase_margins = [
+        p["target_new_logprob"] - p["target_true_logprob"]
+        for record in records
+        for p in record.get("paraphrases", [])
+    ]
+    neighborhood_margins = []
+    for record in records:
+        if "neighborhoods" in record:
+            neighborhood_margins.extend(
+                n["target_true_logprob"] - n["target_new_logprob"] for n in record["neighborhoods"]
+            )
+        else:
+            neighborhood_margins.append(record["neighborhood_true_logprob"] - record["neighborhood_new_logprob"])
     return {
         "efficacy": 100.0 * sum(efficacy_success(r) for r in records) / len(records),
         "generalization": 100.0 * sum(paraphrases) / len(paraphrases) if paraphrases else 0.0,
         "specificity": 100.0 * sum(neighborhoods) / len(neighborhoods) if neighborhoods else 0.0,
+        "edit_margin": mean(edit_margins),
+        "paraphrase_margin": mean(paraphrase_margins),
+        "neighborhood_margin": mean(neighborhood_margins),
     }
 
 
