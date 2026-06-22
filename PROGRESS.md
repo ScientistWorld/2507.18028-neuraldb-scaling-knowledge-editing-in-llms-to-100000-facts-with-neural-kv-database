@@ -45,6 +45,11 @@
   70.625; `neuraldb` scored efficacy 68.75, generalization 53.125,
   specificity 61.25. The larger public subset preserves the same benefit
   pattern, with a moderate locality trade-off.
+- The standalone evaluator now also reports log-probability margin metrics for
+  edited prompts, paraphrases, and neighborhoods. On `counterfact_public_32`,
+  NeuralDB improves the edit margin from -1.472 to 0.676 and paraphrase margin
+  from -1.629 to 0.086, while the neighborhood margin remains positive at
+  1.165.
 
 ## Remaining
 
@@ -77,6 +82,8 @@
   now keeps `pre_edit` as a baseline key but omits full-scale LLaMA3 baseline
   numbers for the scaled experiments; the measured local baseline remains in
   `scores.json`.
+- `python validate.py --compare` passes after refreshing `scores.json`,
+  `scores_train.json`, and `scores_test.json`.
 
 ## Deviations from Paper
 

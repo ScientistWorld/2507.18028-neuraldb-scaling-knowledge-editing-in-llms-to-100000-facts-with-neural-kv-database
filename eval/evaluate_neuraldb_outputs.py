@@ -21,13 +21,37 @@ def neighborhood_results(record: dict) -> list[bool]:
 
 def aggregate(records: list[dict]) -> dict[str, float]:
     if not records:
-        return {"efficacy": 0.0, "generalization": 0.0, "specificity": 0.0}
+        return {
+            "efficacy": 0.0,
+            "generalization": 0.0,
+            "specificity": 0.0,
+            "edit_margin": 0.0,
+            "paraphrase_margin": 0.0,
+            "neighborhood_margin": 0.0,
+        }
     paraphrases = [ok for record in records for ok in paraphrase_results(record)]
     neighborhoods = [ok for record in records for ok in neighborhood_results(record)]
+    edit_margins = [record["target_new_logprob"] - record["target_true_logprob"] for record in records]
+    paraphrase_margins = [
+        para["target_new_logprob"] - para["target_true_logprob"]
+        for record in records
+        for para in record.get("paraphrases", [])
+    ]
+    neighborhood_margins = []
+    for record in records:
+        if "neighborhoods" in record:
+            neighborhood_margins.extend(
+                neigh["target_true_logprob"] - neigh["target_new_logprob"] for neigh in record["neighborhoods"]
+            )
+        else:
+            neighborhood_margins.append(record["neighborhood_true_logprob"] - record["neighborhood_new_logprob"])
     return {
         "efficacy": 100.0 * sum(efficacy_success(r) for r in records) / len(records),
         "generalization": 100.0 * sum(paraphrases) / len(paraphrases) if paraphrases else 0.0,
         "specificity": 100.0 * sum(neighborhoods) / len(neighborhoods) if neighborhoods else 0.0,
+        "edit_margin": sum(edit_margins) / len(edit_margins),
+        "paraphrase_margin": sum(paraphrase_margins) / len(paraphrase_margins) if paraphrase_margins else 0.0,
+        "neighborhood_margin": sum(neighborhood_margins) / len(neighborhood_margins) if neighborhood_margins else 0.0,
     }
 
 

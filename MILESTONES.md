@@ -26,5 +26,9 @@
 - On public CounterFact-32, NeuralDB improved efficacy from 34.375 to 68.75 and generalization from 29.6875 to 53.125, with specificity 61.25 compared with the pre-edit baseline's 70.625.
 - The core edit/generalization/locality pattern is now reproduced on an additional public-data setting beyond the minimum.
 
+### [2026-06-22 23:18] - core_claim_plus
+- Refreshed the standalone evaluator so `scores.json` includes all declared success-rate and margin metrics.
+- Validation passes with `python validate.py --compare`, including method/eval import separation and train/test score checks.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validation fixed by replacing counterfact_mini's non-comparable full-paper reference with the local smoke-test efficacy."
+notes: "NeuralDB core claim plus is reproduced on public CounterFact-16 and CounterFact-32. Standalone and split evaluators pass validation with success-rate and margin metrics."
