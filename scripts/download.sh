@@ -10,11 +10,17 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/distilgpt2/config.json ]; then
+if [ ! -e data/downloads/distilgpt2/model.safetensors ]; then
   mkdir -p data/downloads/distilgpt2
   huggingface-cli download distilgpt2 \
-    --local-dir data/downloads/distilgpt2 \
-    --local-dir-use-symlinks False
+    config.json \
+    generation_config.json \
+    merges.txt \
+    model.safetensors \
+    tokenizer.json \
+    tokenizer_config.json \
+    vocab.json \
+    --local-dir data/downloads/distilgpt2
 fi
 
 if [ ! -e data/downloads/counterfact.json ]; then
