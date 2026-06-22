@@ -35,5 +35,10 @@
 - Generalized the standalone evaluator to score any method key in the shared prediction artifact schema.
 - Cleaned method-facing language out of problem/evaluation guidance and revalidated the workspace.
 
+### [2026-06-22 23:25] - core_claim_plus
+- Updated the scheduler entrypoint so the next job regenerates NeuralDB outputs for mini, public CounterFact-16, and public CounterFact-32 before running all evaluators.
+- Removed an unused NeuralDB-specific selector from `eval/` so the evaluator surface stays method-agnostic.
+- Submitting a fresh GPU smoke job to prove the packaged environment can reproduce the current scores from method code and downloaded data, not stale ignored outputs.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`; a final regeneration job is being submitted to refresh artifacts end-to-end.

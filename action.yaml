@@ -1,6 +1,6 @@
-# Final verification completed.
-action: done
-gpus: 0
+# Fresh end-to-end regeneration job.
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed. Evaluator is reusable for arbitrary method keys, method-agnostic docs are cleaned, and validation passes at core_claim_plus."
+notes: "Regenerate NeuralDB outputs for mini, public CounterFact-16, and public CounterFact-32, then run full/train/test evaluation and validate the reusable scoring contract."

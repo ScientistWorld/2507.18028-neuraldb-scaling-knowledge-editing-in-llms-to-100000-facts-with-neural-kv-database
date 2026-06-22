@@ -50,6 +50,10 @@
   NeuralDB improves the edit margin from -1.472 to 0.676 and paraphrase margin
   from -1.629 to 0.086, while the neighborhood margin remains positive at
   1.165.
+- The scheduler entrypoint now regenerates all three scored NeuralDB artifacts
+  from method code before running `scripts/evaluate.sh`,
+  `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and
+  `python validate.py --compare`.
 
 ## Remaining
 
@@ -84,6 +88,12 @@
   `scores.json`.
 - `python validate.py --compare` passes after refreshing `scores.json`,
   `scores_train.json`, and `scores_test.json`.
+- A continuation audit found that `scripts/run.sh` only evaluated existing
+  ignored outputs. It now performs fresh method runs first, so a submitted job
+  validates reproducibility instead of stale artifacts.
+- An unused NeuralDB-only selector was removed from `eval/`; the active
+  evaluator remains method-agnostic and discovers method result arrays from
+  prediction artifacts.
 
 ## Deviations from Paper
 

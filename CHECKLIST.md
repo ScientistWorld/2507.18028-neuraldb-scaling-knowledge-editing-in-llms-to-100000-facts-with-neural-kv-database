@@ -17,3 +17,5 @@
 - [x] Add and run 32-record public CounterFact expansion.
 - [x] `core_claim_plus` — NeuralDB reproduces the core pattern on the larger
   public CounterFact subset.
+- [x] Make the scheduler entrypoint regenerate method outputs before
+  evaluation instead of relying on ignored artifacts.
