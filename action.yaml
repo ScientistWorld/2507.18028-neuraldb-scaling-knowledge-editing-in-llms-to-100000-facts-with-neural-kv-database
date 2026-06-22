@@ -1,6 +1,4 @@
-# Fresh end-to-end regeneration job.
-action: submit
-gpus: 1
-test: false
+# Final verification complete.
+action: done
 milestone: core_claim_plus
-notes: "Regenerate NeuralDB outputs for mini, public CounterFact-16, and public CounterFact-32, then run full/train/test evaluation and validate the reusable scoring contract."
+notes: "Final verification passed; workspace is ready as a scaled-down NeuralDB research gym."

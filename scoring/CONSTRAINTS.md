@@ -19,9 +19,9 @@ outputs inside the evaluator.
 
 ## Model Scale
 
-For direct comparison on `counterfact_mini`, use the downloaded `distilgpt2`
-weights in `data/downloads/distilgpt2`. Larger models or larger edit sets must
-be recorded as separate experiments.
+For direct comparison on the existing scored experiments, use the downloaded
+`distilgpt2` weights in `data/downloads/distilgpt2`. Larger models or larger
+edit sets must be recorded as separate experiments.
 
 ## Compliance Checklist
 
@@ -30,4 +30,4 @@ be recorded as separate experiments.
 - [ ] Uses `data/neuraldb/counterfact_mini.json` unchanged for `counterfact_mini`
 - [ ] Uses the shared artifact schema consumed by `scripts/evaluate.sh`
 - [ ] Does not change benchmark labels or omit examples
-- [ ] Direct `counterfact_mini` comparison uses `distilgpt2`
+- [ ] Direct comparison on existing scored experiments uses `distilgpt2`

@@ -40,5 +40,10 @@
 - Removed an unused NeuralDB-specific selector from `eval/` so the evaluator surface stays method-agnostic.
 - Submitting a fresh GPU smoke job to prove the packaged environment can reproduce the current scores from method code and downloaded data, not stale ignored outputs.
 
+### [2026-06-22 23:35] - core_claim_plus
+- Final verification passed `python validate.py --compare`.
+- Confirmed the strict method-agnostic files, scoring files, train/test evaluators, and download sources are suitable for gym use.
+- Kept the milestone at `core_claim_plus`.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; a final regeneration job is being submitted to refresh artifacts end-to-end.
+- Completed at milestone `core_claim_plus`; final verification found the workspace ready for gym use with scaled-down public CounterFact experiments.

@@ -54,6 +54,8 @@
   from method code before running `scripts/evaluate.sh`,
   `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and
   `python validate.py --compare`.
+- Final verification confirmed the current scoring contract, train/test split,
+  method-agnostic docs, and verified download URLs are ready for reuse.
 
 ## Remaining
 
@@ -94,6 +96,8 @@
 - An unused NeuralDB-only selector was removed from `eval/`; the active
   evaluator remains method-agnostic and discovers method result arrays from
   prediction artifacts.
+- The final verifier left unrelated system/root changes alone and only updated
+  verification/status documentation.
 
 ## Deviations from Paper
 
