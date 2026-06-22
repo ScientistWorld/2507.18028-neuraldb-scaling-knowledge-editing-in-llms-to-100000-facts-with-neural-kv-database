@@ -46,4 +46,4 @@
 - Kept the milestone at `core_claim_plus`.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; final verification found the workspace ready for gym use with scaled-down public CounterFact experiments.
+- Completed at milestone `core_claim_plus`.
