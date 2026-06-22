@@ -30,5 +30,10 @@
 - Refreshed the standalone evaluator so `scores.json` includes all declared success-rate and margin metrics.
 - Validation passes with `python validate.py --compare`, including method/eval import separation and train/test score checks.
 
+### [2026-06-22 23:22] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Generalized the standalone evaluator to score any method key in the shared prediction artifact schema.
+- Cleaned method-facing language out of problem/evaluation guidance and revalidated the workspace.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

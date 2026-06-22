@@ -1,6 +1,6 @@
-# Split evaluation completed.
+# Final verification completed.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "NeuralDB core claim plus is reproduced on public CounterFact-16 and CounterFact-32. Standalone and split evaluators pass validation with success-rate and margin metrics."
+notes: "Final verification passed. Evaluator is reusable for arbitrary method keys, method-agnostic docs are cleaned, and validation passes at core_claim_plus."

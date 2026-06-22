@@ -13,9 +13,9 @@ examples, or evaluating on different prompts.
 
 ## Evaluation
 
-Emit method artifacts in the same schema consumed by
-`eval/evaluate_neuraldb_outputs.py`. Do not import the submitted method from
-`eval/`, and do not regenerate method outputs inside the evaluator.
+Emit method artifacts in the same schema consumed by `scripts/evaluate.sh`. Do
+not import the submitted method from `eval/`, and do not regenerate method
+outputs inside the evaluator.
 
 ## Model Scale
 
@@ -28,6 +28,6 @@ be recorded as separate experiments.
 - [ ] Uses `data/neuraldb/counterfact_public_32.json` unchanged for the main public-data score
 - [ ] Uses `data/neuraldb/counterfact_public_16.json` unchanged for the smaller public-data score
 - [ ] Uses `data/neuraldb/counterfact_mini.json` unchanged for `counterfact_mini`
-- [ ] Uses the shared artifact schema consumed by `eval/evaluate_neuraldb_outputs.py`
+- [ ] Uses the shared artifact schema consumed by `scripts/evaluate.sh`
 - [ ] Does not change benchmark labels or omit examples
 - [ ] Direct `counterfact_mini` comparison uses `distilgpt2`

@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Iterable
 from pathlib import Path
+from typing import Any
+
+
+METADATA_KEYS = {"experiment", "model", "method", "config", "retrieval_hits"}
+METHOD_ALIASES = {"baseline": "pre_edit"}
 
 
 def efficacy_success(record: dict) -> bool:
@@ -55,27 +61,67 @@ def aggregate(records: list[dict]) -> dict[str, float]:
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="outputs/neuraldb_counterfact_mini/predictions.json")
-    parser.add_argument("--scores", default="scoring/scores.json")
-    args = parser.parse_args()
+def is_method_records(value: Any) -> bool:
+    if not isinstance(value, list) or not value:
+        return False
+    first = value[0]
+    return isinstance(first, dict) and "target_new_logprob" in first and "target_true_logprob" in first
 
-    artifact = json.loads(Path(args.input).read_text())
-    results = {}
-    if "baseline" in artifact:
-        results["pre_edit"] = aggregate(artifact["baseline"])
-    if "neuraldb" in artifact:
-        results["neuraldb"] = aggregate(artifact["neuraldb"])
 
-    experiment = artifact.get("experiment", "counterfact_mini")
-    scores_path = Path(args.scores)
+def artifact_methods(artifact: dict[str, Any]) -> dict[str, list[dict]]:
+    methods = {}
+    for key, value in artifact.items():
+        if key in METADATA_KEYS:
+            continue
+        if is_method_records(value):
+            methods[METHOD_ALIASES.get(key, key)] = value
+    return methods
+
+
+def discover_inputs(input_spec: str) -> list[Path]:
+    if any(ch in input_spec for ch in "*?["):
+        paths = [Path(p) for p in sorted(Path().glob(input_spec))]
+    else:
+        paths = [Path(input_spec)]
+    discovered: list[Path] = []
+    for path in paths:
+        if path.is_dir():
+            discovered.extend(sorted(path.glob("*/predictions.json")))
+        else:
+            discovered.append(path)
+    missing = [str(path) for path in discovered if not path.exists()]
+    if missing:
+        raise FileNotFoundError(f"Missing prediction artifact(s): {', '.join(missing)}")
+    if not discovered:
+        raise FileNotFoundError(f"No prediction artifacts found for input: {input_spec}")
+    return discovered
+
+
+def update_scores(scores_path: Path, artifacts: Iterable[Path]) -> dict:
     if scores_path.exists():
         scores = json.loads(scores_path.read_text())
     else:
         scores = {"experiments": {}}
-    scores.setdefault("experiments", {})[experiment] = {"results": results}
+
+    for artifact_path in artifacts:
+        artifact = json.loads(artifact_path.read_text())
+        results = {method: aggregate(records) for method, records in artifact_methods(artifact).items()}
+        if not results:
+            raise ValueError(f"No scoreable method outputs found in {artifact_path}")
+        experiment = artifact.get("experiment", artifact_path.parent.name)
+        scores.setdefault("experiments", {})[experiment] = {"results": results}
+
     scores_path.write_text(json.dumps(scores, indent=2))
+    return scores
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", default="outputs")
+    parser.add_argument("--scores", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    scores = update_scores(Path(args.scores), discover_inputs(args.input))
     print(json.dumps(scores, indent=2))
 
 

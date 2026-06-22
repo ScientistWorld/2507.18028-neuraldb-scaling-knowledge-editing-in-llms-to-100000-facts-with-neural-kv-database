@@ -11,10 +11,21 @@ For the CounterFact-style task it reports:
   over the old target.
 - `specificity`: percent of neighborhood prompts where the correct neighborhood
   target remains more likely than the edited target.
+- `edit_margin`: mean edited-prompt log-likelihood margin between the requested
+  target and the original target.
+- `paraphrase_margin`: mean paraphrase-prompt log-likelihood margin between the
+  requested target and the original target.
+- `neighborhood_margin`: mean neighborhood-prompt log-likelihood margin between
+  the correct neighborhood target and the requested edit target.
 
 The evaluator is method-agnostic and does not import `method/`. Candidate
-methods should emit the same `predictions.json` structure as
-`method/run_neuraldb.py`.
+methods should emit one or more `predictions.json` artifacts. Each artifact must
+include an `experiment` field and one top-level array per scored method. Method
+arrays contain per-example records with `target_new_logprob`,
+`target_true_logprob`, optional `paraphrases` records with the same fields, and
+optional `neighborhoods` records with the same fields. The reserved top-level
+key `baseline` is reported as `pre_edit`; any other method key is reported under
+that key.
 
 The packaged benchmarks are `counterfact_mini`, `counterfact_public_16`, and
-`counterfact_public_32`, all scored with the same three metrics.
+`counterfact_public_32`, all scored with the same metric definitions.
