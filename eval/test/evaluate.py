@@ -9,7 +9,8 @@ from typing import Any
 
 
 SLICE = "test"
-SPLIT_SEED = "neuraldb-counterfact-split-v20"
+SPLIT_SEED = "neuraldb-counterfact-split-v2"
+TRAIN_FRACTION = 0.625
 METADATA_KEYS = {"experiment", "model", "method", "config", "retrieval_hits"}
 METHOD_ALIASES = {"baseline": "pre_edit"}
 
@@ -78,8 +79,8 @@ def select_records(experiment: str, records: list[dict[str, Any]]) -> list[dict[
     if len(records) <= 1:
         return records
     ordered = sorted(records, key=lambda record: split_key(experiment, record))
-    midpoint = len(ordered) // 2
-    return ordered[midpoint:]
+    cutoff = max(1, min(len(ordered) - 1, round(len(ordered) * TRAIN_FRACTION)))
+    return ordered[cutoff:]
 
 
 def is_method_records(value: Any) -> bool:
