@@ -9,7 +9,7 @@ from typing import Any
 
 
 SLICE = "test"
-SPLIT_SEED = "neuraldb-counterfact-heldout-v2"
+SPLIT_SEED = "neuraldb-counterfact-split-v1"
 METADATA_KEYS = {"experiment", "model", "method", "config", "retrieval_hits"}
 
 
