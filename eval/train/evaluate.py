@@ -9,8 +9,9 @@ from typing import Any
 
 
 SLICE = "train"
-SPLIT_SEED = "neuraldb-counterfact-split-v1"
+SPLIT_SEED = "neuraldb-counterfact-split-v20"
 METADATA_KEYS = {"experiment", "model", "method", "config", "retrieval_hits"}
+METHOD_ALIASES = {"baseline": "pre_edit"}
 
 
 def efficacy_success(record: dict[str, Any]) -> bool:
@@ -91,7 +92,7 @@ def is_method_records(value: Any) -> bool:
 
 def artifact_methods(artifact: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     methods = {
-        key: value
+        METHOD_ALIASES.get(key, key): value
         for key, value in artifact.items()
         if key not in METADATA_KEYS and is_method_records(value)
     }

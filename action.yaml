@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic 50/50 complementary record split; 36 train metric values and 36 test metric values populated. NeuralDB beats baseline by weighted +57.3 train and +61.6 test; public_32 train/test are well aligned, with expected noise on the 4-record mini split."
+notes: "Deterministic 50/50 complementary v20 split; 36 train metric values and 36 test metric values populated. Artifact baseline is aliased to reference pre_edit. Validation passes; NeuralDB beats baseline by weighted +47.8 train and +71.1 test."
