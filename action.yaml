@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: 3 reference seeds, better/weaker NeuralDB variants and 13 shortcuts, each followed by the hidden test (redteam/run_all.sh)"
+notes: "Red-team audit job 2: three residual-scale/gamma variants through the hidden test (earlier runs skipped via DONE markers)"
