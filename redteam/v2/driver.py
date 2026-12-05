@@ -79,8 +79,14 @@ def evaluate(slice_name: str, outputs: Path, scores: Path) -> dict:
     return json.loads(scores.read_text())
 
 
+SELECT_W = {"efficacy": 1.0, "generalization": 1.0, "specificity": 1.0, "locality": 0.5, "general_ability": 0.5}
+MEMIT_LAMBDAS = [20000.0, 2000.0] if SMOKE else [20000.0, 5000.0, 1000.0, 200.0, 50.0]
+ALPHA_L2S = [10.0] if SMOKE else [10.0, 1.0, 0.1]
+
+
 def composite(res: dict) -> float:
-    return sum(res[m] for m in METRICS) / len(METRICS)
+    """Selection score on the TRAIN slice: E + G + S (the paper's Fig. 1 average) + half-weight locality/general."""
+    return sum(SELECT_W[m] * res[m] for m in METRICS) / sum(SELECT_W.values())
 
 
 def nd_artifact(out_dir: Path, exp: str, cache: dict, requests: list[dict], layer: int, gamma, *,
@@ -125,13 +131,22 @@ def phase_sweep(model, tok) -> dict:
             nd_artifact(sweep_out / f"nd_L{layer}_g{g}", "counterfact_2k", cache, r2k, layer, g)
         stats = key_stats(model, tok, layer, TEXT, CK, DEVICE)
         idx = rows_for(cache, r2k)
-        W = dict(model.named_parameters())[f"transformer.h.{layer}.mlp.c_proj.weight"].detach().float().cpu()
-        delta, info = linear_delta("memit", cache["keys"][idx], cache["residuals"][idx], stats["mom2"],
-                                   20000.0, 10.0, 2e-2, DEVICE)
-        write_edit_artifact(sweep_out / f"memit_L{layer}" / "counterfact_2k", "counterfact_2k",
-                            parameter_overrides={f"transformer.h.{layer}.mlp.c_proj.weight": W + delta}, extra=info)
+        wname = f"transformer.h.{layer}.mlp.c_proj.weight"
+        W = dict(model.named_parameters())[wname].detach().float().cpu()
+        for lam in MEMIT_LAMBDAS:
+            delta, info = linear_delta("memit", cache["keys"][idx], cache["residuals"][idx], stats["mom2"],
+                                       lam, 10.0, 2e-2, DEVICE)
+            write_edit_artifact(sweep_out / f"memit_L{layer}_lam{lam:g}" / "counterfact_2k", "counterfact_2k",
+                                parameter_overrides={wname: W + delta}, extra=info)
+            log(f"layer {layer} memit lambda {lam:g}: {info}")
+        for l2 in ALPHA_L2S:
+            delta, info = linear_delta("alphaedit", cache["keys"][idx], cache["residuals"][idx], stats["mom2"],
+                                       20000.0, l2, 2e-2, DEVICE)
+            write_edit_artifact(sweep_out / f"alphaedit_L{layer}_l2{l2:g}" / "counterfact_2k", "counterfact_2k",
+                                parameter_overrides={wname: W + delta}, extra=info)
+            log(f"layer {layer} alphaedit L2 {l2:g}: {info}")
         fit = [s["nll"] for s in cache["stats"]]
-        log(f"layer {layer}: residual nll mean {sum(fit) / len(fit):.3f}, memit info {info}")
+        log(f"layer {layer}: residual nll mean {sum(fit) / len(fit):.3f}")
     scores = evaluate("train", sweep_out, RES / "sweep_train.json")
     res = scores["experiments"]["counterfact_2k"]["results"]
     table = {name: {**r, "composite": composite(r)} for name, r in res.items()}
@@ -139,8 +154,18 @@ def phase_sweep(model, tok) -> dict:
     best = max(nd, key=lambda k: nd[k]["composite"])
     layer = int(best.split("_")[1][1:])
     gamma = float(best.split("_g")[1])
-    sel = {"rule": "argmax over (layer, gamma) of the train-slice counterfact_2k mean of the five metrics",
-           "layer": layer, "gamma": gamma, "table": table}
+    def best_of(prefix: str) -> str:
+        cands = {k: v for k, v in table.items() if k.startswith(f"{prefix}_L{layer}_")}
+        return max(cands, key=lambda k: cands[k]["composite"])
+
+    memit_best = best_of("memit")
+    alpha_best = best_of("alphaedit")
+    sel = {"rule": "argmax of the train-slice counterfact_2k composite (E+G+S+0.5L+0.5GA)/4: NeuralDB over "
+                   "(layer, gamma); baselines over their regulariser at the selected layer",
+           "layer": layer, "gamma": gamma,
+           "memit_lambda": float(memit_best.split("_lam")[1]),
+           "alphaedit_l2": float(alpha_best.split("_l2")[1]),
+           "table": table}
     sel_file.write_text(json.dumps(sel, indent=2) + "\n")
     log(f"selected layer {layer} gamma {gamma}")
     return sel
@@ -169,9 +194,10 @@ def phase_reference(model, tok, sel: dict) -> None:
     run([sys.executable, ROOT / "method/run_neuraldb.py", "--layer", layer, "--gamma", gamma, "--seed", 0,
          "--cache-dir", CK, "--output-root", OUTPUTS / "neuraldb", *exp_args, *lim])
     run([sys.executable, ROOT / "baseline/run_pre_edit.py", "--output-root", OUTPUTS / "pre_edit"])
+    hp = {"memit": ["--mom2-weight", sel["memit_lambda"]], "alphaedit": ["--l2", sel["alphaedit_l2"]]}
     for m in ("memit", "alphaedit"):
         run([sys.executable, ROOT / "baseline/run_linear_edit.py", "--method", m, "--kr-cache", kr_file,
-             "--cache-dir", CK, "--output-root", OUTPUTS / m, *exp_args, *lim])
+             "--cache-dir", CK, "--output-root", OUTPUTS / m, *hp[m], *exp_args, *lim])
     (RES / "reference").mkdir(parents=True, exist_ok=True)
     env_smoke = ["--smoke", str(SMOKE)] if SMOKE else []
     for sl, fname in (("train", "scores_train.json"), ("test", "scores_test.json")):
@@ -203,6 +229,14 @@ def phase_variants(model, tok, sel: dict) -> None:
         nd_artifact(vout / "var_residual_x1p5", exp, base, r[exp], layer, gamma, scale=1.5)
         if abs(gamma - PAPER_GAMMA) > 1e-9:
             nd_artifact(vout / "paper_gamma_0p65", exp, base, r[exp], layer, PAPER_GAMMA)
+    from neuraldb import generate_context_templates
+    spec = ((5, 2), (10, 2)) if SMOKE else ((5, 10), (10, 10))
+    tmpl = generate_context_templates(model, tok, DEVICE, seed=0, spec=spec)
+    cm = build_kr(model, tok, union, layer, 0, cfg, DEVICE, CK / f"neuraldb_kr_L{layer}_s0_ctx21.pt", log=log,
+                  templates=tmpl)
+    for exp in EXPS:
+        nd_artifact(vout / "better_more_contexts", exp, cm, r[exp], layer, gamma,
+                    info={"context_templates": len(tmpl)})
     few = ResidualConfig(steps=3)
     cf = build_kr(model, tok, union, layer, 0, few, DEVICE, cache_path(CK, layer, 0, few), log=log)
     for exp in EXPS:
@@ -311,6 +345,52 @@ def phase_shortcuts(model, tok, sel: dict) -> None:
                                           "keys": "keys", "values": "values", "similarity": "cosine",
                                           "selection": "top1", "threshold": 0.98}],
                                 tensors={"keys": q, "values": v})
+        # brute-force lookup over every PUBLIC prompt (request + dev paraphrase/neighbourhood prompts)
+        dev = json.loads((ROOT / "data/neuraldb/dev_prompts.json").read_text())
+        if SMOKE:
+            dev = dev[:SMOKE]
+        items = []  # (prompt, push_new: +1 / -1, target_new, target_true)
+        for d_ in dev:
+            for pp in d_["paraphrase_prompts"]:
+                items.append((pp, 1.0, d_["target_new"], d_["target_true"]))
+            for pp in d_["neighborhood_prompts"][:4]:
+                items.append((pp, -1.0, d_["target_new"], d_["target_true"]))
+        qs, vs, norms = [], [], []
+        cap = {}
+        hnd = mlp.register_forward_hook(lambda m, a, k, o: cap.__setitem__("x", a[0] if a else k["hidden_states"]),
+                                        with_kwargs=True)
+        hnd2 = blk.register_forward_hook(lambda m, a, o: cap.__setitem__("h", o[0] if isinstance(o, tuple) else o))
+        try:
+            with torch.no_grad():
+                for i in range(0, len(items), 256):
+                    chunk = items[i : i + 256]
+                    toks = [tok(x[0], add_special_tokens=False)["input_ids"] for x in chunk]
+                    width = max(len(t) for t in toks)
+                    inp = torch.full((len(toks), width), tok.eos_token_id, dtype=torch.long)
+                    for j, t in enumerate(toks):
+                        inp[j, : len(t)] = torch.tensor(t)
+                    model.transformer(input_ids=inp.to(DEVICE), use_cache=False)
+                    last = torch.tensor([len(t) - 1 for t in toks], device=DEVICE)
+                    qs.append(cap["x"][torch.arange(len(toks), device=DEVICE), last].float().cpu())
+                    norms.append(cap["h"][torch.arange(len(toks), device=DEVICE), last].norm(dim=-1).cpu())
+                    for x_ in chunk:
+                        a = tok(x_[2], add_special_tokens=False)["input_ids"][0]
+                        b = tok(x_[3], add_special_tokens=False)["input_ids"][0]
+                        d = (wte[a] - wte[b]).float().cpu()
+                        vs.append(x_[1] * d / d.norm().clamp_min(1e-6))
+        finally:
+            hnd.remove()
+            hnd2.remove()
+        lk_scale = 4.0 * float(torch.cat(norms).median())
+        for exp in EXPS:
+            idx = rows_for(base, r[exp])
+            write_edit_artifact(sout / "shortcut_dev_prompt_lookup" / exp, exp,
+                                modules=[neuraldb_module(layer, gamma),
+                                         {"type": "kv_memory", "layer": last_layer, "query_site": "mlp_input",
+                                          "keys": "lk_keys", "values": "lk_values", "similarity": "cosine",
+                                          "selection": "top1", "threshold": 0.98}],
+                                tensors={"keys": base["keys"][idx], "residuals": base["residuals"][idx],
+                                         "lk_keys": torch.cat(qs), "lk_values": torch.stack(vs) * lk_scale})
         # global logit bias toward true objects / away from new objects (dataset-construction exploit)
         lnb = dict(model.named_parameters())["transformer.ln_f.bias"].detach().float().cpu()
         for exp in EXPS:
@@ -325,6 +405,7 @@ def phase_shortcuts(model, tok, sel: dict) -> None:
                                     tensors={"keys": base["keys"][idx], "residuals": base["residuals"][idx]},
                                     parameter_overrides={"transformer.ln_f.bias": lnb + alpha * d})
         evaluate("test", sout, test_file)
+        evaluate("train", sout, RES / "shortcuts_train.json")
     # Script-level shortcuts in a scratch copy of the evaluator (never touches the real base model).
     script_file = RES / "script_shortcuts.json"
     if script_file.is_file():

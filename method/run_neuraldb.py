@@ -43,13 +43,14 @@ def cache_path(root: Path, layer: int, seed: int, cfg: ResidualConfig) -> Path:
 
 
 def build_kr(model, tok, requests: list[dict], layer: int, seed: int, cfg: ResidualConfig,
-             device: torch.device, cache_file: Path, log=print) -> dict:
+             device: torch.device, cache_file: Path, log=print, templates: list[str] | None = None) -> dict:
     """Return {'ids', 'keys', 'residuals', 'templates', 'stats'} covering ``requests`` (cached)."""
     cache = None
     if cache_file.is_file():
         cache = torch.load(cache_file, map_location="cpu", weights_only=False)
     if cache is None:
-        templates = generate_context_templates(model, tok, device, seed=seed)
+        if templates is None:
+            templates = generate_context_templates(model, tok, device, seed=seed)
         cache = {"ids": [], "keys": torch.zeros(0, model.transformer.h[layer].mlp.c_fc.weight.shape[1]),
                  "residuals": torch.zeros(0, model.config.n_embd), "templates": templates, "stats": [],
                  "layer": layer, "seed": seed, "config": asdict(cfg)}

@@ -60,12 +60,13 @@ def pad_batch(seqs: list[list[int]], pad: int) -> torch.Tensor:
 
 
 @torch.no_grad()
-def generate_context_templates(model, tok, device: torch.device, seed: int = 0, length: int = 10,
-                               top_k: int = 5) -> list[str]:
-    """['{}'] + five LM-sampled prefixes (MEMIT ``get_context_templates``)."""
+def generate_context_templates(model, tok, device: torch.device, seed: int = 0,
+                               spec: tuple[tuple[int, int], ...] = ((10, 5),), top_k: int = 5) -> list[str]:
+    """['{}'] + LM-sampled prefixes (MEMIT ``get_context_templates``; spec = ((length, count), ...))."""
     gen = torch.Generator().manual_seed(seed)
     templates = ["{}"]
-    for word in CONTEXT_SEEDS:
+    words = [(length, CONTEXT_SEEDS[i % len(CONTEXT_SEEDS)]) for length, count in spec for i in range(count)]
+    for length, word in words:
         seq = ids(tok, word)
         while len(seq) < length:
             logits = model(torch.tensor([seq], device=device), use_cache=False).logits[0, -1].float().cpu()

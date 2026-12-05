@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test (SMOKE=40) of the redesigned gym: NeuralDB batched build, linear L&E baselines, model-scoring train/test evaluators, variants and shortcuts on a tiny subset."
+notes: "Full hardening run: train-slice selection of NeuralDB layer/gamma and baseline regularisers at 2k edits; reference NeuralDB + pre_edit/MEMIT/AlphaEdit at 2k and 10k edits; seeds, weaker/better variants and shortcuts scored through the new model-scoring train/test evaluators."
