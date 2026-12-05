@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim_plus
-notes: "Rescore saved reference, variant and shortcut artifacts with the final evaluators (80% efficacy task floor added); no retraining."
+action: done
+milestone: secondary_claims
+notes: "Hidden test rebuilt: model-applying evaluator on held-out CounterFact prompts at 2k/10k edits, bounded metrics with floors; reference NeuralDB restored to the paper's procedure; better variants beat it by 3-8 seed sd, all shortcuts score below it (HARDENING.md)."

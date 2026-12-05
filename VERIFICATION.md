@@ -1,3 +1,5 @@
+> **Iteration 11 (hardening):** the content below describes the earlier scaled-down gym (8/16/32 edits, method-written log-probabilities). It was replaced by the at-scale, model-scoring gym documented in `HARDENING.md`; the milestone is now `secondary_claims`.
+
 # Verification Report
 
 ## Initial Assessment

@@ -1,34 +1,31 @@
 # Evaluation Targets
 
-## Primary: counterfact_public_32 efficacy
+The targets are the same for both experiments, `counterfact_2k` (weight 0.4) and `counterfact_10k` (weight 0.6). Every target below is a metric in `scoring/reference.json` and is written by both `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`.
 
-Edited prompts from the larger public CounterFact subset should prefer the
-requested new object.
+## Primary: efficacy (coefficient 1.0)
 
-- **Metric:** `efficacy` (higher is better)
+Requested prompts should prefer the new object over the original one. It is measured on all edited facts of the slice, including the 4,000 extra edits per slice in `counterfact_10k`. Below 80% the run counts as failed.
 
-## Constraint: counterfact_public_32 specificity
+## Benefit: generalization (coefficient 1.0)
 
-Same-relation neighborhood prompts should continue to prefer their correct
-unedited target.
+Held-out paraphrases of the edited facts should prefer the new object.
 
-- **Metric:** `specificity` (higher is better)
+## Constraint: specificity (coefficient 1.0)
 
-## Constraint: counterfact_public_32 generalization
+Held-out neighbourhood prompts (other subjects with the same relation and true object) should keep preferring the true object.
 
-Paraphrased prompts should also prefer the edited target.
+## Constraint: locality (coefficient 0.5)
 
-- **Metric:** `generalization` (higher is better)
+On held-out neighbourhood and attribute prompts, the edited model's preference between the two objects should equal the unedited model's.
 
-## Public smoke test: counterfact_public_16
+## Constraint: general_ability (coefficient 0.5)
 
-The 16-record public subset is retained as a faster public-data check. It uses
-the same three metrics as `counterfact_public_32` but is lower weight.
+LAMBADA passages answered correctly by the unedited model should stay correct. Below 50% the run counts as failed.
 
-## Smoke test: counterfact_mini
+## Reference values (hidden test, NeuralDB)
 
-The mini benchmark is retained as a fast end-to-end check. It uses the same
-three metrics as the public settings but is lower weight.
-
-Every target listed here has a matching metric in `scoring/reference.json` and
-must appear in `scoring/scores.json` after evaluation.
+| | efficacy | generalization | specificity | locality | general_ability |
+|---|---|---|---|---|---|
+| counterfact_2k | 94.4 | 96.5 | 66.5 | 97.5 | 100.0 |
+| counterfact_10k | 93.8 | 95.9 | 64.6 | 93.8 | 98.4 |
+| unedited model (both) | 31 | 30.9 | 68.2 | 100 | 100 |

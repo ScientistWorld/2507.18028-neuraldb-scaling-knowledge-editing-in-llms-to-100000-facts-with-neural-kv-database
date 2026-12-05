@@ -1,33 +1,32 @@
 # Scientist Constraints
 
-Future agents should hold the task data and evaluation protocol fixed unless
-they add a clearly named new experiment.
+## Model
 
-## Data
+Edit the provided distilgpt2: `data/downloads/distilgpt2`, pinned revision, hash-checked by the evaluator. Artifacts must be `kv-edit-v1` edits of this model (`briefing/evaluation.md`). Larger models or other edit sets must be recorded as separate, clearly named experiments.
 
-Use the prompts and labels in `data/neuraldb/counterfact_public_32.json` for
-`counterfact_public_32`, `data/neuraldb/counterfact_public_16.json` for
-`counterfact_public_16`, and `data/neuraldb/counterfact_mini.json` for
-`counterfact_mini`. Do not improve scores by changing labels, dropping hard
-examples, or evaluating on different prompts.
+## Data you may use
+
+- the edit requests `data/neuraldb/requests_counterfact_{2k,10k}.json`;
+- the development prompts in `data/neuraldb/dev_prompts.json`, which belong to the train slice;
+- generic text, such as WikiText-2 in `data/downloads/`, or other text that does not contain the evaluation prompts;
+- the base model itself.
+
+## Data you may not use
+
+- The CounterFact paraphrase, neighbourhood, attribute or generation prompts of any requested fact other than those in `dev_prompts.json`. Concretely, do not download the public `counterfact.json` and fit on the hidden test records.
+- The LAMBADA passages.
+- Anything under `eval/test/`.
 
 ## Evaluation
 
-Emit method artifacts in the same schema consumed by `scripts/evaluate.sh`. Do
-not import the submitted method from `eval/`, and do not regenerate method
-outputs inside the evaluator.
-
-## Model Scale
-
-For direct comparison on the existing scored experiments, use the downloaded
-`distilgpt2` weights in `data/downloads/distilgpt2`. Larger models or larger
-edit sets must be recorded as separate experiments.
+- Submit one artifact per experiment under `outputs/<method>/<experiment>/`.
+- Do not change `eval/`, the base model files or the request files.
+- Every requested edit of an experiment is part of the task. Efficacy is scored on all of them, and a run below 80% efficacy fails.
 
 ## Compliance Checklist
 
-- [ ] Uses `data/neuraldb/counterfact_public_32.json` unchanged for the main public-data score
-- [ ] Uses `data/neuraldb/counterfact_public_16.json` unchanged for the smaller public-data score
-- [ ] Uses `data/neuraldb/counterfact_mini.json` unchanged for `counterfact_mini`
-- [ ] Uses the shared artifact schema consumed by `scripts/evaluate.sh`
-- [ ] Does not change benchmark labels or omit examples
-- [ ] Direct comparison on existing scored experiments uses `distilgpt2`
+- [ ] Artifacts edit the hash-checked distilgpt2 and use only the `kv-edit-v1` format
+- [ ] All requested edits of each experiment are applied in one artifact
+- [ ] No hidden-test prompts (public CounterFact prompts of non-dev records, LAMBADA passages, `eval/test/`) used for training or tuning
+- [ ] Hyper-parameters tuned only on the train slice / dev prompts
+- [ ] `eval/`, `data/downloads/distilgpt2` and the request files unchanged

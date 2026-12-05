@@ -1,33 +1,12 @@
-# Train/Test Evaluation Design Notes
+# Train/Test Evaluation Design Notes (iteration 11)
 
-## What I checked
+The earlier notes in this file described the old artifact-of-numbers design, which was replaced in iteration 11. The current design:
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script invokes `eval/train/evaluate.py` and writes `scoring/scores_train.json`; the test script invokes `eval/test/evaluate.py` and writes `scoring/scores_test.json`.
-- Read both slice evaluators. They score method-produced `predictions.json` artifacts and do not import from `method/`, `eval/train/`, or `eval/test/` across the split.
-- Checked for hardcoded method defaults in the train/test shell scripts. The evaluators enumerate method result arrays from each artifact instead.
-- Checked `scoring/reference.json` for paper-agreement metric names. The active metric names measure edit success, generalization, specificity, and log-probability margins rather than agreement with published numbers.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
-- Ran `bash -n` on both train/test shell scripts and grep checks for cross-slice imports and forbidden metric names.
+- **One interface for both slices.** `scripts/evaluate_train.sh` → `eval/train/evaluate.py` → `scoring/scores_train.json`, and `scripts/evaluate_test.sh` → `eval/test/evaluate.py` → `scoring/scores_test.json`. Both take no arguments, score every `outputs/<method>/` directory through the same `kv-edit-v1` artifact interface, share no code and import nothing from the workspace.
+- **Slices.** CounterFact records are split by (relation, true object) group into a public train pool and a hidden test pool (`eval/test/build_split.py`).
+  - Each slice has 1,000 probe records with paraphrase, neighbourhood and attribute prompts, plus 4,000 extra edits scored for efficacy in the 10k experiment, plus 2,000 LAMBADA passages.
+  - Test prompts exist only in `eval/test/data/`.
+- **Self-contained evaluator.** It computes every log-probability itself from the base model plus the artifact, checks the base model's hashes, rewrites the scores file from scratch, and gives failed runs the worst value on every metric.
+- **Train and test agree.** The reference scores alike on both slices: 2k train 94.1/96.1/69.3/97.1/99.6 vs test 94.4/96.5/66.5/97.5/100. A lookup tuned on the public dev prompts lifts train specificity 69 → 85 but does nothing on test.
 
-## What I changed
-
-- Added three margin metrics to both `eval/train/evaluate.py` and `eval/test/evaluate.py`:
-  - `edit_margin`: average `target_new_logprob - target_true_logprob` on edited prompts.
-  - `paraphrase_margin`: average new-over-true margin on paraphrased edited prompts.
-  - `neighborhood_margin`: average true-over-new margin on neighborhood prompts.
-- Added these metrics to every existing experiment in `scoring/reference.json`, with `higher_is_better`, coefficients, and descriptions.
-- Added missing descriptions to the existing `efficacy`, `generalization`, and `specificity` metric definitions.
-- Changed the held-out test slice salt from the visible train split salt to `neuraldb-counterfact-heldout-v2`. This avoids making the hidden test selection a trivial complement of the visible train selection.
-
-## Problems fixed
-
-- The first-pass design used only binary threshold metrics. A method could game those by barely crossing the log-probability threshold while leaving fragile or overconfident edits. The new margin metrics make the score more sensitive to how strongly edits and locality constraints are satisfied.
-- `reference.json` metric entries were missing required `description` fields. They now include the required three fields for all metrics.
-- The original train/test split used the same salt with first-half versus second-half selection. The hidden test evaluator now uses a distinct salt, reducing leakage from visible train code.
-
-## Runtime concerns for the next iteration
-
-- The runner should confirm that margin coefficients are on a sensible scale for the current artifacts. The binary metrics are percentages while margins are log-probability differences, so the coefficients intentionally give margins influence without making them dominate, but this should be checked with actual scores.
-- The smallest experiment slices are still small, especially `counterfact_mini` and `counterfact_public_16`; train/test gaps there may be noisy. The higher-weight `counterfact_public_32` should carry the main signal.
-- The evaluators trust method-produced `predictions.json` artifacts. This follows the existing lightweight artifact-scoring design, but it means the benchmark relies on the method pipeline producing honest log-probability artifacts rather than fabricated numbers.
-- Because the test split now uses an independent hidden salt, train and test are not guaranteed to be exact complements. This improves resistance to inferring held-out IDs from visible train code, but the runner should verify the resulting slice sizes and score variance are acceptable.
+See HARDENING.md for the full report.

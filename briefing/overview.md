@@ -3,14 +3,12 @@
 - **Paper ID:** 2507.18028
 - **Title:** NeuralDB: Scaling Knowledge Editing in LLMs to 100,000 Facts with Neural KV Database
 - **Domain:** Knowledge editing for language models
-- **TL;DR:** NeuralDB stores edited facts as FFN-layer neural key-value entries and retrieves learned residuals only for matching edited facts.
+- **TL;DR:** Edited facts are stored as an FFN-layer key-value database. A gated retrieval adds a learned residual only when the current activation matches an edited fact, which preserves general ability when thousands of facts are edited.
 
-NeuralDB is a scalable knowledge-editing method for language models. Instead of
-solving one large linear weight update, it stores edited facts as neural
-key-value entries in an FFN layer and retrieves a learned residual only when the
-current activation matches an edited fact.
+This gym reproduces the paper's mass-editing setting on distilgpt2: 2,000 and 10,000 simultaneous CounterFact edits.
 
-This workspace implements the NeuralDB computation directly, evaluates the
-edited model on efficacy, paraphrase generalization, and neighborhood
-specificity, and packages public CounterFact-16/32 benchmarks plus a smoke
-test for future agents.
+- **What is scored.** Efficacy, paraphrase generalization, neighbourhood specificity, locality relative to the unedited model, and LAMBADA retention.
+- **How it is scored.** Every number is computed by the evaluator on held-out prompts, from a declarative edit artifact that it applies to the base model itself.
+- **Reference and baselines.** The reference is NeuralDB. The baselines are the unedited model and the MEMIT/AlphaEdit closed forms on the same keys and residuals.
+
+See `briefing/problem.md`, `briefing/evaluation.md` and `HARDENING.md`.

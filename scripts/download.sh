@@ -21,19 +21,13 @@ cd "$(dirname "$0")/.."
 mkdir -p data/downloads
 
 DISTILGPT2_REVISION=2290a62682d06624634c1f46a6ad5be0f47f38aa
-if [ ! -e data/downloads/distilgpt2/model.safetensors ]; then
-  mkdir -p data/downloads/distilgpt2
-  huggingface-cli download distilbert/distilgpt2 \
-    config.json \
-    generation_config.json \
-    merges.txt \
-    model.safetensors \
-    tokenizer.json \
-    tokenizer_config.json \
-    vocab.json \
-    --revision "$DISTILGPT2_REVISION" \
-    --local-dir data/downloads/distilgpt2
-fi
+mkdir -p data/downloads/distilgpt2
+for f in config.json generation_config.json merges.txt model.safetensors tokenizer.json tokenizer_config.json vocab.json; do
+  if [ ! -s "data/downloads/distilgpt2/$f" ]; then
+    curl -L --fail "https://huggingface.co/distilbert/distilgpt2/resolve/${DISTILGPT2_REVISION}/$f" \
+      -o "data/downloads/distilgpt2/$f"
+  fi
+done
 
 if [ ! -e data/downloads/wikitext-2-raw/wiki.train.raw ]; then
   tmpzip="$(mktemp -d)/wikitext-2-raw-v1.zip"

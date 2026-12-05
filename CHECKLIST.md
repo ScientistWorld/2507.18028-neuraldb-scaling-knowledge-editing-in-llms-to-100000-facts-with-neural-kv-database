@@ -19,3 +19,12 @@
   public CounterFact subset.
 - [x] Make the scheduler entrypoint regenerate method outputs before
   evaluation instead of relying on ignored artifacts.
+
+## Iteration 11 (hardening)
+
+- [x] The hidden test scores the edited model itself, through a declarative artifact; method-written numbers are ignored.
+- [x] Held-out prompts exist only in `eval/test/`; the test runs at the paper's scale of 2k and 10k edits.
+- [x] Reference restored to the paper's Appendix F procedure; layer and gamma selected on the train slice.
+- [x] Linear locate-and-edit baselines (MEMIT, AlphaEdit closed forms) on the same keys and residuals.
+- [x] Bounded metrics, failure floors, worst values for failed runs, base-model hash check.
+- [x] Better variants beat the reference beyond seed noise; all shortcuts score below it (HARDENING.md).

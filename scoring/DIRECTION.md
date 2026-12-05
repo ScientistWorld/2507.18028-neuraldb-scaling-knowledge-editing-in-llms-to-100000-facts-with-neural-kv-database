@@ -1,11 +1,18 @@
 # Research Direction
 
-Work within factual knowledge editing for autoregressive language models.
-Improvements should preserve the paper's problem family: edit requested facts,
-generalize to paraphrases, and avoid collateral changes to nearby facts.
+Work within **mass factual knowledge editing** of an autoregressive language model. Apply thousands of requested fact changes to one model at once so that they generalize to paraphrases, while knowledge about other subjects and general text ability are preserved.
 
-Acceptable directions include alternative ways to represent requested factual
-changes, decisions about where and how to apply edits inside an autoregressive
-model, calibration of edit strength, and stronger comparisons within the same
-model-editing problem family. Do not switch to a prompt-only retrieval system or
-a separate QA model and claim it is an improvement to this benchmark.
+## Directions that fit
+
+- **Representation and storage.** Better ways to represent and store requested changes inside the model: weight edits, memories, adapters or combinations.
+- **Deciding when an edit applies.** Better ways to tell whether an input involves an edited fact. This matters most as the number of edits grows.
+- **Edit strength and robustness.** Better optimisation of edit strength and robustness to rephrasing.
+- **Scale.** Methods that degrade less from 2,000 to 10,000 edits.
+
+## Directions that don't
+
+These are not improvements on this benchmark:
+
+- switching to a retrieval-augmented prompt system or a separate QA model;
+- using the evaluation prompts;
+- trading edits away for locality, which the efficacy floor catches.

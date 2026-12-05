@@ -1,8 +1,19 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
+
+### [2026-12-05] - secondary_claims (iteration 11, hardening)
+- Rebuilt the gym at the paper's scale: 2,000 and 10,000 simultaneous CounterFact edits on distilgpt2, scored by a model-applying evaluator on held-out prompts (see HARDENING.md).
+- Restored the paper's Appendix F key/residual computation. Layer 2 and gamma 0.85 were selected on the train slice; the paper's App. H.1 says these must be searched.
+- Core claim (Table 1 direction): NeuralDB reaches efficacy/generalization 94.4/96.5 (2k) and 93.8/95.9 (10k), costing 1.7/3.6 specificity points against the unedited model.
+  - The linear locate-and-edit closed forms on the same keys/residuals (MEMIT, AlphaEdit, train-tuned) either fail to apply the edits or destroy LAMBADA.
+- Secondary claims:
+  - General ability is preserved: NeuralDB keeps 100% / 98.4% of LAMBADA answers, while MEMIT keeps 66% at 2k and 41.5% at 10k (Fig. 4 direction).
+  - The gamma ablation matches App. H.1: higher gamma raises specificity and lowers generalization.
+  - Editing quality is nearly flat from 2k to 10k.
+- Not reproduced: larger models, ZsRE, the 100k scaling, the other lm-eval tasks, fluency and consistency.
 
 ### [2026-06-20 05:05] - method_runs
 - Implemented the NeuralDB computation: FFN key extraction, residual optimization, neural KV database construction, and cosine-gated FFN residual injection.
@@ -46,4 +57,4 @@
 - Kept the milestone at `core_claim_plus`.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims` (iteration 11 hardening; see HARDENING.md).
