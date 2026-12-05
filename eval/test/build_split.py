@@ -54,6 +54,9 @@ N_ATTR_MAX = 5
 MIN_NEIGH = 5
 MIN_ATTR = 3
 N_LAMBADA = 2000
+# The pre-iteration-11 gym published prompts of the first CounterFact cases (its
+# public_16/32 subsets, still in git history); treat every prompt of these cases as public.
+LEGACY_PUBLIC_CASES = 64
 COUNTERFACT_URL = "https://memit.baulab.info/data/dsets/counterfact.json"
 LAMBADA_URL = "https://openaipublic.blob.core.windows.net/gpt-2/data/lambada_test.jsonl"
 
@@ -195,6 +198,12 @@ def main() -> None:
         public_strings.add(r["prompt"])
     for r in t_train:
         public_strings.update(r["paraphrase_prompts"] + r["neighborhood_prompts"] + r["attribute_prompts"])
+    for rec in raw:
+        if int(rec["case_id"]) < LEGACY_PUBLIC_CASES:
+            rw = rec["requested_rewrite"]
+            public_strings.add(rw["prompt"].replace("{}", rw["subject"]))
+            for key in ("paraphrase_prompts", "neighborhood_prompts", "attribute_prompts", "generation_prompts"):
+                public_strings.update(rec.get(key, []))
     dropped = 0
     for r in t_test:
         for key in ("paraphrase_prompts", "neighborhood_prompts", "attribute_prompts"):

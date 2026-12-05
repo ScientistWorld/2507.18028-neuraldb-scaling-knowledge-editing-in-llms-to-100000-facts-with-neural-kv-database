@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: secondary_claims
-notes: "Hidden test rebuilt: model-applying evaluator on held-out CounterFact prompts at 2k/10k edits, bounded metrics with floors; reference NeuralDB restored to the paper's procedure; better variants beat it by 3-8 seed sd, all shortcuts score below it (HARDENING.md)."
+notes: "Rescore the hidden test slice (reference outputs, variants, shortcuts) after removing 441 hidden prompts that the pre-iteration-11 gym had published; no retraining."
