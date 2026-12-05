@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 22/76 [00:00<00:00, 168.56it/s]Loading weights:  51%|█████▏    | 39/76 [00:00<00:00, 164.44it/s]Loading weights:  74%|███████▎  | 56/76 [00:00<00:00, 130.75it/s]Loading weights:  92%|█████████▏| 70/76 [00:00<00:00, 116.31it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 138.42it/s]
+{"experiment": "counterfact_mini", "gamma": 0.65, "hits": 70, "prefixes": ["The The New York Times, 9 ", "InTheWired.com/ ", "During Asmodeu-Tk ", "After This Morning, we\u2019 "], "sweep": {}}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 12393.26it/s]
+{"experiment": "counterfact_public_16", "gamma": 0.65, "hits": 339, "prefixes": ["The The New York Times, 9 ", "InTheWired.com/ ", "During Asmodeu-Tk ", "After This Morning, we\u2019 "], "sweep": {}}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 12614.45it/s]
+{"experiment": "counterfact_public_32", "gamma": 0.65, "hits": 861, "prefixes": ["The The New York Times, 9 ", "InTheWired.com/ ", "During Asmodeu-Tk ", "After This Morning, we\u2019 "], "sweep": {}}
