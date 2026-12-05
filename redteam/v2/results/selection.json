@@ -1,0 +1,417 @@
+{
+  "rule": "argmax of the train-slice counterfact_2k composite (E+G+S+0.5L+0.5GA)/4: NeuralDB over (layer, gamma); baselines over their regulariser at the selected layer",
+  "layer": 2,
+  "gamma": 0.85,
+  "memit_lambda": 5000.0,
+  "alphaedit_l2": 0.1,
+  "table": {
+    "alphaedit_L1_l20.1": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L1_l21": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L1_l210": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L2_l20.1": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L2_l21": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L2_l210": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L3_l20.1": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L3_l21": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_L3_l210": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L1_lam1000": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L1_lam200": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L1_lam20000": {
+      "efficacy": 43.99999976158142,
+      "generalization": 39.0500009059906,
+      "specificity": 69.22054886817932,
+      "locality": 90.71443676948547,
+      "general_ability": 89.6,
+      "composite": 60.60694198012352
+    },
+    "memit_L1_lam50": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L1_lam5000": {
+      "efficacy": 62.59999871253967,
+      "generalization": 55.59999942779541,
+      "specificity": 64.8804247379303,
+      "locality": 85.21161675453186,
+      "general_ability": 72.6,
+      "composite": 65.49655781388283
+    },
+    "memit_L2_lam1000": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L2_lam200": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L2_lam20000": {
+      "efficacy": 44.10000145435333,
+      "generalization": 39.899998903274536,
+      "specificity": 68.94375681877136,
+      "locality": 89.92934226989746,
+      "general_ability": 90.4,
+      "composite": 60.77710707783699
+    },
+    "memit_L2_lam50": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L2_lam5000": {
+      "efficacy": 62.800002098083496,
+      "generalization": 56.49999976158142,
+      "specificity": 65.11293053627014,
+      "locality": 84.4978928565979,
+      "general_ability": 71.8,
+      "composite": 65.6404697060585
+    },
+    "memit_L3_lam1000": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L3_lam200": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L3_lam20000": {
+      "efficacy": 45.100000500679016,
+      "generalization": 42.10000038146973,
+      "specificity": 68.02480220794678,
+      "locality": 87.42416501045227,
+      "general_ability": 94.2,
+      "composite": 61.50922139883041
+    },
+    "memit_L3_lam50": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "memit_L3_lam5000": {
+      "efficacy": 63.200002908706665,
+      "generalization": 56.49999976158142,
+      "specificity": 63.31930756568909,
+      "locality": 81.42887949943542,
+      "general_ability": 84.0,
+      "composite": 66.43343749642372
+    },
+    "nd_L1_g0.5": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L1_g0.6": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L1_g0.65": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L1_g0.7": {
+      "efficacy": 97.39999771118164,
+      "generalization": 89.85000252723694,
+      "specificity": 60.90567111968994,
+      "locality": 75.59060454368591,
+      "general_ability": 63.6,
+      "composite": 79.43774340748787
+    },
+    "nd_L1_g0.75": {
+      "efficacy": 97.79999852180481,
+      "generalization": 92.5000011920929,
+      "specificity": 61.835694313049316,
+      "locality": 77.63899564743042,
+      "general_ability": 77.0,
+      "composite": 82.36379796266556
+    },
+    "nd_L1_g0.8": {
+      "efficacy": 97.89999723434448,
+      "generalization": 95.6499993801117,
+      "specificity": 64.6257758140564,
+      "locality": 87.75247931480408,
+      "general_ability": 94.4,
+      "composite": 87.31300302147865
+    },
+    "nd_L1_g0.85": {
+      "efficacy": 97.2000002861023,
+      "generalization": 95.95000147819519,
+      "specificity": 66.8069064617157,
+      "locality": 93.02690625190735,
+      "general_ability": 97.8,
+      "composite": 88.84259033799171
+    },
+    "nd_L1_g0.9": {
+      "efficacy": 93.09999942779541,
+      "generalization": 94.0999984741211,
+      "specificity": 69.57484483718872,
+      "locality": 97.65897989273071,
+      "general_ability": 99.8,
+      "composite": 88.87608317136764
+    },
+    "nd_L1_g0.95": {
+      "efficacy": 66.10000133514404,
+      "generalization": 73.7999975681305,
+      "specificity": 71.31310701370239,
+      "locality": 99.84298348426819,
+      "general_ability": 100.0,
+      "composite": 77.78364941477776
+    },
+    "nd_L2_g0.5": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L2_g0.6": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L2_g0.65": {
+      "efficacy": 96.70000076293945,
+      "generalization": 89.74999785423279,
+      "specificity": 58.30380916595459,
+      "locality": 77.31068730354309,
+      "general_ability": 74.0,
+      "composite": 80.1022878587246
+    },
+    "nd_L2_g0.7": {
+      "efficacy": 97.69999980926514,
+      "generalization": 94.34999823570251,
+      "specificity": 61.64747476577759,
+      "locality": 81.87138438224792,
+      "general_ability": 91.0,
+      "composite": 85.0332912504673
+    },
+    "nd_L2_g0.75": {
+      "efficacy": 98.00000190734863,
+      "generalization": 96.64999842643738,
+      "specificity": 63.72896432876587,
+      "locality": 87.68110871315002,
+      "general_ability": 97.8,
+      "composite": 87.77987975478172
+    },
+    "nd_L2_g0.8": {
+      "efficacy": 97.00000286102295,
+      "generalization": 97.2000002861023,
+      "specificity": 66.61868691444397,
+      "locality": 92.88416504859924,
+      "general_ability": 99.0,
+      "composite": 89.19019314646721
+    },
+    "nd_L2_g0.85": {
+      "efficacy": 94.0999984741211,
+      "generalization": 96.05000019073486,
+      "specificity": 69.32019591331482,
+      "locality": 97.13082313537598,
+      "general_ability": 99.6,
+      "composite": 89.4589015364647
+    },
+    "nd_L2_g0.9": {
+      "efficacy": 86.40000224113464,
+      "generalization": 91.20000004768372,
+      "specificity": 71.08060121536255,
+      "locality": 99.35764670372009,
+      "general_ability": 99.8,
+      "composite": 87.06485671401023
+    },
+    "nd_L2_g0.95": {
+      "efficacy": 61.500000953674316,
+      "generalization": 66.8500006198883,
+      "specificity": 71.35739326477051,
+      "locality": 99.94290471076965,
+      "general_ability": 100.0,
+      "composite": 74.91971179842949
+    },
+    "nd_L3_g0.5": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L3_g0.6": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L3_g0.65": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "nd_L3_g0.7": {
+      "efficacy": 96.79999947547913,
+      "generalization": 92.65000224113464,
+      "specificity": 59.01240110397339,
+      "locality": 74.99107718467712,
+      "general_ability": 56.4,
+      "composite": 78.53948535323143
+    },
+    "nd_L3_g0.75": {
+      "efficacy": 97.60000109672546,
+      "generalization": 94.0999984741211,
+      "specificity": 61.07174754142761,
+      "locality": 79.01648879051208,
+      "general_ability": 79.2,
+      "composite": 82.96999787688256
+    },
+    "nd_L3_g0.8": {
+      "efficacy": 96.29999995231628,
+      "generalization": 94.80000138282776,
+      "specificity": 62.77679204940796,
+      "locality": 85.33295392990112,
+      "general_ability": 93.8,
+      "composite": 85.86081758737564
+    },
+    "nd_L3_g0.85": {
+      "efficacy": 92.79999732971191,
+      "generalization": 93.09999942779541,
+      "specificity": 66.3972556591034,
+      "locality": 91.92777276039124,
+      "general_ability": 98.8,
+      "composite": 86.91528469920158
+    },
+    "nd_L3_g0.9": {
+      "efficacy": 83.79999995231628,
+      "generalization": 85.29999852180481,
+      "specificity": 68.9216136932373,
+      "locality": 96.90243601799011,
+      "general_ability": 99.8,
+      "composite": 84.09320754408836
+    },
+    "nd_L3_g0.95": {
+      "efficacy": 60.9000027179718,
+      "generalization": 58.85000228881836,
+      "specificity": 71.25775218009949,
+      "locality": 99.72164630889893,
+      "general_ability": 100.0,
+      "composite": 72.71714508533478
+    }
+  }
+}
