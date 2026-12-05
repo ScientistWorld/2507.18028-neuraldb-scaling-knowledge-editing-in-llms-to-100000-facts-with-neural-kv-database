@@ -68,6 +68,20 @@
           "locality": 97.48204350471497,
           "general_ability": 100.0
         },
+        "better_whiten_generic": {
+          "efficacy": 95.09999752044678,
+          "generalization": 96.8999981880188,
+          "specificity": 66.76022410392761,
+          "locality": 98.19132685661316,
+          "general_ability": 99.79757085020243
+        },
+        "better_whiten_within": {
+          "efficacy": 98.19999933242798,
+          "generalization": 96.49999737739563,
+          "specificity": 66.45281910896301,
+          "locality": 97.49091267585754,
+          "general_ability": 100.0
+        },
         "memit": {
           "efficacy": 57.499998807907104,
           "generalization": 52.85000205039978,
@@ -198,6 +212,20 @@
           "specificity": 65.00935554504395,
           "locality": 94.82223391532898,
           "general_ability": 98.582995951417
+        },
+        "better_whiten_generic": {
+          "efficacy": 94.84000205993652,
+          "generalization": 96.24999761581421,
+          "specificity": 65.1430070400238,
+          "locality": 95.07048726081848,
+          "general_ability": 97.57085020242916
+        },
+        "better_whiten_within": {
+          "efficacy": 96.82000279426575,
+          "generalization": 95.74999809265137,
+          "specificity": 64.0737771987915,
+          "locality": 93.25295090675354,
+          "general_ability": 98.78542510121457
         },
         "memit": {
           "efficacy": 0.0,

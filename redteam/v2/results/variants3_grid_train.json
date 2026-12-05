@@ -1,0 +1,395 @@
+{
+  "_slice": "train",
+  "_format": "kv-edit-v1",
+  "experiments": {
+    "counterfact_2k": {
+      "slice": "train",
+      "results": {
+        "wg_a0.1_g0.3": {
+          "efficacy": 98.19999933242798,
+          "generalization": 93.04999709129333,
+          "specificity": 59.931355714797974,
+          "locality": 78.80950570106506,
+          "general_ability": 58.0
+        },
+        "wg_a0.1_g0.4": {
+          "efficacy": 98.50000143051147,
+          "generalization": 96.10000252723694,
+          "specificity": 63.44109773635864,
+          "locality": 85.04032492637634,
+          "general_ability": 85.8
+        },
+        "wg_a0.1_g0.5": {
+          "efficacy": 98.7999975681305,
+          "generalization": 97.69999980926514,
+          "specificity": 65.45615792274475,
+          "locality": 91.5423572063446,
+          "general_ability": 97.2
+        },
+        "wg_a0.1_g0.6": {
+          "efficacy": 97.79999852180481,
+          "generalization": 97.89999723434448,
+          "specificity": 67.43800044059753,
+          "locality": 95.18235921859741,
+          "general_ability": 99.2
+        },
+        "wg_a0.1_g0.7": {
+          "efficacy": 95.20000219345093,
+          "generalization": 96.49999737739563,
+          "specificity": 69.55270171165466,
+          "locality": 97.68039584159851,
+          "general_ability": 99.4
+        },
+        "wg_a0.1_g0.8": {
+          "efficacy": 86.59999966621399,
+          "generalization": 89.85000252723694,
+          "specificity": 71.05845808982849,
+          "locality": 99.41474795341492,
+          "general_ability": 100.0
+        },
+        "wg_a1.0_g0.3": {
+          "efficacy": 97.60000109672546,
+          "generalization": 90.79999923706055,
+          "specificity": 57.78343677520752,
+          "locality": 76.38283967971802,
+          "general_ability": 58.2
+        },
+        "wg_a1.0_g0.4": {
+          "efficacy": 98.19999933242798,
+          "generalization": 94.65000033378601,
+          "specificity": 61.55890226364136,
+          "locality": 81.8499743938446,
+          "general_ability": 84.0
+        },
+        "wg_a1.0_g0.5": {
+          "efficacy": 98.69999885559082,
+          "generalization": 97.10000157356262,
+          "specificity": 64.65898752212524,
+          "locality": 88.51616382598877,
+          "general_ability": 96.2
+        },
+        "wg_a1.0_g0.6": {
+          "efficacy": 98.00000190734863,
+          "generalization": 97.85000085830688,
+          "specificity": 66.96191430091858,
+          "locality": 94.10462975502014,
+          "general_ability": 99.2
+        },
+        "wg_a1.0_g0.7": {
+          "efficacy": 96.39999866485596,
+          "generalization": 97.14999794960022,
+          "specificity": 69.2759096622467,
+          "locality": 97.15223908424377,
+          "general_ability": 99.2
+        },
+        "wg_a1.0_g0.8": {
+          "efficacy": 88.89999985694885,
+          "generalization": 92.04999804496765,
+          "specificity": 71.01417183876038,
+          "locality": 99.23631548881531,
+          "general_ability": 100.0
+        },
+        "ww_a0.1_g0.3": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a0.1_g0.4": {
+          "efficacy": 97.79999852180481,
+          "generalization": 88.80000114440918,
+          "specificity": 56.35518431663513,
+          "locality": 73.43515753746033,
+          "general_ability": 61.2
+        },
+        "ww_a0.1_g0.5": {
+          "efficacy": 98.69999885559082,
+          "generalization": 93.00000071525574,
+          "specificity": 59.37776565551758,
+          "locality": 77.22503542900085,
+          "general_ability": 81.6
+        },
+        "ww_a0.1_g0.6": {
+          "efficacy": 99.19999837875366,
+          "generalization": 95.85000276565552,
+          "specificity": 61.581045389175415,
+          "locality": 81.21476173400879,
+          "general_ability": 89.6
+        },
+        "ww_a0.1_g0.7": {
+          "efficacy": 99.00000095367432,
+          "generalization": 96.45000100135803,
+          "specificity": 63.45217227935791,
+          "locality": 85.56134700775146,
+          "general_ability": 94.2
+        },
+        "ww_a0.1_g0.8": {
+          "efficacy": 98.00000190734863,
+          "generalization": 95.3000009059906,
+          "specificity": 66.26439094543457,
+          "locality": 89.60816264152527,
+          "general_ability": 97.8
+        },
+        "ww_a1.0_g0.3": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a1.0_g0.4": {
+          "efficacy": 98.1000006198883,
+          "generalization": 88.65000009536743,
+          "specificity": 56.74269199371338,
+          "locality": 72.66433238983154,
+          "general_ability": 58.4
+        },
+        "ww_a1.0_g0.5": {
+          "efficacy": 99.00000095367432,
+          "generalization": 93.69999766349792,
+          "specificity": 59.831708669662476,
+          "locality": 77.28213667869568,
+          "general_ability": 81.6
+        },
+        "ww_a1.0_g0.6": {
+          "efficacy": 99.50000047683716,
+          "generalization": 96.60000205039978,
+          "specificity": 62.52214312553406,
+          "locality": 81.77146315574646,
+          "general_ability": 92.6
+        },
+        "ww_a1.0_g0.7": {
+          "efficacy": 99.40000176429749,
+          "generalization": 97.39999771118164,
+          "specificity": 65.82152247428894,
+          "locality": 91.15694761276245,
+          "general_ability": 99.0
+        },
+        "ww_a1.0_g0.8": {
+          "efficacy": 97.89999723434448,
+          "generalization": 95.24999856948853,
+          "specificity": 68.39016675949097,
+          "locality": 96.62408232688904,
+          "general_ability": 99.4
+        }
+      }
+    },
+    "counterfact_10k": {
+      "slice": "train",
+      "results": {
+        "wg_a0.1_g0.3": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "wg_a0.1_g0.4": {
+          "efficacy": 96.52000069618225,
+          "generalization": 91.69999957084656,
+          "specificity": 58.093446493148804,
+          "locality": 77.36064791679382,
+          "general_ability": 65.0
+        },
+        "wg_a0.1_g0.5": {
+          "efficacy": 97.33999967575073,
+          "generalization": 95.70000171661377,
+          "specificity": 60.783880949020386,
+          "locality": 83.93405079841614,
+          "general_ability": 87.4
+        },
+        "wg_a0.1_g0.6": {
+          "efficacy": 96.57999873161316,
+          "generalization": 96.79999947547913,
+          "specificity": 63.72896432876587,
+          "locality": 89.89365696907043,
+          "general_ability": 95.0
+        },
+        "wg_a0.1_g0.7": {
+          "efficacy": 94.16000247001648,
+          "generalization": 96.20000123977661,
+          "specificity": 66.87334179878235,
+          "locality": 94.58282589912415,
+          "general_ability": 98.4
+        },
+        "wg_a0.1_g0.8": {
+          "efficacy": 86.01999878883362,
+          "generalization": 89.99999761581421,
+          "specificity": 69.87378001213074,
+          "locality": 98.10149073600769,
+          "general_ability": 99.6
+        },
+        "wg_a1.0_g0.3": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "wg_a1.0_g0.4": {
+          "efficacy": 95.45999765396118,
+          "generalization": 89.30000066757202,
+          "specificity": 56.98627233505249,
+          "locality": 75.55491924285889,
+          "general_ability": 55.8
+        },
+        "wg_a1.0_g0.5": {
+          "efficacy": 96.84000015258789,
+          "generalization": 93.99999976158142,
+          "specificity": 59.77634787559509,
+          "locality": 81.35036826133728,
+          "general_ability": 81.8
+        },
+        "wg_a1.0_g0.6": {
+          "efficacy": 96.74000144004822,
+          "generalization": 96.5499997138977,
+          "specificity": 62.710362672805786,
+          "locality": 87.78102993965149,
+          "general_ability": 94.2
+        },
+        "wg_a1.0_g0.7": {
+          "efficacy": 94.9999988079071,
+          "generalization": 96.5499997138977,
+          "specificity": 65.51151275634766,
+          "locality": 92.99122095108032,
+          "general_ability": 98.2
+        },
+        "wg_a1.0_g0.8": {
+          "efficacy": 88.12000155448914,
+          "generalization": 92.04999804496765,
+          "specificity": 69.38662528991699,
+          "locality": 97.42345213890076,
+          "general_ability": 99.6
+        },
+        "ww_a0.1_g0.3": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a0.1_g0.4": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a0.1_g0.5": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a0.1_g0.6": {
+          "efficacy": 97.24000096321106,
+          "generalization": 92.35000014305115,
+          "specificity": 56.60983324050903,
+          "locality": 75.90464353561401,
+          "general_ability": 74.6
+        },
+        "ww_a0.1_g0.7": {
+          "efficacy": 97.60000109672546,
+          "generalization": 95.3499972820282,
+          "specificity": 58.99025797843933,
+          "locality": 80.29405474662781,
+          "general_ability": 90.4
+        },
+        "ww_a0.1_g0.8": {
+          "efficacy": 96.21999859809875,
+          "generalization": 94.84999775886536,
+          "specificity": 62.83215284347534,
+          "locality": 86.47491335868835,
+          "general_ability": 96.8
+        },
+        "ww_a1.0_g0.3": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a1.0_g0.4": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "ww_a1.0_g0.5": {
+          "efficacy": 96.16000056266785,
+          "generalization": 88.09999823570251,
+          "specificity": 53.74224781990051,
+          "locality": 71.77931666374207,
+          "general_ability": 51.4
+        },
+        "ww_a1.0_g0.6": {
+          "efficacy": 97.3800003528595,
+          "generalization": 93.34999918937683,
+          "specificity": 56.44375681877136,
+          "locality": 75.80472230911255,
+          "general_ability": 78.2
+        },
+        "ww_a1.0_g0.7": {
+          "efficacy": 97.69999980926514,
+          "generalization": 96.14999890327454,
+          "specificity": 60.30779480934143,
+          "locality": 84.6691906452179,
+          "general_ability": 95.6
+        },
+        "ww_a1.0_g0.8": {
+          "efficacy": 96.21999859809875,
+          "generalization": 94.90000009536743,
+          "specificity": 65.0354266166687,
+          "locality": 92.64863133430481,
+          "general_ability": 98.6
+        }
+      }
+    }
+  },
+  "_failures": {
+    "ww_a0.1_g0.3/counterfact_2k": "general ability collapsed (20.6% < 50.0%)",
+    "ww_a1.0_g0.3/counterfact_2k": "general ability collapsed (16.8% < 50.0%)",
+    "wg_a0.1_g0.3/counterfact_10k": "general ability collapsed (25.2% < 50.0%)",
+    "wg_a1.0_g0.3/counterfact_10k": "general ability collapsed (14.8% < 50.0%)",
+    "ww_a0.1_g0.3/counterfact_10k": "general ability collapsed (1.4% < 50.0%)",
+    "ww_a0.1_g0.4/counterfact_10k": "general ability collapsed (13.6% < 50.0%)",
+    "ww_a0.1_g0.5/counterfact_10k": "general ability collapsed (46.2% < 50.0%)",
+    "ww_a1.0_g0.3/counterfact_10k": "general ability collapsed (2.0% < 50.0%)",
+    "ww_a1.0_g0.4/counterfact_10k": "general ability collapsed (13.4% < 50.0%)"
+  },
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 30.19999861717224,
+        "generalization": 30.050000548362732,
+        "specificity": 71.4016854763031,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 1000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 9032,
+      "n_attribute_prompts": 4979,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 500
+    },
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 30.079999566078186,
+        "generalization": 30.050000548362732,
+        "specificity": 71.4016854763031,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 5000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 9032,
+      "n_attribute_prompts": 4979,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 500
+    }
+  }
+}

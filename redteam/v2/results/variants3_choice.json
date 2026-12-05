@@ -1,0 +1,10 @@
+{
+  "better_whiten_generic": {
+    "config": "wg_a0.1_g0.7",
+    "train_score": 89.03800368905067
+  },
+  "better_whiten_within": {
+    "config": "ww_a1.0_g0.8",
+    "train_score": 88.72218151926995
+  }
+}
