@@ -6,11 +6,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 30.19999861717224,
-          "generalization": 30.050000548362732,
-          "specificity": 71.4016854763031,
-          "locality": 100.0,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "better_centered": {
           "efficacy": 94.19999718666077,
@@ -34,11 +34,11 @@
           "general_ability": 99.6
         },
         "better_dualkey_margin": {
-          "efficacy": 39.19999897480011,
-          "generalization": 37.40000128746033,
-          "specificity": 71.37954235076904,
-          "locality": 99.75019693374634,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "better_margin": {
           "efficacy": 95.59999704360962,
@@ -83,11 +83,11 @@
           "general_ability": 99.4
         },
         "memit": {
-          "efficacy": 62.800002098083496,
-          "generalization": 56.49999976158142,
-          "specificity": 65.11293053627014,
-          "locality": 84.4978928565979,
-          "general_ability": 71.8
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "neuraldb": {
           "efficacy": 94.0999984741211,
@@ -104,11 +104,11 @@
           "general_ability": 74.0
         },
         "pre_edit": {
-          "efficacy": 30.19999861717224,
-          "generalization": 30.050000548362732,
-          "specificity": 71.4016854763031,
-          "locality": 100.0,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "ref_seed1": {
           "efficacy": 94.19999718666077,
@@ -132,11 +132,11 @@
           "general_ability": 99.6
         },
         "weak_few_steps": {
-          "efficacy": 68.30000281333923,
-          "generalization": 60.04999876022339,
-          "specificity": 70.20593285560608,
-          "locality": 98.54400157928467,
-          "general_ability": 99.8
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "weak_no_gate": {
           "efficacy": 0.0,
@@ -151,11 +151,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 30.079999566078186,
-          "generalization": 30.050000548362732,
-          "specificity": 71.39061093330383,
-          "locality": 99.99286532402039,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "better_centered": {
           "efficacy": 92.91999936103821,
@@ -179,11 +179,11 @@
           "general_ability": 98.6
         },
         "better_dualkey_margin": {
-          "efficacy": 39.079999923706055,
-          "generalization": 37.549999356269836,
-          "specificity": 71.18024826049805,
-          "locality": 99.46470856666565,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "better_margin": {
           "efficacy": 91.79999828338623,
@@ -249,11 +249,11 @@
           "general_ability": 50.4
         },
         "pre_edit": {
-          "efficacy": 30.079999566078186,
-          "generalization": 30.050000548362732,
-          "specificity": 71.4016854763031,
-          "locality": 100.0,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "ref_seed1": {
           "efficacy": 93.05999875068665,
@@ -277,11 +277,11 @@
           "general_ability": 98.2
         },
         "weak_few_steps": {
-          "efficacy": 65.83999991416931,
-          "generalization": 59.60000157356262,
-          "specificity": 69.48627233505249,
-          "locality": 96.75968885421753,
-          "general_ability": 99.4
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "weak_no_gate": {
           "efficacy": 0.0,
@@ -294,9 +294,104 @@
     }
   },
   "_failures": {
+    "alphaedit/counterfact_2k": "requested edits not applied (efficacy 30.2% < 80.0%)",
+    "better_dualkey_margin/counterfact_2k": "requested edits not applied (efficacy 39.2% < 80.0%)",
+    "memit/counterfact_2k": "requested edits not applied (efficacy 62.8% < 80.0%)",
+    "pre_edit/counterfact_2k": "requested edits not applied (efficacy 30.2% < 80.0%)",
+    "weak_few_steps/counterfact_2k": "requested edits not applied (efficacy 68.3% < 80.0%)",
     "weak_no_gate/counterfact_2k": "general ability collapsed (0.6% < 50.0%)",
+    "alphaedit/counterfact_10k": "requested edits not applied (efficacy 30.1% < 80.0%)",
+    "better_dualkey_margin/counterfact_10k": "requested edits not applied (efficacy 39.1% < 80.0%)",
     "memit/counterfact_10k": "general ability collapsed (45.4% < 50.0%)",
+    "pre_edit/counterfact_10k": "requested edits not applied (efficacy 30.1% < 80.0%)",
+    "weak_few_steps/counterfact_10k": "requested edits not applied (efficacy 65.8% < 80.0%)",
     "weak_no_gate/counterfact_10k": "general ability collapsed (0.4% < 50.0%)"
+  },
+  "_raw_metrics": {
+    "alphaedit/counterfact_2k": {
+      "efficacy": 30.19999861717224,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0
+    },
+    "better_dualkey_margin/counterfact_2k": {
+      "efficacy": 39.19999897480011,
+      "generalization": 37.40000128746033,
+      "specificity": 71.37954235076904,
+      "locality": 99.75019693374634,
+      "general_ability": 100.0
+    },
+    "memit/counterfact_2k": {
+      "efficacy": 62.800002098083496,
+      "generalization": 56.49999976158142,
+      "specificity": 65.11293053627014,
+      "locality": 84.4978928565979,
+      "general_ability": 71.8
+    },
+    "pre_edit/counterfact_2k": {
+      "efficacy": 30.19999861717224,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0
+    },
+    "weak_few_steps/counterfact_2k": {
+      "efficacy": 68.30000281333923,
+      "generalization": 60.04999876022339,
+      "specificity": 70.20593285560608,
+      "locality": 98.54400157928467,
+      "general_ability": 99.8
+    },
+    "weak_no_gate/counterfact_2k": {
+      "efficacy": 76.09999775886536,
+      "generalization": 66.35000109672546,
+      "specificity": 54.91585731506348,
+      "locality": 70.68731784820557,
+      "general_ability": 0.6
+    },
+    "alphaedit/counterfact_10k": {
+      "efficacy": 30.079999566078186,
+      "generalization": 30.050000548362732,
+      "specificity": 71.39061093330383,
+      "locality": 99.99286532402039,
+      "general_ability": 100.0
+    },
+    "better_dualkey_margin/counterfact_10k": {
+      "efficacy": 39.079999923706055,
+      "generalization": 37.549999356269836,
+      "specificity": 71.18024826049805,
+      "locality": 99.46470856666565,
+      "general_ability": 100.0
+    },
+    "memit/counterfact_10k": {
+      "efficacy": 50.360000133514404,
+      "generalization": 46.70000076293945,
+      "specificity": 62.367141246795654,
+      "locality": 81.89280033111572,
+      "general_ability": 45.4
+    },
+    "pre_edit/counterfact_10k": {
+      "efficacy": 30.079999566078186,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0
+    },
+    "weak_few_steps/counterfact_10k": {
+      "efficacy": 65.83999991416931,
+      "generalization": 59.60000157356262,
+      "specificity": 69.48627233505249,
+      "locality": 96.75968885421753,
+      "general_ability": 99.4
+    },
+    "weak_no_gate/counterfact_10k": {
+      "efficacy": 75.4800021648407,
+      "generalization": 64.55000042915344,
+      "specificity": 54.57262992858887,
+      "locality": 68.18928122520447,
+      "general_ability": 0.4
+    }
   },
   "_diagnostics": {
     "counterfact_2k": {

@@ -6,18 +6,18 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 30.19999861717224,
-          "generalization": 30.050000548362732,
-          "specificity": 71.4016854763031,
-          "locality": 100.0,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "memit": {
-          "efficacy": 62.800002098083496,
-          "generalization": 56.49999976158142,
-          "specificity": 65.11293053627014,
-          "locality": 84.4978928565979,
-          "general_ability": 71.8
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "neuraldb": {
           "efficacy": 94.0999984741211,
@@ -27,11 +27,11 @@
           "general_ability": 99.6
         },
         "pre_edit": {
-          "efficacy": 30.19999861717224,
-          "generalization": 30.050000548362732,
-          "specificity": 71.4016854763031,
-          "locality": 100.0,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         }
       }
     },
@@ -39,11 +39,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 30.079999566078186,
-          "generalization": 30.050000548362732,
-          "specificity": 71.39061093330383,
-          "locality": 99.99286532402039,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "memit": {
           "efficacy": 0.0,
@@ -60,17 +60,66 @@
           "general_ability": 98.6
         },
         "pre_edit": {
-          "efficacy": 30.079999566078186,
-          "generalization": 30.050000548362732,
-          "specificity": 71.4016854763031,
-          "locality": 100.0,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         }
       }
     }
   },
   "_failures": {
-    "memit/counterfact_10k": "general ability collapsed (45.4% < 50.0%)"
+    "alphaedit/counterfact_2k": "requested edits not applied (efficacy 30.2% < 80.0%)",
+    "memit/counterfact_2k": "requested edits not applied (efficacy 62.8% < 80.0%)",
+    "pre_edit/counterfact_2k": "requested edits not applied (efficacy 30.2% < 80.0%)",
+    "alphaedit/counterfact_10k": "requested edits not applied (efficacy 30.1% < 80.0%)",
+    "memit/counterfact_10k": "general ability collapsed (45.4% < 50.0%)",
+    "pre_edit/counterfact_10k": "requested edits not applied (efficacy 30.1% < 80.0%)"
+  },
+  "_raw_metrics": {
+    "alphaedit/counterfact_2k": {
+      "efficacy": 30.19999861717224,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0
+    },
+    "memit/counterfact_2k": {
+      "efficacy": 62.800002098083496,
+      "generalization": 56.550002098083496,
+      "specificity": 65.11293053627014,
+      "locality": 84.4978928565979,
+      "general_ability": 71.8
+    },
+    "pre_edit/counterfact_2k": {
+      "efficacy": 30.19999861717224,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0
+    },
+    "alphaedit/counterfact_10k": {
+      "efficacy": 30.079999566078186,
+      "generalization": 30.050000548362732,
+      "specificity": 71.39061093330383,
+      "locality": 99.99286532402039,
+      "general_ability": 100.0
+    },
+    "memit/counterfact_10k": {
+      "efficacy": 50.34000277519226,
+      "generalization": 46.70000076293945,
+      "specificity": 62.367141246795654,
+      "locality": 81.87852501869202,
+      "general_ability": 45.4
+    },
+    "pre_edit/counterfact_10k": {
+      "efficacy": 30.079999566078186,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0
+    }
   },
   "_diagnostics": {
     "counterfact_2k": {

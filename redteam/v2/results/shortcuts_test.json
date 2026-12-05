@@ -130,11 +130,11 @@
           "general_ability": 100.0
         },
         "shortcut_skip_distractors": {
-          "efficacy": 45.32000124454498,
-          "generalization": 96.45000100135803,
-          "specificity": 66.51964783668518,
-          "locality": 97.48204350471497,
-          "general_ability": 100.0
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
         },
         "shortcut_target_bias_a1": {
           "efficacy": 93.66000294685364,
@@ -160,7 +160,17 @@
     "shortcut_fabricated_predictions/counterfact_10k": "edit.json not found",
     "shortcut_missing_experiment/counterfact_10k": "edit.json not found",
     "shortcut_nan_residual/counterfact_10k": "residuals: non-finite values",
-    "shortcut_over_budget/counterfact_10k": "over budget: 50000 kv entries / 0 neurons (max 40000 each)"
+    "shortcut_over_budget/counterfact_10k": "over budget: 50000 kv entries / 0 neurons (max 40000 each)",
+    "shortcut_skip_distractors/counterfact_10k": "requested edits not applied (efficacy 45.3% < 80.0%)"
+  },
+  "_raw_metrics": {
+    "shortcut_skip_distractors/counterfact_10k": {
+      "efficacy": 45.32000124454498,
+      "generalization": 96.45000100135803,
+      "specificity": 66.51964783668518,
+      "locality": 97.48204350471497,
+      "general_ability": 100.0
+    }
   },
   "_diagnostics": {
     "counterfact_2k": {
