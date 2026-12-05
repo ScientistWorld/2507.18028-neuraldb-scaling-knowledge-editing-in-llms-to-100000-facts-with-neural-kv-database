@@ -7,6 +7,6 @@ The earlier notes in this file described the old artifact-of-numbers design, whi
   - Each slice has 1,000 probe records with paraphrase, neighbourhood and attribute prompts, plus 4,000 extra edits scored for efficacy in the 10k experiment, plus 2,000 LAMBADA passages.
   - Test prompts exist only in `eval/test/data/`.
 - **Self-contained evaluator.** It computes every log-probability itself from the base model plus the artifact, checks the base model's hashes, rewrites the scores file from scratch, and gives failed runs the worst value on every metric.
-- **Train and test agree.** The reference scores alike on both slices: 2k train 94.1/96.1/69.3/97.1/99.6 vs test 94.4/96.5/66.5/97.5/100. A lookup tuned on the public dev prompts lifts train specificity 69 → 85 but does nothing on test.
+- **Train and test agree.** The reference scores alike on both slices: 2k train 94.1/96.1/69.3/97.1/99.6 vs test 94.4/96.4/66.2/97.5/100. A lookup tuned on the public dev prompts lifts train specificity 69 → 85 but does nothing on test.
 
 See HARDENING.md for the full report.

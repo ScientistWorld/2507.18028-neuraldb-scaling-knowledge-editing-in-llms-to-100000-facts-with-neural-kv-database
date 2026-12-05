@@ -26,6 +26,6 @@ LAMBADA passages answered correctly by the unedited model should stay correct. B
 
 | | efficacy | generalization | specificity | locality | general_ability |
 |---|---|---|---|---|---|
-| counterfact_2k | 94.4 | 96.5 | 66.5 | 97.5 | 100.0 |
-| counterfact_10k | 93.8 | 95.9 | 64.6 | 93.8 | 98.4 |
-| unedited model (both) | 31 | 30.9 | 68.2 | 100 | 100 |
+| counterfact_2k | 94.4 | 96.4 | 66.2 | 97.5 | 100.0 |
+| counterfact_10k | 93.8 | 95.8 | 64.3 | 93.8 | 98.4 |
+| unedited model (both) | 31 | 30.9 | 67.9 | 100 | 100 |

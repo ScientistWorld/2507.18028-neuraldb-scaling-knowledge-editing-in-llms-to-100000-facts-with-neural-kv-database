@@ -216,7 +216,7 @@ The hidden test was rebuilt in iteration 11. The full report, with the variant a
 - **Bounded metrics** with constraint floors: efficacy at least 80%, LAMBADA retention at least 50%.
 - **Reference.** NeuralDB restored to the paper's Appendix F procedure, with layer and γ selected on the train slice.
 - **Baselines.** The unedited model and MEMIT/AlphaEdit closed forms on the same keys and residuals.
-- **Headroom.** Three train-selected improvements (whitened gates, dual keys) beat the reference by 3–8 seed standard deviations. All shortcuts the red team ran score below it.
+- **Headroom.** Three train-selected improvements (whitened gates, dual keys) beat the reference by 3–9 seed standard deviations. All shortcuts the red team ran score below it.
 
 ---
 
@@ -665,7 +665,7 @@ The hidden test was rebuilt in iteration 11. The full report, with the variant a
 ### [2026-12-05] - secondary_claims (iteration 11, hardening)
 - Rebuilt the gym at the paper's scale: 2,000 and 10,000 simultaneous CounterFact edits on distilgpt2, scored by a model-applying evaluator on held-out prompts (see HARDENING.md).
 - Restored the paper's Appendix F key/residual computation. Layer 2 and gamma 0.85 were selected on the train slice; the paper's App. H.1 says these must be searched.
-- Core claim (Table 1 direction): NeuralDB reaches efficacy/generalization 94.4/96.5 (2k) and 93.8/95.9 (10k), costing 1.7/3.6 specificity points against the unedited model.
+- Core claim (Table 1 direction): NeuralDB reaches efficacy/generalization 94.4/96.4 (2k) and 93.8/95.8 (10k), costing 1.7/3.6 specificity points against the unedited model.
   - The linear locate-and-edit closed forms on the same keys/residuals (MEMIT, AlphaEdit, train-tuned) either fail to apply the edits or destroy LAMBADA.
 - Secondary claims:
   - General ability is preserved: NeuralDB keeps 100% / 98.4% of LAMBADA answers, while MEMIT keeps 66% at 2k and 41.5% at 10k (Fig. 4 direction).

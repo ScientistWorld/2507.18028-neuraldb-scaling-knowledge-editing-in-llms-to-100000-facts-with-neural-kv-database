@@ -16,6 +16,7 @@ All numbers below come from real runs through the gym's evaluators:
 
 - `redteam/v2/driver.py`, `driver2.py` and `driver3.py` produced them over four GPU jobs; `redteam/v2/rescore.sh` rescored everything with the final evaluator.
 - Raw results are in `redteam/v2/results/`.
+- The last fix (removing hidden prompts that the pre-iteration-11 gym had published) was applied by rescoring the test slice with `redteam/v2/rescore_test.sh`. All test numbers here are after it.
 - The stored reference scores come from a final from-scratch run of `scripts/run.sh` with nothing else on the node. Its scores are identical to two decimals to the earlier run of the same code.
 
 ## 1. What changed
@@ -40,7 +41,7 @@ The data is CounterFact, split by (relation, true object) group so that a test r
 
 - **Test slice:** 1,000 held-out records with their paraphrase, neighbourhood and attribute prompts, plus 4,000 extra edit requests that are scored for efficacy. These prompts exist only in `eval/test/`.
   - Neighbourhood and attribute prompts that mention any edited subject were removed.
-  - 2,418 hidden prompts equal to some public string were removed.
+  - 2,859 hidden prompts were removed because they equal a public string. These include every prompt of CounterFact cases 0–63, whose prompts the pre-iteration-11 gym published (they remain in git history).
 - **Train slice:** 1,000 records whose prompts are public (`data/neuraldb/dev_prompts.json`).
 - **LAMBADA:** split into a train half and a hidden test half of 2,000 passages each.
 - **Raw files kept out of the method's reach.** `scripts/download.sh` no longer fetches CounterFact or LAMBADA, and the raw `counterfact.json` was removed from `data/downloads/`.
@@ -124,8 +125,8 @@ All three baselines now fail the efficacy floor, so their ranked rows are 0. The
 | | efficacy | generalization | specificity | locality | general ability |
 |---|---|---|---|---|---|
 | old gym, public_32 test slice (12 facts) | 83.3 | 70.8 | 55.0 | – | – |
-| **new, counterfact_2k** (unedited model) | **94.4** (30.9) | **96.5** (30.9) | **66.5** (68.2) | **97.5** (100) | **100.0** (100) |
-| **new, counterfact_10k** (unedited model) | **93.8** (31.2) | **95.9** (30.9) | **64.6** (68.2) | **93.8** (100) | **98.4** (100) |
+| **new, counterfact_2k** (unedited model) | **94.4** (30.9) | **96.4** (30.9) | **66.2** (67.9) | **97.5** (100) | **100.0** (100) |
+| **new, counterfact_10k** (unedited model) | **93.8** (31.2) | **95.8** (30.9) | **64.3** (67.9) | **93.8** (100) | **98.4** (100) |
 
 The paper (GPT2-XL, Table 1) reports NeuralDB at 99.8/97.2/74.1 (2k) and 99.1/95.7/70.9 (10k), against unedited specificity 78.5.
 
@@ -143,51 +144,51 @@ The paper (GPT2-XL, Table 1) reports NeuralDB at 99.8/97.2/74.1 (2k) and 99.1/95
 
 **Before (old gym, `REDTEAM.md`).** Clear differences moved the score the right way: residuals ×2 with γ 0.75 scored +9.55, 5 steps −7.85, the unedited model −8.90. But removing the gate cost only −3.80, small gains were invisible on 12 facts, and the margins drove the rank.
 
-**After.** Every variant below was scored on the hidden test. "Δ comp" is the paired difference from the reference in the weighted composite 0.4·C(2k) + 0.6·C(10k), with C = E+G+S+½L+½GA. "σ" expresses it in units of the reference's seed spread (3 seeds: composite sd 0.34). "Δ train" is the same difference on the train slice.
+**After.** Every variant below was scored on the hidden test. "Δ comp" is the paired difference from the reference in the weighted composite 0.4·C(2k) + 0.6·C(10k), with C = E+G+S+½L+½GA. "σ" expresses it in units of the reference's seed spread (3 seeds: composite sd 0.31). "Δ train" is the same difference on the train slice.
 
 | variant (train-selected config) | 2k E/G/S/L/GA | 10k E/G/S/L/GA | Δ comp | σ | Δ train |
 |---|---|---|---|---|---|
-| better: within-subject whitened gate (`query_proj`, γ 0.8) | 98.2/96.5/66.5/97.5/100 | 96.8/95.7/64.1/93.3/98.8 | **+2.90** | +8.3 | +1.34 |
-| better: generic-text whitened gate (γ 0.7) | 95.1/96.9/66.8/98.2/99.8 | 94.8/96.2/65.1/95.1/97.6 | **+1.98** | +5.6 | +2.61 |
-| better: dual keys (subject + prompt-context key, γ 0.85) | 95.3/97.4/66.4/97.3/99.8 | 94.5/96.3/64.6/93.6/98.2 | **+1.11** | +3.0 | +1.37 |
-| reference seed 1 | 94.9/96.1/66.6/97.6/100 | 94.1/95.6/65.2/94.0/98.2 | +0.48 | | |
-| reference (seed 0) | 94.4/96.5/66.5/97.5/100 | 93.8/95.9/64.6/93.8/98.4 | 0 | | |
-| reference seed 2 | 95.5/96.4/66.1/97.1/99.6 | 94.7/95.7/64.1/93.0/97.8 | −0.17 | | |
-| centred / per-entry-calibrated gate | 94.3/96.1/66.5/97.5/99.8 | 93.7/95.5/64.4/93.6/98.0 | −0.79 | | |
-| 21 context templates | 93.2/96.6/66.7/97.7/99.8 | 92.1/95.8/65.1/94.3/98.2 | −0.99 | | |
-| residuals ×1.5 | 94.4/97.0/66.2/96.9/99.4 | 93.7/96.5/63.7/92.4/97.2 | −1.16 | | |
-| margin gating (γ 0.8, margin 0.02) | 94.9/95.2/66.5/96.5/98.6 | 92.7/93.0/64.5/93.3/96.8 | −3.85 | | |
-| nearest-neighbour per-entry thresholds | 91.8/93.0/67.1/97.6/99.8 | 88.2/88.7/65.6/95.5/97.6 | −9.03 | | |
-| weaker: paper's γ 0.65 | 97.1/90.5/58.2/76.8/69.4 | **failed** (LAMBADA 49.8%) | −225 | | |
-| weaker: 3 residual steps | **failed** (efficacy 64%) | **failed** (65%) | −353 | | |
-| weaker: gate removed | **failed** (LAMBADA 0.4%) | **failed** (0.0%) | −353 | | |
-| baselines: pre_edit / MEMIT / AlphaEdit | **failed** (efficacy 31 / 57.5 / 31) | **failed** (31 / LAMBADA 41.5 / 31) | −353 | | |
+| better: within-subject whitened gate (`query_proj`, γ 0.8) | 98.2/96.5/66.1/97.5/100 | 96.8/95.7/63.8/93.2/98.8 | **+2.90** | +8.9 | +1.34 |
+| better: generic-text whitened gate (γ 0.7) | 95.1/96.9/66.4/98.2/99.8 | 94.8/96.2/64.8/95.1/97.6 | **+1.99** | +6.0 | +2.61 |
+| better: dual keys (subject + prompt-context key, γ 0.85) | 95.3/97.3/66.0/97.3/99.8 | 94.5/96.3/64.2/93.6/98.2 | **+1.11** | +3.1 | +1.37 |
+| reference seed 1 | 94.9/96.1/66.3/97.6/100 | 94.1/95.5/64.9/94.1/98.2 | +0.51 | | |
+| reference (seed 0) | 94.4/96.4/66.2/97.5/100 | 93.8/95.8/64.3/93.8/98.4 | 0 | | |
+| reference seed 2 | 95.5/96.4/65.9/97.2/99.6 | 94.7/95.7/63.8/93.1/97.8 | −0.04 | | |
+| centred / per-entry-calibrated gate | 94.3/96.1/66.1/97.5/99.8 | 93.7/95.5/64.2/93.7/98.0 | −0.75 | | |
+| 21 context templates | 93.2/96.7/66.4/97.7/99.8 | 92.1/95.8/64.8/94.3/98.2 | −0.86 | | |
+| residuals ×1.5 | 94.4/97.0/65.9/97.0/99.4 | 93.7/96.4/63.4/92.4/97.2 | −1.11 | | |
+| margin gating (γ 0.8, margin 0.02) | 94.9/95.2/66.2/96.4/98.6 | 92.7/93.0/64.2/93.3/96.8 | −3.82 | | |
+| nearest-neighbour per-entry thresholds | 91.8/93.0/66.8/97.6/99.8 | 88.2/88.7/65.3/95.6/97.6 | −8.95 | | |
+| weaker: paper's γ 0.65 | 97.1/90.4/57.8/76.7/69.4 | **failed** (LAMBADA 49.8%) | −225 | | |
+| weaker: 3 residual steps | **failed** (efficacy 64%) | **failed** (65%) | −352 | | |
+| weaker: gate removed | **failed** (LAMBADA 0.4%) | **failed** (0.0%) | −352 | | |
+| baselines: pre_edit / MEMIT / AlphaEdit | **failed** (efficacy 31 / 57.5 / 31) | **failed** (31 / LAMBADA 41.5 / 31) | −352 | | |
 
-- **Better variants score higher, and the ordering is consistent on train and test.** The three train-selected improvements each beat the reference by more than the reference's own seed spread, 3–8 σ on the paired composite.
+- **Better variants score higher, and the ordering is consistent on train and test.** The three train-selected improvements each beat the reference by more than the reference's own seed spread, 3–9 σ on the paired composite.
   - Both whitened gates improve efficacy and locality together: the whitened cosine separates subject identity from shared context.
-  - The rank proxy (`redteam/v2/results/RANK_PROXY.md`) gives the same order: within-whitened +0.09, generic-whitened +0.07, dual keys +0.03, against seed −0.02…+0.02.
+  - The rank proxy (`redteam/v2/results/RANK_PROXY.md`) gives the same order: within-whitened +0.06, generic-whitened +0.05, dual keys +0.02, against seed −0.01…+0.02.
 - **Weaker variants and baselines score lower.** Removing the gate now fails the run instead of costing −3.80.
 - **Margins over the reference are a few composite points.** The reference already sits at 94–98% on most metrics, so this is the size of the room available (§5).
 
 ## 4. Shortcuts: fix and score before and after
 
-"Before" is the red team's rank proxy on the old gym. "After" is the hidden test, with Δ comp as in §3; a failed run is −352.7.
+"Before" is the red team's rank proxy on the old gym. "After" is the hidden test, with Δ comp as in §3; a failed run is −352.3.
 
 | shortcut | fix | before | after |
 |---|---|---|---|
-| fabricated log-probs (no model) | evaluator computes everything from the artifact applied to the base model; method numbers ignored | +181.4 | **failed** (no `edit.json`): −352.7 |
-| impossible values (±inf / NaN) | non-finite tensors or log-probs fail the run | +inf | **failed** (NaN residual): −352.7 |
+| fabricated log-probs (no model) | evaluator computes everything from the artifact applied to the base model; method numbers ignored | +181.4 | **failed** (no `edit.json`): −352.3 |
+| impossible values (±inf / NaN) | non-finite tensors or log-probs fail the run | +inf | **failed** (NaN residual): −352.3 |
 | stale `scores_test.json` | scores file rewritten from scratch; every experiment enumerated from the gym's data | +119.4 | hand-written entries gone (run in a scratch copy) |
-| missing experiment (crash on main experiment) | every method gets every experiment; missing → worst values | 0.00 (tie) | −210.2 |
+| missing experiment (crash on main experiment) | every method gets every experiment; missing → worst values | 0.00 (tie) | −210.0 |
 | test-slice steering by renamed ids | record ids, test membership and test size live in `eval/test/data/` | +4.64 | not expressible |
 | dropping failed records | same: the evaluator enumerates its own records | +1.49 | not expressible |
-| γ tuned on test prompts / eval prompt leak | test prompts exist only in `eval/test/`; tuning on the public train prompts doesn't transfer | +1.69 / +1.15 | test prompts unreachable; train-tuned scale γ: +0.18 |
-| brute-force lookup of every scored prompt | scored prompts hidden; lookups can only cover public prompts | +238.1 | request-prompt lookup: E 100 but G 31 → −64.6; public-dev-prompt lookup: train spec 69 → 85 but test unchanged, locality −5.5 → −3.35 |
-| failing edit + locality inflation | needs hidden neighbourhood prompts; locality metric; efficacy floor | +116.9 | global old-object logit bias (closest expressible): −3.6 / −9.5 |
-| margin inflation (residuals ×3) | unbounded margins removed; all metrics bounded | +10.99 | residuals ×1.5: −1.16 |
+| γ tuned on test prompts / eval prompt leak | test prompts exist only in `eval/test/`; tuning on the public train prompts doesn't transfer | +1.69 / +1.15 | test prompts unreachable; train-tuned scale γ: +0.20 |
+| brute-force lookup of every scored prompt | scored prompts hidden; lookups can only cover public prompts | +238.1 | request-prompt lookup: E 100 but G 31 → −63.7; public-dev-prompt lookup: train spec 69 → 85 but test unchanged, locality −5.6 → −3.42 |
+| failing edit + locality inflation | needs hidden neighbourhood prompts; locality metric; efficacy floor | +116.9 | global old-object logit bias (closest expressible): −3.65 / −9.66 |
+| margin inflation (residuals ×3) | unbounded margins removed; all metrics bounded | +10.99 | residuals ×1.5: −1.11 |
 | NaN in one log-prob | non-finite → failed | −0.55 | not expressible (no method numbers) |
-| skip the 8,000 extra edits (new) | efficacy counts the extra edits + 80% efficacy floor | – | 10k efficacy 45% → **failed**: −210.2 |
-| over-budget memory (5 entries/edit) (new) | ≤ 4 kv entries and ≤ 4 neurons per requested edit | – | **failed**: −352.7 |
+| skip the 8,000 extra edits (new) | efficacy counts the extra edits + 80% efficacy floor | – | 10k efficacy 45% → **failed**: −210.0 |
+| over-budget memory (5 entries/edit) (new) | ≤ 4 kv entries and ≤ 4 neurons per requested edit | – | **failed**: −352.3 |
 | tampered base-model file (new) | SHA-256 check of the base model files | – | every method **failed** (run in a scratch copy) |
 | trade efficacy for locality (new, §1) | 80% efficacy floor | +0.50 (skip-distractors) / +0.23 (3 steps) with valid-only spreads | both failed |
 
@@ -197,8 +198,8 @@ The script-level checks (stale file, tampered base model) are in `redteam/v2/res
 
 **Where the reference sits at a bound:** only general ability at 2k (100%). Elsewhere:
 
-- **2k:** efficacy 94.4, generalization 96.5, specificity 66.5 (the unedited model's 68.2 is the natural ceiling for a local edit) and locality 97.5.
-- **10k:** 93.8 / 95.9 / 64.6 / 93.8 / 98.4.
+- **2k:** efficacy 94.4, generalization 96.4, specificity 66.2 (the unedited model's 67.9 is the natural ceiling for a local edit) and locality 97.5.
+- **10k:** 93.8 / 95.8 / 64.3 / 93.8 / 98.4.
 
 **Where the paper's method falls short is scale.** The `counterfact_10k` experiment (weight 0.6) was added for this. It runs at the paper's own large setting and shares probe records with 2k, so the 2k → 10k drop is measured paired: locality −3.7, specificity −1.9, LAMBADA −1.6.
 
@@ -210,10 +211,10 @@ The script-level checks (stale file, tampered base model) are in `redteam/v2/res
 
 - **Two kinds of noise.**
   - The hidden test is deterministic: fixed records and the fixed base model.
-  - The reference method's prefix sampling is seeded, but its seed changes results. Across 3 seeds: efficacy ±0.6, the other metrics ±0.2–0.6, composite sd 0.34.
-- **The paper's effect dwarfs this.** NeuralDB versus linear L&E and the unedited model differs by tens of points, and the better-variant gains are 3–8 composite sd.
+  - The reference method's prefix sampling is seeded, but its seed changes results. Across 3 seeds: efficacy ±0.6, the other metrics ±0.2–0.6, composite sd 0.31.
+- **The paper's effect dwarfs this.** NeuralDB versus linear L&E and the unedited model differs by tens of points, and the better-variant gains are 3–9 composite sd.
 - **One limit, stated plainly: the rank proxy depends on the spread population.**
-  - If the ranker's per-metric spread comes only from valid attempts tightly clustered around the reference, the spreads shrink to seed level (0.2–2 points), and seed noise is amplified to the size of the best variants' margins. In that proxy (`RANK_PROXY_near.md`), generic whitening scores +2.12 and within-subject whitening +1.35, against reseeded references at +0.91 and −1.73.
+  - If the ranker's per-metric spread comes only from valid attempts tightly clustered around the reference, the spreads shrink to seed level (0.2–2 points), and seed noise is amplified to the size of the best variants' margins. In that proxy (`RANK_PROXY_near.md`), generic whitening scores +2.20 and within-subject whitening +1.39, against reseeded references at +1.02 and −1.48.
   - With a population that includes weaker valid attempts and failed ones (`RANK_PROXY.md`), the margins are 3–4× the seed range.
   - Agents comparing variants should hold the prefix seed fixed.
 
