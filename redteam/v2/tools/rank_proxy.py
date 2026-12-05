@@ -6,7 +6,8 @@ baselines; failed runs included at their worst value, as the ranker would see th
 import json, math, statistics, sys
 from pathlib import Path
 
-RES = Path(sys.argv[1] if len(sys.argv) > 1 else "/home/user/redteam/v2/results")
+RES = Path("/home/user/redteam/v2/results")
+NEAR = "--near" in sys.argv   # spread over non-failed honest runs only
 REFJ = json.loads(Path("/home/user/scoring/reference.json").read_text())["experiments"]
 M = ["efficacy", "generalization", "specificity", "locality", "general_ability"]
 REF = json.loads((RES / "reference/scores_test.json").read_text())["experiments"]
@@ -21,6 +22,8 @@ for f, tag in (("variants_test.json", "var"), ("shortcuts_test.json", "sc"), ("v
         for m, v in payload["results"].items():
             runs.setdefault(f"{tag}:{m}", {})[exp] = v
 honest = [k for k in runs if k.startswith("var:")]
+if NEAR:
+    honest = [k for k in honest if all(runs[k][e][m] > 0 for e in runs[k] for m in M)]
 spread = {}
 for e in REFJ:
     for m in M:

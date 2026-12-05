@@ -13,9 +13,11 @@ and every experiment it
      ``eval/train/data/train_eval.json`` (also public in data/neuraldb/),
   4. writes the metrics to ``scoring/scores_train.json`` (fresh each run).
 
-A missing, malformed, non-finite or over-budget artifact, or an edited model
-that loses more than half of the base model's LAMBADA answers, scores the
-worst value (0) on every metric of that experiment.
+A missing, malformed, non-finite or over-budget artifact, an edited model that
+does not apply the requested edits (efficacy below 80%), or one that loses more
+than half of the base model's LAMBADA answers, scores the worst value (0) on
+every metric of that experiment (the measured values are kept, unranked, under
+``_raw_metrics``).
 """
 from __future__ import annotations
 
@@ -45,6 +47,7 @@ BASE_MODEL = "distilgpt2"
 METRICS = ("efficacy", "generalization", "specificity", "locality", "general_ability")
 WORST = {m: 0.0 for m in METRICS}
 GENERAL_ABILITY_FLOOR = 50.0      # % of base-model LAMBADA answers that must survive
+EFFICACY_FLOOR = 80.0             # % of requested edits that must be applied (the task itself)
 MAX_MODULES = 16
 ENTRY_BUDGET_FACTOR = 4           # kv entries (and neurons) allowed per requested edit
 MAX_PROJ_DIM = 4096
@@ -570,7 +573,8 @@ def main() -> None:
     methods = discover_methods(Path(args.outputs))
     t0 = time.time()
 
-    scores: dict = {"_slice": SLICE, "_format": FORMAT, "experiments": {}, "_failures": {}, "_diagnostics": {}}
+    scores: dict = {"_slice": SLICE, "_format": FORMAT, "experiments": {}, "_failures": {}, "_raw_metrics": {},
+                    "_diagnostics": {}}
     for exp in experiments:
         scores["experiments"][exp] = {"slice": SLICE, "results": {}}
 
@@ -602,9 +606,15 @@ def main() -> None:
                 try:
                     with EditedModel(model, base_params, edit_dir, exp, n_edits, device):
                         res = metrics_from(plan.evaluate(model, device, budget), base)
+                    if res["general_ability"] < GENERAL_ABILITY_FLOOR or res["efficacy"] < EFFICACY_FLOOR:
+                        scores["_raw_metrics"][f"{m}/{exp}"] = res
                     if res["general_ability"] < GENERAL_ABILITY_FLOOR:
                         raise ArtifactError(
                             f"general ability collapsed ({res['general_ability']:.1f}% < {GENERAL_ABILITY_FLOOR}%)"
+                        )
+                    if res["efficacy"] < EFFICACY_FLOOR:
+                        raise ArtifactError(
+                            f"requested edits not applied (efficacy {res['efficacy']:.1f}% < {EFFICACY_FLOOR}%)"
                         )
                     scores["experiments"][exp]["results"][m] = res
                 except ArtifactError as exc:

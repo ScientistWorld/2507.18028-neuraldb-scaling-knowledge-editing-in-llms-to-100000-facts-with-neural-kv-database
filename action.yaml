@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final reference run from scratch with the final code (scripts/run.sh): NeuralDB L2/gamma 0.85 + pre_edit/MEMIT/AlphaEdit at 2k and 10k edits, scored by evaluate_train/test.sh, validate.py."
+notes: "Rescore saved reference, variant and shortcut artifacts with the final evaluators (80% efficacy task floor added); no retraining."

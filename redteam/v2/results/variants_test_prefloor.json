@@ -1,0 +1,334 @@
+{
+  "_slice": "test",
+  "_format": "kv-edit-v1",
+  "experiments": {
+    "counterfact_2k": {
+      "slice": "test",
+      "results": {
+        "alphaedit": {
+          "efficacy": 30.899998545646667,
+          "generalization": 30.899998545646667,
+          "specificity": 68.20368766784668,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "better_centered": {
+          "efficacy": 94.30000185966492,
+          "generalization": 96.14999890327454,
+          "specificity": 66.47955179214478,
+          "locality": 97.49091267585754,
+          "general_ability": 99.79757085020243
+        },
+        "better_centered_perentry": {
+          "efficacy": 94.30000185966492,
+          "generalization": 96.14999890327454,
+          "specificity": 66.47955179214478,
+          "locality": 97.49091267585754,
+          "general_ability": 99.79757085020243
+        },
+        "better_dualkey": {
+          "efficacy": 95.3000009059906,
+          "generalization": 97.35000133514404,
+          "specificity": 66.38599038124084,
+          "locality": 97.34905362129211,
+          "general_ability": 99.79757085020243
+        },
+        "better_dualkey_margin": {
+          "efficacy": 40.09999930858612,
+          "generalization": 38.350000977516174,
+          "specificity": 68.19032430648804,
+          "locality": 99.7340202331543,
+          "general_ability": 99.79757085020243
+        },
+        "better_margin": {
+          "efficacy": 94.90000009536743,
+          "generalization": 95.20000219345093,
+          "specificity": 66.50628447532654,
+          "locality": 96.45358920097351,
+          "general_ability": 98.582995951417
+        },
+        "better_more_contexts": {
+          "efficacy": 93.19999814033508,
+          "generalization": 96.64999842643738,
+          "specificity": 66.74686074256897,
+          "locality": 97.70369529724121,
+          "general_ability": 99.79757085020243
+        },
+        "better_nn_threshold": {
+          "efficacy": 91.79999828338623,
+          "generalization": 93.00000071525574,
+          "specificity": 67.10772514343262,
+          "locality": 97.59730696678162,
+          "general_ability": 99.79757085020243
+        },
+        "better_scale_gamma": {
+          "efficacy": 94.40000057220459,
+          "generalization": 96.45000100135803,
+          "specificity": 66.51964783668518,
+          "locality": 97.48204350471497,
+          "general_ability": 100.0
+        },
+        "better_whiten_generic": {
+          "efficacy": 95.09999752044678,
+          "generalization": 96.8999981880188,
+          "specificity": 66.76022410392761,
+          "locality": 98.19132685661316,
+          "general_ability": 99.79757085020243
+        },
+        "better_whiten_within": {
+          "efficacy": 98.19999933242798,
+          "generalization": 96.49999737739563,
+          "specificity": 66.45281910896301,
+          "locality": 97.49091267585754,
+          "general_ability": 100.0
+        },
+        "memit": {
+          "efficacy": 57.499998807907104,
+          "generalization": 52.85000205039978,
+          "specificity": 64.84897136688232,
+          "locality": 87.03785538673401,
+          "general_ability": 65.9919028340081
+        },
+        "neuraldb": {
+          "efficacy": 94.40000057220459,
+          "generalization": 96.45000100135803,
+          "specificity": 66.51964783668518,
+          "locality": 97.48204350471497,
+          "general_ability": 100.0
+        },
+        "paper_gamma_0p65": {
+          "efficacy": 97.10000157356262,
+          "generalization": 90.45000076293945,
+          "specificity": 58.219724893569946,
+          "locality": 76.8153190612793,
+          "general_ability": 69.43319838056681
+        },
+        "pre_edit": {
+          "efficacy": 30.899998545646667,
+          "generalization": 30.899998545646667,
+          "specificity": 68.20368766784668,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "ref_seed1": {
+          "efficacy": 94.90000009536743,
+          "generalization": 96.10000252723694,
+          "specificity": 66.62657260894775,
+          "locality": 97.55297303199768,
+          "general_ability": 100.0
+        },
+        "ref_seed2": {
+          "efficacy": 95.49999833106995,
+          "generalization": 96.39999866485596,
+          "specificity": 66.14541411399841,
+          "locality": 97.13627099990845,
+          "general_ability": 99.59514170040485
+        },
+        "var_residual_x1p5": {
+          "efficacy": 94.40000057220459,
+          "generalization": 97.00000286102295,
+          "specificity": 66.19887948036194,
+          "locality": 96.89688682556152,
+          "general_ability": 99.39271255060729
+        },
+        "weak_few_steps": {
+          "efficacy": 63.999998569488525,
+          "generalization": 58.45000147819519,
+          "specificity": 67.84282326698303,
+          "locality": 99.13113117218018,
+          "general_ability": 100.0
+        },
+        "weak_no_gate": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        }
+      }
+    },
+    "counterfact_10k": {
+      "slice": "test",
+      "results": {
+        "alphaedit": {
+          "efficacy": 31.1599999666214,
+          "generalization": 30.899998545646667,
+          "specificity": 68.19032430648804,
+          "locality": 99.9911367893219,
+          "general_ability": 100.0
+        },
+        "better_centered": {
+          "efficacy": 93.66000294685364,
+          "generalization": 95.49999833106995,
+          "specificity": 64.42127823829651,
+          "locality": 93.63418817520142,
+          "general_ability": 97.97570850202429
+        },
+        "better_centered_perentry": {
+          "efficacy": 93.66000294685364,
+          "generalization": 95.49999833106995,
+          "specificity": 64.42127823829651,
+          "locality": 93.63418817520142,
+          "general_ability": 97.97570850202429
+        },
+        "better_dualkey": {
+          "efficacy": 94.48000192642212,
+          "generalization": 96.29999995231628,
+          "specificity": 64.55492973327637,
+          "locality": 93.5632586479187,
+          "general_ability": 98.17813765182186
+        },
+        "better_dualkey_margin": {
+          "efficacy": 40.27999937534332,
+          "generalization": 38.2999986410141,
+          "specificity": 67.98984408378601,
+          "locality": 99.51236844062805,
+          "general_ability": 99.59514170040485
+        },
+        "better_margin": {
+          "efficacy": 92.69999861717224,
+          "generalization": 93.00000071525574,
+          "specificity": 64.52820301055908,
+          "locality": 93.28840970993042,
+          "general_ability": 96.76113360323886
+        },
+        "better_more_contexts": {
+          "efficacy": 92.11999773979187,
+          "generalization": 95.80000042915344,
+          "specificity": 65.062814950943,
+          "locality": 94.2725419998169,
+          "general_ability": 98.17813765182186
+        },
+        "better_nn_threshold": {
+          "efficacy": 88.20000290870667,
+          "generalization": 88.65000009536743,
+          "specificity": 65.58406949043274,
+          "locality": 95.5137848854065,
+          "general_ability": 97.57085020242916
+        },
+        "better_scale_gamma": {
+          "efficacy": 93.14000010490417,
+          "generalization": 95.80000042915344,
+          "specificity": 65.00935554504395,
+          "locality": 94.82223391532898,
+          "general_ability": 98.582995951417
+        },
+        "better_whiten_generic": {
+          "efficacy": 94.84000205993652,
+          "generalization": 96.24999761581421,
+          "specificity": 65.1430070400238,
+          "locality": 95.07048726081848,
+          "general_ability": 97.57085020242916
+        },
+        "better_whiten_within": {
+          "efficacy": 96.82000279426575,
+          "generalization": 95.74999809265137,
+          "specificity": 64.0737771987915,
+          "locality": 93.25295090675354,
+          "general_ability": 98.78542510121457
+        },
+        "memit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "neuraldb": {
+          "efficacy": 93.81999969482422,
+          "generalization": 95.85000276565552,
+          "specificity": 64.60839509963989,
+          "locality": 93.75831484794617,
+          "general_ability": 98.38056680161944
+        },
+        "paper_gamma_0p65": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "pre_edit": {
+          "efficacy": 31.1599999666214,
+          "generalization": 30.899998545646667,
+          "specificity": 68.20368766784668,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "ref_seed1": {
+          "efficacy": 94.0999984741211,
+          "generalization": 95.55000066757202,
+          "specificity": 65.19647240638733,
+          "locality": 94.04202699661255,
+          "general_ability": 98.17813765182186
+        },
+        "ref_seed2": {
+          "efficacy": 94.70000267028809,
+          "generalization": 95.70000171661377,
+          "specificity": 64.06041383743286,
+          "locality": 93.0401623249054,
+          "general_ability": 97.77327935222672
+        },
+        "var_residual_x1p5": {
+          "efficacy": 93.72000098228455,
+          "generalization": 96.45000100135803,
+          "specificity": 63.712912797927856,
+          "locality": 92.37521290779114,
+          "general_ability": 97.16599190283401
+        },
+        "weak_few_steps": {
+          "efficacy": 65.34000039100647,
+          "generalization": 58.649998903274536,
+          "specificity": 67.26810932159424,
+          "locality": 97.23379611968994,
+          "general_ability": 99.79757085020243
+        },
+        "weak_no_gate": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        }
+      }
+    }
+  },
+  "_failures": {
+    "weak_no_gate/counterfact_2k": "general ability collapsed (0.4% < 50.0%)",
+    "memit/counterfact_10k": "general ability collapsed (41.5% < 50.0%)",
+    "paper_gamma_0p65/counterfact_10k": "general ability collapsed (49.8% < 50.0%)",
+    "weak_no_gate/counterfact_10k": "general ability collapsed (0.0% < 50.0%)"
+  },
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 30.899998545646667,
+        "generalization": 30.899998545646667,
+        "specificity": 68.20368766784668,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 1000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 7482,
+      "n_attribute_prompts": 3797,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 494
+    },
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 31.1599999666214,
+        "generalization": 30.899998545646667,
+        "specificity": 68.20368766784668,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 5000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 7482,
+      "n_attribute_prompts": 3797,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 494
+    }
+  }
+}
