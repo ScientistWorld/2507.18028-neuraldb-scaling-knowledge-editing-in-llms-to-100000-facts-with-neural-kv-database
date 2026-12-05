@@ -39,23 +39,17 @@
           "generalization": 97.2
         },
         "memit": {
-          "type": "baseline",
-          "efficacy": 93.0,
-          "generalization": 83.3
+          "type": "baseline"
         },
         "alphaedit": {
-          "type": "baseline",
-          "efficacy": 99.4,
-          "generalization": 93.8
+          "type": "baseline"
         },
         "pre_edit": {
-          "type": "baseline",
-          "efficacy": 22.2,
-          "generalization": 24.3
+          "type": "baseline"
         }
       },
       "_paper_reported": {
-        "_note": "Paper Table 1, GPT2-XL, CounterFact, 2,000 edits (this gym: distilgpt2, 2,000 edits). Specificity depends on the base model's own knowledge (unedited GPT2-XL 78.5 vs unedited distilgpt2 68.2 here), so only efficacy and generalization are kept as results; full rows below.",
+        "_note": "Paper Table 1, GPT2-XL, CounterFact, 2,000 edits (this gym: distilgpt2, 2,000 edits). Specificity depends on the base model's own knowledge (unedited GPT2-XL 78.5 vs unedited distilgpt2 68.2 here), so only efficacy and generalization are kept as results; full rows below. Baseline rows (MEMIT, AlphaEdit: multi-layer GPT2-XL; pre_edit: GPT2-XL's own knowledge) are not on this gym's scale (single-layer closed forms on distilgpt2, regularisers tuned on the train slice), so they are kept here only.",
         "pre_edit": {
           "efficacy": 22.2,
           "generalization": 24.3,
@@ -120,23 +114,17 @@
           "generalization": 95.7
         },
         "memit": {
-          "type": "baseline",
-          "efficacy": 58.5,
-          "generalization": 55.8
+          "type": "baseline"
         },
         "alphaedit": {
-          "type": "baseline",
-          "efficacy": 92.2,
-          "generalization": 76.5
+          "type": "baseline"
         },
         "pre_edit": {
-          "type": "baseline",
-          "efficacy": 22.2,
-          "generalization": 24.3
+          "type": "baseline"
         }
       },
       "_paper_reported": {
-        "_note": "Paper Table 1, GPT2-XL, CounterFact, 10,000 edits (the arrow values).",
+        "_note": "Paper Table 1, GPT2-XL, CounterFact, 10,000 edits (the arrow values). Baseline rows (MEMIT, AlphaEdit: multi-layer GPT2-XL; pre_edit: GPT2-XL's own knowledge) are not on this gym's scale (single-layer closed forms on distilgpt2, regularisers tuned on the train slice), so they are kept here only.",
         "pre_edit": {
           "efficacy": 22.2,
           "generalization": 24.3,

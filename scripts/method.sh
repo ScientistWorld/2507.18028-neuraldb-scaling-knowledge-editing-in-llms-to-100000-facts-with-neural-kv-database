@@ -7,8 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 python method/run_neuraldb.py \
-  --layer "${NEURALDB_LAYER:-__LAYER__}" \
-  --gamma "${NEURALDB_GAMMA:-__GAMMA__}" \
+  --layer "${NEURALDB_LAYER:-2}" \
+  --gamma "${NEURALDB_GAMMA:-0.85}" \
   --seed "${NEURALDB_SEED:-0}" \
   --experiment counterfact_2k=data/neuraldb/requests_counterfact_2k.json \
   --experiment counterfact_10k=data/neuraldb/requests_counterfact_10k.json \

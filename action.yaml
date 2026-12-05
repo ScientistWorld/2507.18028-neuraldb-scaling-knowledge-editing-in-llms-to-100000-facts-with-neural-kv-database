@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 3: whitened-gate (query_proj) variant families selected on the train slice, scored on test; final variants table."
+notes: "Final reference run from scratch with the final code (scripts/run.sh): NeuralDB L2/gamma 0.85 + pre_edit/MEMIT/AlphaEdit at 2k and 10k edits, scored by evaluate_train/test.sh, validate.py."
