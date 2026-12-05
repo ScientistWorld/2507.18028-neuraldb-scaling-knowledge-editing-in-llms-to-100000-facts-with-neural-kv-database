@@ -1,0 +1,173 @@
+{
+  "_slice": "train",
+  "_format": "kv-edit-v1",
+  "experiments": {
+    "counterfact_2k": {
+      "slice": "train",
+      "results": {
+        "alphaedit_tau0.0002_l21": {
+          "efficacy": 31.00000023841858,
+          "generalization": 30.000001192092896,
+          "specificity": 71.18024826049805,
+          "locality": 98.40125441551208,
+          "general_ability": 96.0
+        },
+        "alphaedit_tau0.0002_l210": {
+          "efficacy": 30.300000309944153,
+          "generalization": 29.94999885559082,
+          "specificity": 71.35739326477051,
+          "locality": 99.79301691055298,
+          "general_ability": 99.4
+        },
+        "alphaedit_tau0.002_l21": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.002_l210": {
+          "efficacy": 32.30000138282776,
+          "generalization": 30.399999022483826,
+          "specificity": 69.74092125892639,
+          "locality": 93.47655177116394,
+          "general_ability": 62.4
+        },
+        "alphaedit_tau0.02_l21": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.02_l210": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau2e-05_l21": {
+          "efficacy": 30.19999861717224,
+          "generalization": 30.050000548362732,
+          "specificity": 71.4016854763031,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "alphaedit_tau2e-05_l210": {
+          "efficacy": 30.19999861717224,
+          "generalization": 30.050000548362732,
+          "specificity": 71.4016854763031,
+          "locality": 100.0,
+          "general_ability": 100.0
+        }
+      }
+    },
+    "counterfact_10k": {
+      "slice": "train",
+      "results": {
+        "alphaedit_tau0.0002_l21": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.0002_l210": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.002_l21": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.002_l210": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.02_l21": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau0.02_l210": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau2e-05_l21": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "alphaedit_tau2e-05_l210": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        }
+      }
+    }
+  },
+  "_failures": {
+    "alphaedit_tau0.002_l21/counterfact_2k": "general ability collapsed (22.6% < 50.0%)",
+    "alphaedit_tau0.02_l21/counterfact_2k": "general ability collapsed (0.4% < 50.0%)",
+    "alphaedit_tau0.02_l210/counterfact_2k": "general ability collapsed (19.8% < 50.0%)",
+    "alphaedit_tau0.0002_l21/counterfact_10k": "edit.json not found",
+    "alphaedit_tau0.0002_l210/counterfact_10k": "edit.json not found",
+    "alphaedit_tau0.002_l21/counterfact_10k": "edit.json not found",
+    "alphaedit_tau0.002_l210/counterfact_10k": "edit.json not found",
+    "alphaedit_tau0.02_l21/counterfact_10k": "edit.json not found",
+    "alphaedit_tau0.02_l210/counterfact_10k": "edit.json not found",
+    "alphaedit_tau2e-05_l21/counterfact_10k": "edit.json not found",
+    "alphaedit_tau2e-05_l210/counterfact_10k": "edit.json not found"
+  },
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 30.19999861717224,
+        "generalization": 30.050000548362732,
+        "specificity": 71.4016854763031,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 1000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 9032,
+      "n_attribute_prompts": 4979,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 500
+    },
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 30.079999566078186,
+        "generalization": 30.050000548362732,
+        "specificity": 71.4016854763031,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 5000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 9032,
+      "n_attribute_prompts": 4979,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 500
+    }
+  }
+}

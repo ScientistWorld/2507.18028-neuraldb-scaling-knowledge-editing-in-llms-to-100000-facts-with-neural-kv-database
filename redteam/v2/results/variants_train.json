@@ -6,11 +6,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 0.0,
-          "generalization": 0.0,
-          "specificity": 0.0,
-          "locality": 0.0,
-          "general_ability": 0.0
+          "efficacy": 30.19999861717224,
+          "generalization": 30.050000548362732,
+          "specificity": 71.4016854763031,
+          "locality": 100.0,
+          "general_ability": 100.0
         },
         "better_centered": {
           "efficacy": 94.19999718666077,
@@ -26,11 +26,46 @@
           "locality": 97.05945253372192,
           "general_ability": 99.4
         },
+        "better_dualkey": {
+          "efficacy": 94.90000009536743,
+          "generalization": 96.79999947547913,
+          "specificity": 69.2869782447815,
+          "locality": 97.0237672328949,
+          "general_ability": 99.6
+        },
+        "better_dualkey_margin": {
+          "efficacy": 39.19999897480011,
+          "generalization": 37.40000128746033,
+          "specificity": 71.37954235076904,
+          "locality": 99.75019693374634,
+          "general_ability": 100.0
+        },
+        "better_margin": {
+          "efficacy": 95.59999704360962,
+          "generalization": 97.00000286102295,
+          "specificity": 69.2759096622467,
+          "locality": 95.81757187843323,
+          "general_ability": 99.4
+        },
         "better_more_contexts": {
           "efficacy": 91.29999876022339,
           "generalization": 96.49999737739563,
           "specificity": 69.6302056312561,
           "locality": 97.36635684967041,
+          "general_ability": 99.6
+        },
+        "better_nn_threshold": {
+          "efficacy": 93.50000023841858,
+          "generalization": 94.84999775886536,
+          "specificity": 70.06199955940247,
+          "locality": 97.08800315856934,
+          "general_ability": 99.4
+        },
+        "better_scale_gamma": {
+          "efficacy": 94.0999984741211,
+          "generalization": 96.05000019073486,
+          "specificity": 69.32019591331482,
+          "locality": 97.13082313537598,
           "general_ability": 99.6
         },
         "memit": {
@@ -102,11 +137,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 0.0,
-          "generalization": 0.0,
-          "specificity": 0.0,
-          "locality": 0.0,
-          "general_ability": 0.0
+          "efficacy": 30.079999566078186,
+          "generalization": 30.050000548362732,
+          "specificity": 71.39061093330383,
+          "locality": 99.99286532402039,
+          "general_ability": 100.0
         },
         "better_centered": {
           "efficacy": 92.91999936103821,
@@ -122,12 +157,47 @@
           "locality": 93.52651238441467,
           "general_ability": 98.6
         },
+        "better_dualkey": {
+          "efficacy": 93.94000172615051,
+          "generalization": 95.89999914169312,
+          "specificity": 66.34189486503601,
+          "locality": 93.01263093948364,
+          "general_ability": 98.6
+        },
+        "better_dualkey_margin": {
+          "efficacy": 39.079999923706055,
+          "generalization": 37.549999356269836,
+          "specificity": 71.18024826049805,
+          "locality": 99.46470856666565,
+          "general_ability": 100.0
+        },
+        "better_margin": {
+          "efficacy": 91.79999828338623,
+          "generalization": 94.34999823570251,
+          "specificity": 67.10584759712219,
+          "locality": 93.29098463058472,
+          "general_ability": 97.6
+        },
         "better_more_contexts": {
           "efficacy": 90.92000126838684,
           "generalization": 95.39999961853027,
           "specificity": 66.81798100471497,
           "locality": 93.7477707862854,
           "general_ability": 98.4
+        },
+        "better_nn_threshold": {
+          "efficacy": 85.50000190734863,
+          "generalization": 90.10000228881836,
+          "specificity": 68.58946084976196,
+          "locality": 95.72478532791138,
+          "general_ability": 97.8
+        },
+        "better_scale_gamma": {
+          "efficacy": 92.15999841690063,
+          "generalization": 95.09999752044678,
+          "specificity": 67.06156134605408,
+          "locality": 94.31874752044678,
+          "general_ability": 98.6
         },
         "memit": {
           "efficacy": 0.0,
@@ -196,9 +266,7 @@
     }
   },
   "_failures": {
-    "alphaedit/counterfact_2k": "general ability collapsed (0.0% < 50.0%)",
     "weak_no_gate/counterfact_2k": "general ability collapsed (0.6% < 50.0%)",
-    "alphaedit/counterfact_10k": "general ability collapsed (0.8% < 50.0%)",
     "memit/counterfact_10k": "general ability collapsed (45.4% < 50.0%)",
     "weak_no_gate/counterfact_10k": "general ability collapsed (0.4% < 50.0%)"
   },

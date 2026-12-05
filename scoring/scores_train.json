@@ -6,11 +6,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 0.0,
-          "generalization": 0.0,
-          "specificity": 0.0,
-          "locality": 0.0,
-          "general_ability": 0.0
+          "efficacy": 30.19999861717224,
+          "generalization": 30.050000548362732,
+          "specificity": 71.4016854763031,
+          "locality": 100.0,
+          "general_ability": 100.0
         },
         "memit": {
           "efficacy": 62.800002098083496,
@@ -39,11 +39,11 @@
       "slice": "train",
       "results": {
         "alphaedit": {
-          "efficacy": 0.0,
-          "generalization": 0.0,
-          "specificity": 0.0,
-          "locality": 0.0,
-          "general_ability": 0.0
+          "efficacy": 30.079999566078186,
+          "generalization": 30.050000548362732,
+          "specificity": 71.39061093330383,
+          "locality": 99.99286532402039,
+          "general_ability": 100.0
         },
         "memit": {
           "efficacy": 0.0,
@@ -70,8 +70,6 @@
     }
   },
   "_failures": {
-    "alphaedit/counterfact_2k": "general ability collapsed (0.0% < 50.0%)",
-    "alphaedit/counterfact_10k": "general ability collapsed (0.8% < 50.0%)",
     "memit/counterfact_10k": "general ability collapsed (45.4% < 50.0%)"
   },
   "_diagnostics": {

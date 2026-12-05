@@ -1,0 +1,23 @@
+{
+  "better_dualkey": {
+    "config": "dk_g0.85",
+    "train_score": 88.72811782360077
+  },
+  "better_dualkey_margin": {
+    "config": "dkmg_g0.85_m0.02",
+    "train_score": 61.91685438156128
+  },
+  "better_nn_threshold": {
+    "config": "nn_lo0.8_d0.0",
+    "train_score": 86.8083785700798
+  },
+  "better_margin": {
+    "config": "mg_g0.8_m0.02",
+    "train_score": 88.25367001533508
+  },
+  "better_scale_gamma": {
+    "config": "sg_g0.86",
+    "train_score": 88.40070027112961
+  },
+  "neuraldb_train_score": 88.38602769374847
+}

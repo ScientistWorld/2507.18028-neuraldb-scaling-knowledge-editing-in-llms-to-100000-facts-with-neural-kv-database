@@ -1,0 +1,343 @@
+{
+  "_slice": "test",
+  "_format": "kv-edit-v1",
+  "experiments": {
+    "counterfact_2k": {
+      "slice": "test",
+      "results": {
+        "dk_g0.85": {
+          "efficacy": 95.3000009059906,
+          "generalization": 97.35000133514404,
+          "specificity": 66.38599038124084,
+          "locality": 97.34905362129211,
+          "general_ability": 99.79757085020243
+        },
+        "dk_g0.875": {
+          "efficacy": 93.90000104904175,
+          "generalization": 97.10000157356262,
+          "specificity": 67.10772514343262,
+          "locality": 98.35091829299927,
+          "general_ability": 100.0
+        },
+        "dk_g0.9": {
+          "efficacy": 91.10000133514404,
+          "generalization": 94.9500024318695,
+          "specificity": 67.54878163337708,
+          "locality": 99.06020164489746,
+          "general_ability": 100.0
+        },
+        "dkmg_g0.85_m0.02": {
+          "efficacy": 40.09999930858612,
+          "generalization": 38.350000977516174,
+          "specificity": 68.19032430648804,
+          "locality": 99.7340202331543,
+          "general_ability": 99.79757085020243
+        },
+        "dkmg_g0.85_m0.05": {
+          "efficacy": 36.59999966621399,
+          "generalization": 35.600000619888306,
+          "specificity": 68.1769609451294,
+          "locality": 99.92020726203918,
+          "general_ability": 100.0
+        },
+        "dkmg_g0.875_m0.02": {
+          "efficacy": 40.09999930858612,
+          "generalization": 38.2999986410141,
+          "specificity": 68.23042035102844,
+          "locality": 99.82268214225769,
+          "general_ability": 100.0
+        },
+        "dkmg_g0.875_m0.05": {
+          "efficacy": 36.59999966621399,
+          "generalization": 35.600000619888306,
+          "specificity": 68.19032430648804,
+          "locality": 99.95567202568054,
+          "general_ability": 100.0
+        },
+        "mg_g0.85_m0.02": {
+          "efficacy": 92.59999990463257,
+          "generalization": 94.84999775886536,
+          "specificity": 67.37503409385681,
+          "locality": 98.46617579460144,
+          "general_ability": 100.0
+        },
+        "mg_g0.85_m0.05": {
+          "efficacy": 89.70000147819519,
+          "generalization": 92.94999837875366,
+          "specificity": 67.69580245018005,
+          "locality": 98.93607497215271,
+          "general_ability": 100.0
+        },
+        "mg_g0.85_m0.1": {
+          "efficacy": 85.29999852180481,
+          "generalization": 88.95000219345093,
+          "specificity": 67.89628267288208,
+          "locality": 99.32618141174316,
+          "general_ability": 100.0
+        },
+        "mg_g0.8_m0.02": {
+          "efficacy": 94.90000009536743,
+          "generalization": 95.20000219345093,
+          "specificity": 66.50628447532654,
+          "locality": 96.45358920097351,
+          "general_ability": 98.582995951417
+        },
+        "mg_g0.8_m0.05": {
+          "efficacy": 91.90000295639038,
+          "generalization": 93.55000257492065,
+          "specificity": 67.13445782661438,
+          "locality": 97.90761470794678,
+          "general_ability": 98.98785425101215
+        },
+        "mg_g0.8_m0.1": {
+          "efficacy": 87.1999979019165,
+          "generalization": 89.49999809265137,
+          "specificity": 67.69580245018005,
+          "locality": 98.94494414329529,
+          "general_ability": 99.79757085020243
+        },
+        "nn_lo0.85_d0.0": {
+          "efficacy": 89.70000147819519,
+          "generalization": 92.69999861717224,
+          "specificity": 67.642343044281,
+          "locality": 98.7676203250885,
+          "general_ability": 100.0
+        },
+        "nn_lo0.85_d0.03": {
+          "efficacy": 86.90000176429749,
+          "generalization": 91.54999852180481,
+          "specificity": 67.92301535606384,
+          "locality": 99.04246926307678,
+          "general_ability": 100.0
+        },
+        "nn_lo0.8_d0.0": {
+          "efficacy": 91.79999828338623,
+          "generalization": 93.00000071525574,
+          "specificity": 67.10772514343262,
+          "locality": 97.59730696678162,
+          "general_ability": 99.79757085020243
+        },
+        "nn_lo0.8_d0.03": {
+          "efficacy": 88.49999904632568,
+          "generalization": 91.69999957084656,
+          "specificity": 67.65570640563965,
+          "locality": 98.33318591117859,
+          "general_ability": 99.79757085020243
+        },
+        "sg_g0.86": {
+          "efficacy": 94.40000057220459,
+          "generalization": 96.45000100135803,
+          "specificity": 66.51964783668518,
+          "locality": 97.48204350471497,
+          "general_ability": 100.0
+        },
+        "sg_g0.87": {
+          "efficacy": 94.40000057220459,
+          "generalization": 96.45000100135803,
+          "specificity": 66.51964783668518,
+          "locality": 97.48204350471497,
+          "general_ability": 100.0
+        },
+        "sg_g0.88": {
+          "efficacy": 94.40000057220459,
+          "generalization": 96.45000100135803,
+          "specificity": 66.51964783668518,
+          "locality": 97.48204350471497,
+          "general_ability": 100.0
+        },
+        "sg_g0.9": {
+          "efficacy": 94.40000057220459,
+          "generalization": 96.45000100135803,
+          "specificity": 66.51964783668518,
+          "locality": 97.48204350471497,
+          "general_ability": 100.0
+        }
+      }
+    },
+    "counterfact_10k": {
+      "slice": "test",
+      "results": {
+        "dk_g0.85": {
+          "efficacy": 94.48000192642212,
+          "generalization": 96.29999995231628,
+          "specificity": 64.55492973327637,
+          "locality": 93.5632586479187,
+          "general_ability": 98.17813765182186
+        },
+        "dk_g0.875": {
+          "efficacy": 93.14000010490417,
+          "generalization": 95.85000276565552,
+          "specificity": 65.95829725265503,
+          "locality": 95.9304928779602,
+          "general_ability": 98.98785425101215
+        },
+        "dk_g0.9": {
+          "efficacy": 90.03999829292297,
+          "generalization": 93.80000233650208,
+          "specificity": 66.89388155937195,
+          "locality": 97.91648387908936,
+          "general_ability": 99.79757085020243
+        },
+        "dkmg_g0.85_m0.02": {
+          "efficacy": 40.27999937534332,
+          "generalization": 38.2999986410141,
+          "specificity": 67.98984408378601,
+          "locality": 99.51236844062805,
+          "general_ability": 99.59514170040485
+        },
+        "dkmg_g0.85_m0.05": {
+          "efficacy": 36.25999987125397,
+          "generalization": 35.350000858306885,
+          "specificity": 68.0165708065033,
+          "locality": 99.7428834438324,
+          "general_ability": 100.0
+        },
+        "dkmg_g0.875_m0.02": {
+          "efficacy": 40.220001339912415,
+          "generalization": 38.44999969005585,
+          "specificity": 68.11013221740723,
+          "locality": 99.71628785133362,
+          "general_ability": 100.0
+        },
+        "dkmg_g0.875_m0.05": {
+          "efficacy": 36.2199991941452,
+          "generalization": 35.499998927116394,
+          "specificity": 68.12349557876587,
+          "locality": 99.83154535293579,
+          "general_ability": 100.0
+        },
+        "mg_g0.85_m0.02": {
+          "efficacy": 90.52000045776367,
+          "generalization": 92.69999861717224,
+          "specificity": 66.01176261901855,
+          "locality": 96.24080061912537,
+          "general_ability": 98.98785425101215
+        },
+        "mg_g0.85_m0.05": {
+          "efficacy": 86.10000014305115,
+          "generalization": 88.15000057220459,
+          "specificity": 66.74686074256897,
+          "locality": 97.41111993789673,
+          "general_ability": 98.98785425101215
+        },
+        "mg_g0.85_m0.1": {
+          "efficacy": 77.85999774932861,
+          "generalization": 79.3500006198883,
+          "specificity": 67.5621509552002,
+          "locality": 98.53710532188416,
+          "general_ability": 99.39271255060729
+        },
+        "mg_g0.8_m0.02": {
+          "efficacy": 92.69999861717224,
+          "generalization": 93.00000071525574,
+          "specificity": 64.52820301055908,
+          "locality": 93.28840970993042,
+          "general_ability": 96.76113360323886
+        },
+        "mg_g0.8_m0.05": {
+          "efficacy": 88.02000284194946,
+          "generalization": 88.80000114440918,
+          "specificity": 65.67762494087219,
+          "locality": 95.74430584907532,
+          "general_ability": 96.96356275303644
+        },
+        "mg_g0.8_m0.1": {
+          "efficacy": 79.36000227928162,
+          "generalization": 79.6999990940094,
+          "specificity": 67.34830141067505,
+          "locality": 98.05833697319031,
+          "general_ability": 97.97570850202429
+        },
+        "nn_lo0.85_d0.0": {
+          "efficacy": 86.55999898910522,
+          "generalization": 88.49999904632568,
+          "specificity": 66.62657260894775,
+          "locality": 97.2603976726532,
+          "general_ability": 99.19028340080972
+        },
+        "nn_lo0.85_d0.03": {
+          "efficacy": 82.20000267028809,
+          "generalization": 84.29999947547913,
+          "specificity": 67.06762909889221,
+          "locality": 97.96968102455139,
+          "general_ability": 99.39271255060729
+        },
+        "nn_lo0.8_d0.0": {
+          "efficacy": 88.20000290870667,
+          "generalization": 88.65000009536743,
+          "specificity": 65.58406949043274,
+          "locality": 95.5137848854065,
+          "general_ability": 97.57085020242916
+        },
+        "nn_lo0.8_d0.03": {
+          "efficacy": 83.61999988555908,
+          "generalization": 84.3500018119812,
+          "specificity": 66.3726270198822,
+          "locality": 96.80822491645813,
+          "general_ability": 98.17813765182186
+        },
+        "sg_g0.86": {
+          "efficacy": 93.14000010490417,
+          "generalization": 95.80000042915344,
+          "specificity": 65.00935554504395,
+          "locality": 94.82223391532898,
+          "general_ability": 98.582995951417
+        },
+        "sg_g0.87": {
+          "efficacy": 92.40000247955322,
+          "generalization": 95.3499972820282,
+          "specificity": 65.58406949043274,
+          "locality": 95.60244679450989,
+          "general_ability": 98.78542510121457
+        },
+        "sg_g0.88": {
+          "efficacy": 91.14000201225281,
+          "generalization": 94.90000009536743,
+          "specificity": 66.0652220249176,
+          "locality": 96.40925526618958,
+          "general_ability": 99.19028340080972
+        },
+        "sg_g0.9": {
+          "efficacy": 87.58000135421753,
+          "generalization": 92.1999990940094,
+          "specificity": 66.86714887619019,
+          "locality": 97.93421626091003,
+          "general_ability": 99.79757085020243
+        }
+      }
+    }
+  },
+  "_failures": {},
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 30.899998545646667,
+        "generalization": 30.899998545646667,
+        "specificity": 68.20368766784668,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 1000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 7482,
+      "n_attribute_prompts": 3797,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 494
+    },
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 31.1599999666214,
+        "generalization": 30.899998545646667,
+        "specificity": 68.20368766784668,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 5000,
+      "n_paraphrase_prompts": 2000,
+      "n_neighborhood_prompts": 7482,
+      "n_attribute_prompts": 3797,
+      "n_lambada_passages": 2000,
+      "n_lambada_base_correct": 494
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "layer": 2,
   "gamma": 0.85,
   "memit_lambda": 5000.0,
-  "alphaedit_l2": 0.1,
+  "alphaedit_l2": 1.0,
   "table": {
     "alphaedit_L1_l20.1": {
       "efficacy": 0.0,
@@ -412,6 +412,73 @@
       "locality": 99.72164630889893,
       "general_ability": 100.0,
       "composite": 72.71714508533478
+    }
+  },
+  "alphaedit_nullspace_threshold": 2e-05,
+  "alphaedit_sweep": {
+    "alphaedit_tau0.0002_l21": {
+      "efficacy": 31.00000023841858,
+      "generalization": 30.000001192092896,
+      "specificity": 71.18024826049805,
+      "locality": 98.40125441551208,
+      "general_ability": 96.0,
+      "composite": 57.34521922469139
+    },
+    "alphaedit_tau0.0002_l210": {
+      "efficacy": 30.300000309944153,
+      "generalization": 29.94999885559082,
+      "specificity": 71.35739326477051,
+      "locality": 99.79301691055298,
+      "general_ability": 99.4,
+      "composite": 57.80097522139549
+    },
+    "alphaedit_tau0.002_l21": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_tau0.002_l210": {
+      "efficacy": 32.30000138282776,
+      "generalization": 30.399999022483826,
+      "specificity": 69.74092125892639,
+      "locality": 93.47655177116394,
+      "general_ability": 62.4,
+      "composite": 52.594799387454984
+    },
+    "alphaedit_tau0.02_l21": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_tau0.02_l210": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0,
+      "composite": 0.0
+    },
+    "alphaedit_tau2e-05_l21": {
+      "efficacy": 30.19999861717224,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0,
+      "composite": 57.91292116045952
+    },
+    "alphaedit_tau2e-05_l210": {
+      "efficacy": 30.19999861717224,
+      "generalization": 30.050000548362732,
+      "specificity": 71.4016854763031,
+      "locality": 100.0,
+      "general_ability": 100.0,
+      "composite": 57.91292116045952
     }
   }
 }
