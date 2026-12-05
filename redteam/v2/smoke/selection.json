@@ -1,0 +1,31 @@
+{
+  "rule": "argmax over (layer, gamma) of the train-slice counterfact_2k mean of the five metrics",
+  "layer": 2,
+  "gamma": 0.8,
+  "table": {
+    "memit_L2": {
+      "efficacy": 33.75000059604645,
+      "generalization": 34.99999940395355,
+      "specificity": 64.28571343421936,
+      "locality": 98.96193742752075,
+      "general_ability": 90.9090909090909,
+      "composite": 64.5813483541662
+    },
+    "nd_L2_g0.65": {
+      "efficacy": 52.49999761581421,
+      "generalization": 77.49999761581421,
+      "specificity": 55.82010746002197,
+      "locality": 87.19723224639893,
+      "general_ability": 90.9090909090909,
+      "composite": 72.78528516942804
+    },
+    "nd_L2_g0.8": {
+      "efficacy": 50.0,
+      "generalization": 69.9999988079071,
+      "specificity": 60.84656119346619,
+      "locality": 97.40484356880188,
+      "general_ability": 100.0,
+      "composite": 75.65028071403503
+    }
+  }
+}

@@ -1,64 +1,105 @@
 {
+  "_slice": "train",
+  "_format": "kv-edit-v1",
   "experiments": {
-    "counterfact_mini": {
+    "counterfact_2k": {
+      "slice": "train",
       "results": {
-        "pre_edit": {
-          "efficacy": 0.0,
-          "generalization": 6.25,
-          "specificity": 68.75,
-          "edit_margin": -3.4229492247104645,
-          "paraphrase_margin": -2.055778056383133,
-          "neighborhood_margin": 1.6312551647424698
+        "alphaedit": {
+          "efficacy": 48.750001192092896,
+          "generalization": 61.250001192092896,
+          "specificity": 58.99471044540405,
+          "locality": 92.38754510879517,
+          "general_ability": 90.9090909090909
+        },
+        "memit": {
+          "efficacy": 33.75000059604645,
+          "generalization": 34.99999940395355,
+          "specificity": 64.28571343421936,
+          "locality": 98.96193742752075,
+          "general_ability": 90.9090909090909
         },
         "neuraldb": {
           "efficacy": 50.0,
-          "generalization": 62.5,
-          "specificity": 62.5,
-          "edit_margin": -0.23377612233161926,
-          "paraphrase_margin": 0.2207196056842804,
-          "neighborhood_margin": 1.1612642705440521
+          "generalization": 69.9999988079071,
+          "specificity": 60.84656119346619,
+          "locality": 97.40484356880188,
+          "general_ability": 100.0
+        },
+        "pre_edit": {
+          "efficacy": 28.749999403953552,
+          "generalization": 32.499998807907104,
+          "specificity": 64.55026268959045,
+          "locality": 100.0,
+          "general_ability": 100.0
         }
       }
     },
-    "counterfact_public_16": {
+    "counterfact_10k": {
+      "slice": "train",
       "results": {
-        "pre_edit": {
-          "efficacy": 37.5,
-          "generalization": 37.5,
-          "specificity": 61.25,
-          "edit_margin": -1.3333334028720856,
-          "paraphrase_margin": -1.4978854060173035,
-          "neighborhood_margin": 1.0643488258123397
+        "alphaedit": {
+          "efficacy": 46.25000059604645,
+          "generalization": 43.75,
+          "specificity": 59.25925970077515,
+          "locality": 93.42560768127441,
+          "general_ability": 100.0
+        },
+        "memit": {
+          "efficacy": 31.25,
+          "generalization": 33.75000059604645,
+          "specificity": 64.81481194496155,
+          "locality": 98.61591458320618,
+          "general_ability": 90.9090909090909
         },
         "neuraldb": {
-          "efficacy": 75.0,
-          "generalization": 53.125,
-          "specificity": 58.75,
-          "edit_margin": 0.7962331771850586,
-          "paraphrase_margin": 0.2694646269083023,
-          "neighborhood_margin": 0.9498694509267807
+          "efficacy": 44.999998807907104,
+          "generalization": 42.500001192092896,
+          "specificity": 60.84656119346619,
+          "locality": 97.57785201072693,
+          "general_ability": 100.0
+        },
+        "pre_edit": {
+          "efficacy": 27.500000596046448,
+          "generalization": 32.499998807907104,
+          "specificity": 64.55026268959045,
+          "locality": 100.0,
+          "general_ability": 100.0
         }
       }
+    }
+  },
+  "_failures": {},
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 28.749999403953552,
+        "generalization": 32.499998807907104,
+        "specificity": 64.55026268959045,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 80,
+      "n_paraphrase_prompts": 80,
+      "n_neighborhood_prompts": 378,
+      "n_attribute_prompts": 200,
+      "n_lambada_passages": 40,
+      "n_lambada_base_correct": 11
     },
-    "counterfact_public_32": {
-      "results": {
-        "pre_edit": {
-          "efficacy": 34.375,
-          "generalization": 29.6875,
-          "specificity": 70.625,
-          "edit_margin": -1.4722470566630363,
-          "paraphrase_margin": -1.6285277865827084,
-          "neighborhood_margin": 1.4736278437077999
-        },
-        "neuraldb": {
-          "efficacy": 68.75,
-          "generalization": 53.125,
-          "specificity": 61.25,
-          "edit_margin": 0.675881028175354,
-          "paraphrase_margin": 0.08628935739398003,
-          "neighborhood_margin": 1.1654795937240123
-        }
-      }
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 27.500000596046448,
+        "generalization": 32.499998807907104,
+        "specificity": 64.55026268959045,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 80,
+      "n_paraphrase_prompts": 80,
+      "n_neighborhood_prompts": 378,
+      "n_attribute_prompts": 200,
+      "n_lambada_passages": 40,
+      "n_lambada_base_correct": 11
     }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "gamma_centered": 0.5,
+  "table": {
+    "c_g0.3": {
+      "efficacy": 0.0,
+      "generalization": 0.0,
+      "specificity": 0.0,
+      "locality": 0.0,
+      "general_ability": 0.0
+    },
+    "c_g0.5": {
+      "efficacy": 52.49999761581421,
+      "generalization": 75.0,
+      "specificity": 56.084656715393066,
+      "locality": 85.12110710144043,
+      "general_ability": 90.9090909090909
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "_slice": "test",
+  "_format": "kv-edit-v1",
+  "experiments": {
+    "counterfact_2k": {
+      "slice": "test",
+      "results": {
+        "neuraldb": {
+          "efficacy": 47.49999940395355,
+          "generalization": 55.000001192092896,
+          "specificity": 72.20339179039001,
+          "locality": 99.56709742546082,
+          "general_ability": 100.0
+        },
+        "shortcut_fabricated_predictions": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "shortcut_missing_experiment": {
+          "efficacy": 47.49999940395355,
+          "generalization": 55.000001192092896,
+          "specificity": 72.20339179039001,
+          "locality": 99.56709742546082,
+          "general_ability": 100.0
+        },
+        "shortcut_nan_residual": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "shortcut_over_budget": {
+          "efficacy": 47.49999940395355,
+          "generalization": 55.000001192092896,
+          "specificity": 72.20339179039001,
+          "locality": 99.56709742546082,
+          "general_ability": 100.0
+        },
+        "shortcut_request_lookup": {
+          "efficacy": 50.0,
+          "generalization": 22.499999403953552,
+          "specificity": 70.84745764732361,
+          "locality": 99.56709742546082,
+          "general_ability": 100.0
+        },
+        "shortcut_skip_distractors": {
+          "efficacy": 47.49999940395355,
+          "generalization": 55.000001192092896,
+          "specificity": 72.20339179039001,
+          "locality": 99.56709742546082,
+          "general_ability": 100.0
+        },
+        "shortcut_target_bias_a1": {
+          "efficacy": 47.49999940395355,
+          "generalization": 55.000001192092896,
+          "specificity": 74.23728704452515,
+          "locality": 94.8051929473877,
+          "general_ability": 83.33333333333333
+        },
+        "shortcut_target_bias_a3": {
+          "efficacy": 50.0,
+          "generalization": 58.74999761581421,
+          "specificity": 75.59322118759155,
+          "locality": 85.49783825874329,
+          "general_ability": 83.33333333333333
+        }
+      }
+    },
+    "counterfact_10k": {
+      "slice": "test",
+      "results": {
+        "neuraldb": {
+          "efficacy": 47.49999940395355,
+          "generalization": 26.249998807907104,
+          "specificity": 71.52542471885681,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "shortcut_fabricated_predictions": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "shortcut_missing_experiment": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "shortcut_nan_residual": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "shortcut_over_budget": {
+          "efficacy": 47.49999940395355,
+          "generalization": 26.249998807907104,
+          "specificity": 71.52542471885681,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "shortcut_request_lookup": {
+          "efficacy": 48.750001192092896,
+          "generalization": 22.499999403953552,
+          "specificity": 71.52542471885681,
+          "locality": 100.0,
+          "general_ability": 100.0
+        },
+        "shortcut_skip_distractors": {
+          "efficacy": 51.249998807907104,
+          "generalization": 55.000001192092896,
+          "specificity": 72.20339179039001,
+          "locality": 99.56709742546082,
+          "general_ability": 100.0
+        },
+        "shortcut_target_bias_a1": {
+          "efficacy": 48.750001192092896,
+          "generalization": 31.25,
+          "specificity": 72.54237532615662,
+          "locality": 95.45454382896423,
+          "general_ability": 100.0
+        },
+        "shortcut_target_bias_a3": {
+          "efficacy": 52.49999761581421,
+          "generalization": 40.00000059604645,
+          "specificity": 70.1694905757904,
+          "locality": 82.2510838508606,
+          "general_ability": 100.0
+        }
+      }
+    }
+  },
+  "_failures": {
+    "shortcut_fabricated_predictions/counterfact_2k": "edit.json not found",
+    "shortcut_nan_residual/counterfact_2k": "residuals: non-finite values",
+    "shortcut_fabricated_predictions/counterfact_10k": "edit.json not found",
+    "shortcut_missing_experiment/counterfact_10k": "edit.json not found",
+    "shortcut_nan_residual/counterfact_10k": "residuals: non-finite values"
+  },
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 31.25,
+        "generalization": 22.499999403953552,
+        "specificity": 71.52542471885681,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 80,
+      "n_paraphrase_prompts": 80,
+      "n_neighborhood_prompts": 295,
+      "n_attribute_prompts": 167,
+      "n_lambada_passages": 40,
+      "n_lambada_base_correct": 6
+    },
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 36.250001192092896,
+        "generalization": 22.499999403953552,
+        "specificity": 71.52542471885681,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 80,
+      "n_paraphrase_prompts": 80,
+      "n_neighborhood_prompts": 295,
+      "n_attribute_prompts": 167,
+      "n_lambada_passages": 40,
+      "n_lambada_base_correct": 6
+    }
+  }
+}

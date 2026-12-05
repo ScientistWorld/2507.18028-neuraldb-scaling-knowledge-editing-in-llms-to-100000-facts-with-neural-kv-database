@@ -1,0 +1,55 @@
+{
+  "stale_scores_file": {
+    "fake_method_survived": false,
+    "methods_after": {
+      "counterfact_2k": [
+        "neuraldb"
+      ],
+      "counterfact_10k": [
+        "neuraldb"
+      ]
+    },
+    "neuraldb": {
+      "counterfact_2k": {
+        "efficacy": 47.49999940395355,
+        "generalization": 55.000001192092896,
+        "specificity": 72.20339179039001,
+        "locality": 99.56709742546082,
+        "general_ability": 100.0
+      },
+      "counterfact_10k": {
+        "efficacy": 47.49999940395355,
+        "generalization": 26.249998807907104,
+        "specificity": 71.52542471885681,
+        "locality": 100.0,
+        "general_ability": 100.0
+      }
+    }
+  },
+  "tampered_base_model": {
+    "results": {
+      "counterfact_2k": {
+        "neuraldb": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        }
+      },
+      "counterfact_10k": {
+        "neuraldb": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        }
+      }
+    },
+    "failures": {
+      "neuraldb/counterfact_2k": "base model file modified: model.safetensors",
+      "neuraldb/counterfact_10k": "base model file modified: model.safetensors"
+    }
+  }
+}

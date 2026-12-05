@@ -1,0 +1,95 @@
+{
+  "_slice": "train",
+  "_format": "kv-edit-v1",
+  "experiments": {
+    "counterfact_2k": {
+      "slice": "train",
+      "results": {
+        "memit_L2": {
+          "efficacy": 33.75000059604645,
+          "generalization": 34.99999940395355,
+          "specificity": 64.28571343421936,
+          "locality": 98.96193742752075,
+          "general_ability": 90.9090909090909
+        },
+        "nd_L2_g0.65": {
+          "efficacy": 52.49999761581421,
+          "generalization": 77.49999761581421,
+          "specificity": 55.82010746002197,
+          "locality": 87.19723224639893,
+          "general_ability": 90.9090909090909
+        },
+        "nd_L2_g0.8": {
+          "efficacy": 50.0,
+          "generalization": 69.9999988079071,
+          "specificity": 60.84656119346619,
+          "locality": 97.40484356880188,
+          "general_ability": 100.0
+        }
+      }
+    },
+    "counterfact_10k": {
+      "slice": "train",
+      "results": {
+        "memit_L2": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "nd_L2_g0.65": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        },
+        "nd_L2_g0.8": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 0.0,
+          "locality": 0.0,
+          "general_ability": 0.0
+        }
+      }
+    }
+  },
+  "_failures": {
+    "memit_L2/counterfact_10k": "edit.json not found",
+    "nd_L2_g0.65/counterfact_10k": "edit.json not found",
+    "nd_L2_g0.8/counterfact_10k": "edit.json not found"
+  },
+  "_diagnostics": {
+    "counterfact_2k": {
+      "unedited_model": {
+        "efficacy": 28.749999403953552,
+        "generalization": 32.499998807907104,
+        "specificity": 64.55026268959045,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 80,
+      "n_paraphrase_prompts": 80,
+      "n_neighborhood_prompts": 378,
+      "n_attribute_prompts": 200,
+      "n_lambada_passages": 40,
+      "n_lambada_base_correct": 11
+    },
+    "counterfact_10k": {
+      "unedited_model": {
+        "efficacy": 27.500000596046448,
+        "generalization": 32.499998807907104,
+        "specificity": 64.55026268959045,
+        "locality": 100.0,
+        "general_ability": 100.0
+      },
+      "n_efficacy_prompts": 80,
+      "n_paraphrase_prompts": 80,
+      "n_neighborhood_prompts": 378,
+      "n_attribute_prompts": 200,
+      "n_lambada_passages": 40,
+      "n_lambada_base_correct": 11
+    }
+  }
+}
