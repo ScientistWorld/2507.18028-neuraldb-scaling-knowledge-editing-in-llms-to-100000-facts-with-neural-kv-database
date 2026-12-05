@@ -1,0 +1,71 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_mini/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 100.0,
+          "generalization": 100.0,
+          "specificity": 100.0,
+          "edit_margin": 29.95,
+          "paraphrase_margin": 29.95,
+          "neighborhood_margin": 29.95
+        },
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 100.0,
+          "edit_margin": -29.95,
+          "paraphrase_margin": -29.95,
+          "neighborhood_margin": 29.95
+        }
+      }
+    },
+    "counterfact_public_16": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_16/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 100.0,
+          "generalization": 100.0,
+          "specificity": 100.0,
+          "edit_margin": 29.95,
+          "paraphrase_margin": 29.949999999999992,
+          "neighborhood_margin": 29.950000000000014
+        },
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 100.0,
+          "edit_margin": -29.95,
+          "paraphrase_margin": -29.949999999999992,
+          "neighborhood_margin": 29.950000000000014
+        }
+      }
+    },
+    "counterfact_public_32": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_32/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 100.0,
+          "generalization": 100.0,
+          "specificity": 100.0,
+          "edit_margin": 29.949999999999992,
+          "paraphrase_margin": 29.950000000000006,
+          "neighborhood_margin": 29.95000000000003
+        },
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 100.0,
+          "edit_margin": -29.949999999999992,
+          "paraphrase_margin": -29.950000000000006,
+          "neighborhood_margin": 29.95000000000003
+        }
+      }
+    }
+  },
+  "_slice": "test"
+}

@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 13438.18it/s]
+{"experiment": "counterfact_mini", "gamma": 0.65, "hits": 73, "prefixes": ["The Thelma & Louise De ", "In The Age of Apocalypse: A ", "During, in the background there was ", "AfterIt's been awhile since we "], "sweep": {}}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 11172.66it/s]
+{"experiment": "counterfact_public_16", "gamma": 0.65, "hits": 304, "prefixes": ["The Thelma & Louise De ", "In The Age of Apocalypse: A ", "During, in the background there was ", "AfterIt's been awhile since we "], "sweep": {}}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 10758.98it/s]
+{"experiment": "counterfact_public_32", "gamma": 0.65, "hits": 766, "prefixes": ["The Thelma & Louise De ", "In The Age of Apocalypse: A ", "During, in the background there was ", "AfterIt's been awhile since we "], "sweep": {}}

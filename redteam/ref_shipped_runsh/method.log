@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 15026.26it/s]
+{
+  "output": "outputs/neuraldb_counterfact_mini/predictions.json",
+  "retrieval_hits": 70
+}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 15598.31it/s]
+{
+  "output": "outputs/neuraldb_counterfact_public_16/predictions.json",
+  "retrieval_hits": 339
+}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 14989.52it/s]
+{
+  "output": "outputs/neuraldb_counterfact_public_32/predictions.json",
+  "retrieval_hits": 861
+}

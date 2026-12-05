@@ -1,0 +1,49 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_mini/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 33.333333333333336,
+          "generalization": 50.0,
+          "specificity": 50.0,
+          "edit_margin": -1.3420536518096924,
+          "paraphrase_margin": 0.5576909383138021,
+          "neighborhood_margin": 0.5601062377293905
+        },
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 16.666666666666668,
+          "specificity": 66.66666666666667,
+          "edit_margin": -3.971240838368734,
+          "paraphrase_margin": -1.6829408407211304,
+          "neighborhood_margin": 0.9048487345377604
+        }
+      }
+    },
+    "counterfact_public_16": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_16/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 83.33333333333333,
+          "generalization": 50.0,
+          "specificity": 53.333333333333336,
+          "edit_margin": 1.561847726504008,
+          "paraphrase_margin": 0.6319001317024231,
+          "neighborhood_margin": 0.6294083197911581
+        },
+        "pre_edit": {
+          "efficacy": 33.333333333333336,
+          "generalization": 50.0,
+          "specificity": 56.666666666666664,
+          "edit_margin": -1.820149580637614,
+          "paraphrase_margin": -1.9269054532051086,
+          "neighborhood_margin": 0.9649454275767009
+        }
+      }
+    }
+  },
+  "_slice": "test"
+}

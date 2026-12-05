@@ -1,0 +1,27 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "slice": "train",
+      "source": "outputs/neuraldb_counterfact_mini/predictions.json",
+      "results": {
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 70.0,
+          "edit_margin": -3.093974256515503,
+          "paraphrase_margin": -2.2794803857803343,
+          "neighborhood_margin": 2.0670990228652952
+        },
+        "neuraldb": {
+          "efficacy": 60.0,
+          "generalization": 70.0,
+          "specificity": 70.0,
+          "edit_margin": 0.43119039535522463,
+          "paraphrase_margin": 0.018536806106567383,
+          "neighborhood_margin": 1.521959090232849
+        }
+      }
+    }
+  },
+  "_slice": "train"
+}

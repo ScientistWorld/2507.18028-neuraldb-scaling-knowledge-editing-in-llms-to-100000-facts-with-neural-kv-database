@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 35/76 [00:00<00:00, 271.75it/s]Loading weights:  83%|████████▎ | 63/76 [00:00<00:00, 224.46it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 278.42it/s]
+{"experiment": "counterfact_mini", "entries": 40, "hits": 80}
+{"experiment": "counterfact_public_16", "entries": 128, "hits": 256}
+{"experiment": "counterfact_public_32", "entries": 256, "hits": 512}

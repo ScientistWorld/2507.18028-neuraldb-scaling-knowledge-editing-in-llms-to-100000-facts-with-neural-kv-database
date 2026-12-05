@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 9/76 [00:00<00:01, 51.28it/s]Loading weights:  29%|██▉       | 22/76 [00:00<00:00, 86.31it/s]Loading weights:  51%|█████▏    | 39/76 [00:00<00:00, 106.53it/s]Loading weights:  68%|██████▊   | 52/76 [00:00<00:00, 108.92it/s]Loading weights:  87%|████████▋ | 66/76 [00:00<00:00, 103.66it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 113.81it/s]
+{
+  "output": "outputs/neuraldb_counterfact_mini/predictions.json",
+  "retrieval_hits": 70
+}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 49/76 [00:00<00:00, 386.35it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 333.34it/s]
+{
+  "output": "outputs/neuraldb_counterfact_public_16/predictions.json",
+  "retrieval_hits": 339
+}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:   8%|▊         | 6/76 [00:00<00:01, 59.98it/s]Loading weights:  58%|█████▊    | 44/76 [00:00<00:00, 247.49it/s]Loading weights:  91%|█████████ | 69/76 [00:00<00:00, 178.50it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 196.26it/s]
+{
+  "output": "outputs/neuraldb_counterfact_public_32/predictions.json",
+  "retrieval_hits": 861
+}

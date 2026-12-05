@@ -1,0 +1,71 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "slice": "train",
+      "source": "outputs/neuraldb_counterfact_mini/predictions.json",
+      "results": {
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 0.0,
+          "specificity": 70.0,
+          "edit_margin": -3.093974256515503,
+          "paraphrase_margin": -2.2794803857803343,
+          "neighborhood_margin": 2.0670990228652952
+        },
+        "neuraldb": {
+          "efficacy": 100.0,
+          "generalization": 90.0,
+          "specificity": 50.0,
+          "edit_margin": 6.488153091073036,
+          "paraphrase_margin": 4.633159575611353,
+          "neighborhood_margin": 0.3599760890007019
+        }
+      }
+    },
+    "counterfact_public_16": {
+      "slice": "train",
+      "source": "outputs/neuraldb_counterfact_public_16/predictions.json",
+      "results": {
+        "pre_edit": {
+          "efficacy": 40.0,
+          "generalization": 30.0,
+          "specificity": 64.0,
+          "edit_margin": -1.0412436962127685,
+          "paraphrase_margin": -1.2404733777046204,
+          "neighborhood_margin": 1.1239908647537231
+        },
+        "neuraldb": {
+          "efficacy": 90.0,
+          "generalization": 70.0,
+          "specificity": 58.0,
+          "edit_margin": 2.76759378015995,
+          "paraphrase_margin": 1.9576027363538742,
+          "neighborhood_margin": 1.0755954790115356
+        }
+      }
+    },
+    "counterfact_public_32": {
+      "slice": "train",
+      "source": "outputs/neuraldb_counterfact_public_32/predictions.json",
+      "results": {
+        "pre_edit": {
+          "efficacy": 30.0,
+          "generalization": 25.0,
+          "specificity": 75.0,
+          "edit_margin": -1.883825385570526,
+          "paraphrase_margin": -1.9600966036319734,
+          "neighborhood_margin": 1.7461845576763153
+        },
+        "neuraldb": {
+          "efficacy": 80.0,
+          "generalization": 80.0,
+          "specificity": 62.0,
+          "edit_margin": 3.428487774729729,
+          "paraphrase_margin": 2.3076725602149963,
+          "neighborhood_margin": 0.8089864134788514
+        }
+      }
+    }
+  },
+  "_slice": "train"
+}

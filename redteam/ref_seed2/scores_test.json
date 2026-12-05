@@ -1,0 +1,71 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_mini/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 33.333333333333336,
+          "generalization": 50.0,
+          "specificity": 33.333333333333336,
+          "edit_margin": -0.9771029949188232,
+          "paraphrase_margin": 0.7325572967529297,
+          "neighborhood_margin": -0.18464465936024985
+        },
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 16.666666666666668,
+          "specificity": 66.66666666666667,
+          "edit_margin": -3.971240838368734,
+          "paraphrase_margin": -1.6829408407211304,
+          "neighborhood_margin": 0.9048487345377604
+        }
+      }
+    },
+    "counterfact_public_16": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_16/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 66.66666666666667,
+          "generalization": 58.333333333333336,
+          "specificity": 53.333333333333336,
+          "edit_margin": 1.229041337966919,
+          "paraphrase_margin": 0.6603779792785645,
+          "neighborhood_margin": 0.8387761195500691
+        },
+        "pre_edit": {
+          "efficacy": 33.333333333333336,
+          "generalization": 50.0,
+          "specificity": 56.666666666666664,
+          "edit_margin": -1.820149580637614,
+          "paraphrase_margin": -1.9269054532051086,
+          "neighborhood_margin": 0.9649454275767009
+        }
+      }
+    },
+    "counterfact_public_32": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_32/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 83.33333333333333,
+          "generalization": 75.0,
+          "specificity": 55.0,
+          "edit_margin": 1.41904350121816,
+          "paraphrase_margin": 0.9398866792519888,
+          "neighborhood_margin": 0.6291641076405843
+        },
+        "pre_edit": {
+          "efficacy": 41.666666666666664,
+          "generalization": 37.5,
+          "specificity": 63.333333333333336,
+          "edit_margin": -0.7862831751505533,
+          "paraphrase_margin": -1.0759130915006,
+          "neighborhood_margin": 1.0193666537602744
+        }
+      }
+    }
+  },
+  "_slice": "test"
+}

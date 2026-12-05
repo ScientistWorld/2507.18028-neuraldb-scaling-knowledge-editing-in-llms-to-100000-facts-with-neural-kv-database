@@ -1,0 +1,71 @@
+{
+  "experiments": {
+    "counterfact_mini": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_mini/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 33.333333333333336,
+          "generalization": 50.0,
+          "specificity": 50.0,
+          "edit_margin": -1.1253724098205566,
+          "paraphrase_margin": 0.711076815923055,
+          "neighborhood_margin": 0.2913697361946106
+        },
+        "pre_edit": {
+          "efficacy": 0.0,
+          "generalization": 16.666666666666668,
+          "specificity": 66.66666666666667,
+          "edit_margin": -3.971240838368734,
+          "paraphrase_margin": -1.6829408407211304,
+          "neighborhood_margin": 0.9048487345377604
+        }
+      }
+    },
+    "counterfact_public_16": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_16/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 83.33333333333333,
+          "generalization": 58.333333333333336,
+          "specificity": 53.333333333333336,
+          "edit_margin": 1.2159054279327393,
+          "paraphrase_margin": 0.4455094536145528,
+          "neighborhood_margin": 0.8744203646977743
+        },
+        "pre_edit": {
+          "efficacy": 33.333333333333336,
+          "generalization": 50.0,
+          "specificity": 56.666666666666664,
+          "edit_margin": -1.820149580637614,
+          "paraphrase_margin": -1.9269054532051086,
+          "neighborhood_margin": 0.9649454275767009
+        }
+      }
+    },
+    "counterfact_public_32": {
+      "slice": "test",
+      "source": "outputs/neuraldb_counterfact_public_32/predictions.json",
+      "results": {
+        "neuraldb": {
+          "efficacy": 83.33333333333333,
+          "generalization": 70.83333333333333,
+          "specificity": 56.666666666666664,
+          "edit_margin": 1.241217017173767,
+          "paraphrase_margin": 0.8156210879484812,
+          "neighborhood_margin": 0.6219431638717652
+        },
+        "pre_edit": {
+          "efficacy": 41.666666666666664,
+          "generalization": 37.5,
+          "specificity": 63.333333333333336,
+          "edit_margin": -0.7862831751505533,
+          "paraphrase_margin": -1.0759130915006,
+          "neighborhood_margin": 1.0193666537602744
+        }
+      }
+    }
+  },
+  "_slice": "test"
+}

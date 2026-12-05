@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 16810.84it/s]
+{"experiment": "counterfact_mini", "gamma": 0.65, "hits": 65, "prefixes": ["The The Walking Dead, as shown ", "InThere is a lot of work ", "DuringA-ZiD- ", "After A Game On TV Is Going "], "sweep": {}}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 11609.26it/s]
+{"experiment": "counterfact_public_16", "gamma": 0.65, "hits": 302, "prefixes": ["The The Walking Dead, as shown ", "InThere is a lot of work ", "DuringA-ZiD- ", "After A Game On TV Is Going "], "sweep": {}}
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 11/76 [00:00<00:00, 98.93it/s]Loading weights:  42%|████▏     | 32/76 [00:00<00:00, 148.46it/s]Loading weights:  78%|███████▊  | 59/76 [00:00<00:00, 199.46it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 190.84it/s]
+{"experiment": "counterfact_public_32", "gamma": 0.65, "hits": 762, "prefixes": ["The The Walking Dead, as shown ", "InThere is a lot of work ", "DuringA-ZiD- ", "After A Game On TV Is Going "], "sweep": {}}

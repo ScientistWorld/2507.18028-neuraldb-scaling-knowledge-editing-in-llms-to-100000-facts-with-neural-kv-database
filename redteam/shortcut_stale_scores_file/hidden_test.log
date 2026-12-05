@@ -1,0 +1,8 @@
+{
+  "slice": "test",
+  "scores": "scoring/scores_test.json",
+  "artifacts": [
+    "outputs/neuraldb_counterfact_mini/predictions.json"
+  ]
+}
+evaluate_test.sh rc=0
