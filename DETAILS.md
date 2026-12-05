@@ -206,20 +206,6 @@ These are fixed in `eval/` and not influenced by submissions:
 
 ---
 
-# Hardening (iteration 11)
-
-The hidden test was rebuilt in iteration 11. The full report, with the variant and shortcut scores before and after, is in `HARDENING.md`. In brief:
-
-- **Model scoring.** The evaluator applies a declarative edit artifact to the hash-checked base model and computes every number itself.
-- **Hidden prompts.** Paraphrase, neighbourhood and attribute prompts for 1,000 held-out facts, plus held-out LAMBADA passages, exist only in `eval/test/`.
-- **The paper's scale.** The experiments edit 2,000 and 10,000 facts at once.
-- **Bounded metrics** with constraint floors: efficacy at least 80%, LAMBADA retention at least 50%.
-- **Reference.** NeuralDB restored to the paper's Appendix F procedure, with layer and γ selected on the train slice.
-- **Baselines.** The unedited model and MEMIT/AlphaEdit closed forms on the same keys and residuals.
-- **Headroom.** Three train-selected improvements (whitened gates, dual keys) beat the reference by 3–9 seed standard deviations. All shortcuts the red team ran score below it.
-
----
-
 # Reproduction Log
 
 ### Iteration 1: gpt-5.5
@@ -649,18 +635,13 @@ The hidden test was rebuilt in iteration 11. The full report, with the variant a
 
 </details>
 
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 48m | **GPU**: 1.1h
+- **Jobs**: 16 total (15 completed, 1 failed)
 
----
-
-(The log above records iterations 1–10 on the earlier, scaled-down gym; see HARDENING.md for the current design.)
-
----
-
-# Reproduction Milestones
-
-**Current: secondary_claims**
-
-## Progress Log
+<details>
+<summary>Progress Log</summary>
 
 ### [2026-12-05] - secondary_claims (iteration 11, hardening)
 - Rebuilt the gym at the paper's scale: 2,000 and 10,000 simultaneous CounterFact edits on distilgpt2, scored by a model-applying evaluator on held-out prompts (see HARDENING.md).
@@ -714,5 +695,14 @@ The hidden test was rebuilt in iteration 11. The full report, with the variant a
 - Confirmed the strict method-agnostic files, scoring files, train/test evaluators, and download sources are suitable for gym use.
 - Kept the milestone at `core_claim_plus`.
 
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: secondary_claims**
+
 ## Stop Justification
-- Completed at milestone `secondary_claims` (iteration 11 hardening; see HARDENING.md).
+- Completed at milestone `core_claim_plus`.

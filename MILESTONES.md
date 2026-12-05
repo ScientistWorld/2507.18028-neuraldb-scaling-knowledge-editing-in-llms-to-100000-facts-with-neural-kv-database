@@ -57,4 +57,4 @@
 - Kept the milestone at `core_claim_plus`.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims` (iteration 11 hardening; see HARDENING.md).
+- Completed at milestone `core_claim_plus`.
