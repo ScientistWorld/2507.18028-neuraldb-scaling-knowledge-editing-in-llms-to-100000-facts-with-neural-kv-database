@@ -14,7 +14,7 @@
         },
         "memit": {
           "efficacy": 62.800002098083496,
-          "generalization": 56.49999976158142,
+          "generalization": 56.550002098083496,
           "specificity": 65.11293053627014,
           "locality": 84.4978928565979,
           "general_ability": 71.8

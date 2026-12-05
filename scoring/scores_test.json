@@ -16,7 +16,7 @@
           "efficacy": 57.499998807907104,
           "generalization": 52.85000205039978,
           "specificity": 64.84897136688232,
-          "locality": 87.03785538673401,
+          "locality": 87.02899217605591,
           "general_ability": 65.9919028340081
         },
         "neuraldb": {
@@ -41,8 +41,8 @@
         "alphaedit": {
           "efficacy": 31.1599999666214,
           "generalization": 30.899998545646667,
-          "specificity": 68.19032430648804,
-          "locality": 99.9911367893219,
+          "specificity": 68.20368766784668,
+          "locality": 100.0,
           "general_ability": 100.0
         },
         "memit": {
