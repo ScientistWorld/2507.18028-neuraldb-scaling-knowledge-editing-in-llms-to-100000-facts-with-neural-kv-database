@@ -1,225 +1,340 @@
+"""NeuralDB (Fei et al., 2025) on GPT-2-family models, batched over facts.
+
+Paper mapping
+  * Eq. (2):  FFN key  k = act(W_in LN(h + a))  -> ``mlp_key`` at layer l*.
+  * Eq. (20): k_i = mean_j k(x_j + s_i) over random LM-generated prefixes x_j
+              (plus the bare subject, as in the MEMIT/AlphaEdit code the paper
+              says it follows).
+  * Eq. (21): r_i = argmin_r  NLL(o* | x_j + p; h^{l*} += r) + KL term on
+              "{subject} is a", optimised exactly as MEMIT/AlphaEdit's
+              ``compute_z`` (Adam, weight decay, norm clamp, early stop).
+  * Eq. (11)/(12): gated retrieval  v = W k + r_j * 1[cos(k, k_j) > gamma],
+              j = argmax_i cos(k, k_i), at every position of layer l*.
+The database is exported as a ``kv_memory`` module of the gym's declarative
+edit format (see data/edit_artifact.py); the evaluator executes the gate.
+"""
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
-from typing import Any, Iterable
+from pathlib import Path
+from typing import Any
 
 import torch
 import torch.nn.functional as F
 
-from data.fact_scoring import tokenize
+CONTEXT_SEEDS = ("The", "Therefore", "Because", "I", "You")
 
 
 @dataclass
-class NeuralDBConfig:
-    layer: int
-    gamma: float = 0.65
-    subject_prefixes: tuple[str, ...] = ("",)
-    residual_steps: int = 35
-    residual_lr: float = 0.08
-    kl_weight: float = 0.05
+class ResidualConfig:
+    steps: int = 20               # MEMIT/AlphaEdit GPT-2 XL: v_num_grad_steps
+    lr: float = 0.5               # v_lr
+    weight_decay: float = 0.5     # v_weight_decay
+    clamp_norm_factor: float = 0.75
+    kl_factor: float = 0.0625
+    early_stop_loss: float = 5e-2
+    batch_facts: int = 64
 
 
-def _gpt2_blocks(model: Any):
-    return model.transformer.h
+def load_model(path: str | Path, device: torch.device):
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(str(path), local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(str(path), local_files_only=True)
+    model.float().to(device).eval()
+    model.requires_grad_(False)
+    return model, tok
 
 
-def _gpt2_mlp(block: Any):
-    return block.mlp
+def ids(tok, text: str) -> list[int]:
+    return tok(text, add_special_tokens=False)["input_ids"]
 
 
-def _last_prompt_index(input_ids: torch.Tensor) -> int:
-    return int(input_ids.shape[1] - 1)
+def pad_batch(seqs: list[list[int]], pad: int) -> torch.Tensor:
+    width = max(len(s) for s in seqs)
+    out = torch.full((len(seqs), width), pad, dtype=torch.long)
+    for i, s in enumerate(seqs):
+        out[i, : len(s)] = torch.tensor(s, dtype=torch.long)
+    return out
 
 
-def _last_subject_index(tokenizer: Any, prompt: str, subject: str, device: torch.device) -> int:
-    prompt_ids = tokenize(tokenizer, prompt, device)["input_ids"][0].tolist()
-    subject_ids = tokenize(tokenizer, subject, device)["input_ids"][0].tolist()
-    if not subject_ids:
-        return len(prompt_ids) - 1
-    for start in range(0, len(prompt_ids) - len(subject_ids) + 1):
-        if prompt_ids[start : start + len(subject_ids)] == subject_ids:
-            return start + len(subject_ids) - 1
-    return len(prompt_ids) - 1
+@torch.no_grad()
+def generate_context_templates(model, tok, device: torch.device, seed: int = 0, length: int = 10,
+                               top_k: int = 5) -> list[str]:
+    """['{}'] + five LM-sampled prefixes (MEMIT ``get_context_templates``)."""
+    gen = torch.Generator().manual_seed(seed)
+    templates = ["{}"]
+    for word in CONTEXT_SEEDS:
+        seq = ids(tok, word)
+        while len(seq) < length:
+            logits = model(torch.tensor([seq], device=device), use_cache=False).logits[0, -1].float().cpu()
+            top = torch.topk(logits, top_k)
+            pick = top.indices[torch.multinomial(torch.softmax(top.values, -1), 1, generator=gen)].item()
+            seq.append(int(pick))
+        text = tok.decode(seq)
+        templates.append(text.replace("{", " ").replace("}", " ") + ". {}")
+    return templates
 
 
-def get_mlp_key(model: Any, tokenizer: Any, text: str, layer: int, device: torch.device) -> torch.Tensor:
-    block = _gpt2_blocks(model)[layer]
-    mlp = _gpt2_mlp(block)
-    saved: dict[str, torch.Tensor] = {}
+class _MLPKeyCapture:
+    def __init__(self, model, layer: int):
+        self.mlp = model.transformer.h[layer].mlp
+        self.value = None
+        self.handle = self.mlp.register_forward_hook(self._hook, with_kwargs=True)
 
-    def hook(_module, _inputs, output):
-        saved["key"] = mlp.act(output.detach())
+    def _hook(self, module, args, kwargs, output):
+        x = args[0] if args else kwargs["hidden_states"]
+        self.value = self.mlp.act(self.mlp.c_fc(x))
 
-    handle = mlp.c_fc.register_forward_hook(hook)
+    def remove(self):
+        self.handle.remove()
+
+
+@torch.no_grad()
+def compute_keys(model, tok, subjects: list[str], layer: int, templates: list[str], device: torch.device,
+                 batch_size: int = 512) -> torch.Tensor:
+    """Eq. (20): mean FFN key at the last subject token over context templates."""
+    texts, owners = [], []
+    for i, s in enumerate(subjects):
+        for t in templates:
+            texts.append(t.replace("{}", s))
+            owners.append(i)
+    d_ff = model.transformer.h[layer].mlp.c_fc.weight.shape[1]
+    total = torch.zeros(len(subjects), d_ff, dtype=torch.float64)
+    count = torch.zeros(len(subjects), dtype=torch.float64)
+    cap = _MLPKeyCapture(model, layer)
     try:
-        encoded = tokenize(tokenizer, text, device)
-        model(**encoded)
+        for start in range(0, len(texts), batch_size):
+            chunk = [ids(tok, t) for t in texts[start : start + batch_size]]
+            inp = pad_batch(chunk, tok.eos_token_id).to(device)
+            model.transformer(input_ids=inp, use_cache=False)
+            last = torch.tensor([len(c) - 1 for c in chunk], device=device)
+            k = cap.value[torch.arange(len(chunk), device=device), last].double().cpu()
+            own = torch.tensor(owners[start : start + len(chunk)])
+            total.index_add_(0, own, k)
+            count.index_add_(0, own, torch.ones(len(chunk), dtype=torch.float64))
     finally:
-        handle.remove()
-    return saved["key"][0, _last_prompt_index(encoded["input_ids"])].float().detach()
+        cap.remove()
+    return (total / count[:, None]).float()
 
 
-def mean_subject_key(
-    model: Any,
-    tokenizer: Any,
-    subject: str,
-    layer: int,
-    prefixes: Iterable[str],
-    device: torch.device,
-) -> torch.Tensor:
-    keys = [get_mlp_key(model, tokenizer, prefix + subject, layer, device) for prefix in prefixes]
-    return torch.stack(keys).mean(dim=0)
+def _rewrite_rows(tok, req: dict, templates: list[str]):
+    """Token rows for one request: rewriting prompts (one per template) + KL prompt."""
+    tgt = ids(tok, req["target_new"])
+    subj = req["subject"]
+    rows = []
+    for ctx in templates:
+        full = ctx.replace("{}", req["prompt_template"], 1)
+        cut = full.index("{}")
+        before, after = full[:cut], full[cut + 2 :]
+        p_ids = ids(tok, before + subj + after)
+        lookup = len(ids(tok, before + subj)) - 1
+        lookup = max(0, min(lookup, len(p_ids) - 1))
+        rows.append({"ids": p_ids + tgt[:-1], "lookup": lookup, "label_start": len(p_ids) - 1})
+    kl_ids = ids(tok, subj + " is a")
+    kl = {"ids": kl_ids, "lookup": len(ids(tok, subj)) - 1, "label_start": None}
+    return tgt, rows, kl
 
 
-class ResidualInjector:
-    def __init__(self, mlp: Any, residual: torch.Tensor, position: int):
-        self.mlp = mlp
-        self.residual = residual
-        self.position = position
-        self.handle = None
+class _BlockInjector:
+    """Adds delta[fact(row)] to the output of block l* at each row's lookup position."""
 
-    def __enter__(self):
-        def hook(_module, _inputs, output):
-            patched = output.clone()
-            patched[:, self.position, :] = patched[:, self.position, :] + self.residual.to(output.dtype)
-            return patched
+    def __init__(self, model, layer: int):
+        self.block = model.transformer.h[layer]
+        self.delta = None
+        self.fact = None
+        self.lookup = None
+        self.capture = False
+        self.captured = None
+        self.handle = self.block.register_forward_hook(self._hook)
 
-        self.handle = self.mlp.c_proj.register_forward_hook(hook)
-        return self
+    def _hook(self, module, args, output):
+        hs = output[0] if isinstance(output, tuple) else output
+        ar = torch.arange(hs.shape[0], device=hs.device)
+        if self.capture:
+            self.captured = hs[ar, self.lookup].detach()
+        if self.delta is not None:
+            add = torch.zeros_like(hs).index_put((ar, self.lookup), self.delta[self.fact])
+            hs = hs + add
+        if isinstance(output, tuple):
+            return (hs,) + tuple(output[1:])
+        return hs
 
-    def __exit__(self, exc_type, exc, tb):
-        if self.handle is not None:
-            self.handle.remove()
+    def remove(self):
+        self.handle.remove()
 
 
-def optimize_residual(
-    model: Any,
-    tokenizer: Any,
-    subject: str,
-    prompt: str,
-    target: str,
-    layer: int,
-    prefixes: Iterable[str],
-    device: torch.device,
-    steps: int,
-    lr: float,
-    kl_weight: float,
-) -> torch.Tensor:
-    block = _gpt2_blocks(model)[layer]
-    mlp = _gpt2_mlp(block)
+def compute_residuals(model, tok, requests: list[dict], layer: int, templates: list[str],
+                      cfg: ResidualConfig, device: torch.device, log=print) -> tuple[torch.Tensor, list[dict]]:
+    """Eq. (21) residuals, one per request, optimised in batches of facts."""
     d_model = model.config.n_embd
-    residual = torch.zeros(d_model, device=device, requires_grad=True)
-    opt = torch.optim.Adam([residual], lr=lr)
+    out = torch.zeros(len(requests), d_model)
+    stats: list[dict] = []
+    inj = _BlockInjector(model, layer)
+    n_t = len(templates)
+    try:
+        for b0 in range(0, len(requests), cfg.batch_facts):
+            batch = requests[b0 : b0 + cfg.batch_facts]
+            nb = len(batch)
+            seqs, row_fact, row_lookup = [], [], []
+            lab_row, lab_pos, lab_tok, lab_fact = [], [], [], []
+            kl_row, kl_pos = [], []
+            first_row = []
+            tgt_len = []
+            for f, req in enumerate(batch):
+                tgt, rows, kl = _rewrite_rows(tok, req, templates)
+                tgt_len.append(len(tgt))
+                for ti, row in enumerate(rows):
+                    r = len(seqs)
+                    if ti == 0:
+                        first_row.append(r)
+                    seqs.append(row["ids"])
+                    row_fact.append(f)
+                    row_lookup.append(row["lookup"])
+                    for j, t in enumerate(tgt):
+                        lab_row.append(r)
+                        lab_pos.append(row["label_start"] + j)
+                        lab_tok.append(t)
+                        lab_fact.append(f)
+                r = len(seqs)
+                seqs.append(kl["ids"])
+                row_fact.append(f)
+                row_lookup.append(kl["lookup"])
+                kl_row.append(r)
+                kl_pos.append(len(kl["ids"]) - 1)
 
-    prefix_list = tuple(prefixes) or ("",)
-    encoded_prompts = [tokenize(tokenizer, prefix + prompt, device)["input_ids"] for prefix in prefix_list]
-    target_ids = tokenize(tokenizer, target, device)["input_ids"]
-    encoded_inputs = [torch.cat([prompt_ids, target_ids], dim=1) for prompt_ids in encoded_prompts]
-    patch_positions = [_last_subject_index(tokenizer, prefix + prompt, subject, device) for prefix in prefix_list]
+            T = lambda x: torch.tensor(x, device=device)  # noqa: E731
+            inp = pad_batch(seqs, tok.eos_token_id).to(device)
+            row_fact_t, row_lookup_t = T(row_fact), T(row_lookup)
+            lab_row_t, lab_pos_t, lab_tok_t, lab_fact_t = T(lab_row), T(lab_pos), T(lab_tok), T(lab_fact)
+            kl_row_t, kl_pos_t = T(kl_row), T(kl_pos)
+            tgt_len_t = torch.tensor(tgt_len, device=device, dtype=torch.float32)
 
-    kl_text = f"{subject} is a"
-    kl_prompts = [tokenize(tokenizer, prefix + kl_text, device)["input_ids"] for prefix in prefix_list]
-    kl_patch_positions = [_last_subject_index(tokenizer, prefix + kl_text, subject, device) for prefix in prefix_list]
-    with torch.no_grad():
-        base_kl_logits = [model(kl_prompt).logits[:, -1, :].detach() for kl_prompt in kl_prompts]
+            # Initial pass: target_init (block output at the bare prompt) and KL reference.
+            with torch.no_grad():
+                inj.delta, inj.fact, inj.lookup, inj.capture = None, row_fact_t, row_lookup_t, True
+                hidden = model.transformer(input_ids=inp, use_cache=False).last_hidden_state
+                target_init = inj.captured[T(first_row)].float()
+                kl_init = torch.log_softmax(model.lm_head(hidden[kl_row_t, kl_pos_t]).float(), -1)
+                inj.capture = False
+            init_norm = target_init.norm(dim=1).clamp_min(1e-6)
 
-    for _ in range(steps):
-        opt.zero_grad(set_to_none=True)
-        nll_terms = []
-        for prompt_ids, input_ids, patch_pos in zip(encoded_prompts, encoded_inputs, patch_positions, strict=True):
-            with ResidualInjector(mlp, residual, patch_pos):
-                logits = model(input_ids).logits
-            shift_logits = logits[:, prompt_ids.shape[1] - 1 : -1, :]
-            nll_terms.append(F.cross_entropy(shift_logits.reshape(-1, shift_logits.shape[-1]), target_ids.reshape(-1)))
-        nll = torch.stack(nll_terms).mean()
-        if kl_weight > 0:
-            kl_terms = []
-            for kl_prompt, kl_patch_pos, base_logits in zip(kl_prompts, kl_patch_positions, base_kl_logits, strict=True):
-                with ResidualInjector(mlp, residual, kl_patch_pos):
-                    kl_logits = model(kl_prompt).logits[:, -1, :]
-                kl_terms.append(
-                    F.kl_div(
-                        F.log_softmax(kl_logits, dim=-1),
-                        F.softmax(base_logits, dim=-1),
-                        reduction="batchmean",
-                    )
+            delta = torch.zeros(nb, d_model, device=device, requires_grad=True)
+            opt = torch.optim.Adam([delta], lr=cfg.lr)
+            active = torch.ones(nb, dtype=torch.bool, device=device)
+            final_loss = torch.zeros(nb, device=device)
+            final_nll = torch.zeros(nb, device=device)
+            steps_used = torch.zeros(nb, dtype=torch.long, device=device)
+            for it in range(cfg.steps):
+                row_sel = active[row_fact_t].nonzero(as_tuple=True)[0]
+                pos_in_sub = torch.full((len(seqs),), -1, dtype=torch.long, device=device)
+                pos_in_sub[row_sel] = torch.arange(len(row_sel), device=device)
+                inj.delta, inj.fact, inj.lookup = delta, row_fact_t[row_sel], row_lookup_t[row_sel]
+                hidden = model.transformer(input_ids=inp[row_sel], use_cache=False).last_hidden_state
+
+                lm = active[lab_fact_t]
+                lp = torch.log_softmax(
+                    model.lm_head(hidden[pos_in_sub[lab_row_t[lm]], lab_pos_t[lm]]).float(), -1
+                ).gather(1, lab_tok_t[lm][:, None])[:, 0]
+                lf = lab_fact_t[lm]
+                nll = torch.zeros(nb, device=device).index_add(0, lf, -lp / (tgt_len_t[lf] * n_t))
+
+                ka = active.nonzero(as_tuple=True)[0]
+                kl_lp = torch.log_softmax(
+                    model.lm_head(hidden[pos_in_sub[kl_row_t[ka]], kl_pos_t[ka]]).float(), -1
                 )
-            kl = torch.stack(kl_terms).mean()
-            loss = nll + kl_weight * kl
-        else:
-            loss = nll
-        loss.backward()
-        opt.step()
-    return residual.detach().float().cpu()
+                kl_vals = (kl_lp.exp() * (kl_lp - kl_init[ka])).sum(-1)
+                kl = torch.zeros(nb, device=device).index_put((ka,), kl_vals)
+                wd = cfg.weight_decay * delta.norm(dim=1) / init_norm**2
+                loss = nll + cfg.kl_factor * kl + wd
+
+                with torch.no_grad():
+                    final_loss = torch.where(active, loss.detach(), final_loss)
+                    final_nll = torch.where(active, nll.detach(), final_nll)
+                    steps_used = torch.where(active, torch.full_like(steps_used, it), steps_used)
+                    done = active & (loss.detach() < cfg.early_stop_loss)
+                step_mask = active & ~done
+                if it == cfg.steps - 1 or not bool(step_mask.any()):
+                    break
+                opt.zero_grad(set_to_none=True)
+                loss[step_mask].sum().backward()
+                with torch.no_grad():
+                    saved = delta.detach().clone()
+                opt.step()
+                with torch.no_grad():
+                    delta[~step_mask] = saved[~step_mask]
+                    max_norm = cfg.clamp_norm_factor * init_norm
+                    norms = delta.norm(dim=1)
+                    scale = torch.where(norms > max_norm, max_norm / norms.clamp_min(1e-12), torch.ones_like(norms))
+                    delta.mul_(scale[:, None])
+                active = step_mask
+            inj.delta = None
+            out[b0 : b0 + nb] = delta.detach().float().cpu()
+            for f in range(nb):
+                stats.append({
+                    "loss": float(final_loss[f]),
+                    "nll": float(final_nll[f]),
+                    "steps": int(steps_used[f]),
+                    "norm_ratio": float(delta[f].detach().norm() / init_norm[f]),
+                })
+            if log is not None and (b0 // cfg.batch_facts) % 20 == 0:
+                done_frac = sum(s["nll"] < 0.5 for s in stats) / max(1, len(stats))
+                log(f"  residuals {b0 + nb}/{len(requests)}  mean nll {sum(s['nll'] for s in stats) / len(stats):.3f}"
+                    f"  frac nll<0.5 {done_frac:.3f}")
+    finally:
+        inj.remove()
+    return out, stats
 
 
-class NeuralDBGatedPatch:
-    def __init__(self, mlp: Any, keys: torch.Tensor, residuals: torch.Tensor, gamma: float):
-        self.mlp = mlp
-        self.keys = F.normalize(keys.float(), dim=1)
-        self.residuals = residuals.float()
-        self.gamma = gamma
-        self.handles = []
-        self.last_hits = 0
-
-    def __enter__(self):
-        saved: dict[str, torch.Tensor] = {}
-
-        def fc_hook(_module, _inputs, output):
-            saved["keys"] = self.mlp.act(output.detach()).float()
-
-        def proj_hook(_module, _inputs, output):
-            query = F.normalize(saved["keys"].to(self.keys.device), dim=-1)
-            scores = torch.einsum("bsd,md->bsm", query, self.keys)
-            best_scores, best_idx = scores.max(dim=-1)
-            mask = best_scores > self.gamma
-            self.last_hits += int(mask.sum().detach().cpu())
-            additions = self.residuals[best_idx].to(output.device, dtype=output.dtype)
-            additions = additions * mask.unsqueeze(-1).to(output.dtype)
-            return output + additions
-
-        self.handles = [
-            self.mlp.c_fc.register_forward_hook(fc_hook),
-            self.mlp.c_proj.register_forward_hook(proj_hook),
-        ]
-        return self
-
-    def __exit__(self, exc_type, exc, tb):
-        for handle in self.handles:
-            handle.remove()
-        self.handles = []
-
-
-def build_neuraldb(
-    model: Any,
-    tokenizer: Any,
-    facts: list[dict[str, Any]],
-    config: NeuralDBConfig,
-    device: torch.device,
-) -> tuple[torch.Tensor, torch.Tensor]:
-    keys = []
-    residuals = []
-    model.eval()
-    for fact in facts:
-        keys.append(mean_subject_key(model, tokenizer, fact["subject"], config.layer, config.subject_prefixes, device))
-        residuals.append(
-            optimize_residual(
-                model,
-                tokenizer,
-                fact["subject"],
-                fact["prompt"],
-                fact["target_new"],
-                config.layer,
-                config.subject_prefixes,
-                device,
-                config.residual_steps,
-                config.residual_lr,
-                config.kl_weight,
-            )
-        )
-    return torch.stack(keys), torch.stack(residuals)
+@torch.no_grad()
+def compute_key_stats(model, tok, text_path: str | Path, layer: int, device: torch.device,
+                      n_tokens: int = 100_000, seq_len: int = 128, keep_sample: int = 20_000,
+                      seed: int = 0, max_chars: int = 3_000_000) -> dict[str, Any]:
+    """Uncentered second moment C0 = E[k k^T] (MEMIT 'mom2') and mean of layer keys on generic text."""
+    text = Path(text_path).read_text(encoding="utf-8")[:max_chars]
+    all_ids = ids(tok, text)
+    chunks = [all_ids[i : i + seq_len] for i in range(0, len(all_ids) - seq_len, seq_len)]
+    rng = random.Random(seed)
+    rng.shuffle(chunks)
+    chunks = chunks[: n_tokens // seq_len + 1]
+    cap = _MLPKeyCapture(model, layer)
+    d_ff = model.transformer.h[layer].mlp.c_fc.weight.shape[1]
+    mom2 = torch.zeros(d_ff, d_ff, dtype=torch.float64, device=device)
+    s1 = torch.zeros(d_ff, dtype=torch.float64, device=device)
+    n = 0
+    sample = []
+    gen = torch.Generator().manual_seed(seed)
+    try:
+        for start in range(0, len(chunks), 64):
+            inp = torch.tensor(chunks[start : start + 64], dtype=torch.long, device=device)
+            model.transformer(input_ids=inp, use_cache=False)
+            k = cap.value.reshape(-1, d_ff).double()
+            mom2 += k.T @ k
+            s1 += k.sum(0)
+            n += k.shape[0]
+            pick = torch.randperm(k.shape[0], generator=gen)[: max(1, keep_sample // max(1, len(chunks) // 64))]
+            sample.append(k[pick.to(device)].float().cpu())
+    finally:
+        cap.remove()
+    return {
+        "layer": layer,
+        "n": n,
+        "mom2": (mom2 / n).float().cpu(),
+        "mean": (s1 / n).float().cpu(),
+        "sample": torch.cat(sample)[:keep_sample].half(),
+    }
 
 
-def install_patch(model: Any, layer: int, keys: torch.Tensor, residuals: torch.Tensor, gamma: float, device: torch.device):
-    mlp = _gpt2_mlp(_gpt2_blocks(model)[layer])
-    return NeuralDBGatedPatch(mlp, keys.to(device), residuals.to(device), gamma)
+def neuraldb_module(layer: int, gamma: float, keys_name: str = "keys", values_name: str = "residuals") -> dict:
+    """Eq. (11)-(12) as a kv_memory module: cosine top-1 gate on the FFN key at layer l*."""
+    return {
+        "type": "kv_memory",
+        "layer": int(layer),
+        "query_site": "mlp_key",
+        "keys": keys_name,
+        "values": values_name,
+        "similarity": "cosine",
+        "selection": "top1",
+        "threshold": float(gamma),
+    }

@@ -1,11 +1,5 @@
 #!/bin/bash
-# End-to-end reproduction script. Assumes scripts/download.sh has already
-# populated data/downloads on an internet-enabled node.
-
+# End-to-end reproduction (after scripts/download.sh on an internet node).
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-
-export PYTHONPATH="$(pwd):${PYTHONPATH:-}"
-
-scripts/run.sh
+bash scripts/run.sh

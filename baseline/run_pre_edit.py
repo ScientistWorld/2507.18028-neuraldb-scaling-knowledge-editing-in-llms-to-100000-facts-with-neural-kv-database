@@ -1,46 +1,26 @@
+#!/usr/bin/env python3
+"""Unedited-model baseline: an empty edit artifact for every experiment."""
 from __future__ import annotations
 
 import argparse
-import json
-import os
+import sys
 from pathlib import Path
 
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
-from data.fact_scoring import score_fact
+from data.edit_artifact import write_edit_artifact  # noqa: E402
+
+EXPERIMENTS = ("counterfact_2k", "counterfact_10k")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model-path", default="data/downloads/distilgpt2")
-    parser.add_argument("--facts", default="data/neuraldb/counterfact_mini.json")
-    parser.add_argument("--output-dir", default="outputs/pre_edit_counterfact_mini")
-    parser.add_argument("--experiment", default="counterfact_mini")
-    parser.add_argument("--limit", type=int, default=8)
-    args = parser.parse_args()
-
-    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-    os.environ.setdefault("HF_HUB_OFFLINE", "1")
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    facts = json.loads(Path(args.facts).read_text())[: args.limit]
-    tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(args.model_path, local_files_only=True).to(device)
-    model.eval()
-    scores = [score_fact(model, tokenizer, fact, device) for fact in facts]
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "predictions.json").write_text(
-        json.dumps(
-            {
-                "experiment": args.experiment,
-                "model": "distilgpt2",
-                "method": "pre_edit",
-                "baseline": scores,
-            },
-            indent=2,
-        )
-    )
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--output-root", default=str(ROOT / "outputs/pre_edit"))
+    args = ap.parse_args()
+    for exp in EXPERIMENTS:
+        out = write_edit_artifact(Path(args.output_root) / exp, exp, extra={"method": "pre_edit"})
+        print(out)
 
 
 if __name__ == "__main__":
