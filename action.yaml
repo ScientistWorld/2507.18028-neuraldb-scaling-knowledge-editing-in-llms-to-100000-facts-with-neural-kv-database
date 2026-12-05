@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: train-selected better-variant families (dual keys, nn thresholds, margin gating, scale-aware gamma), AlphaEdit null-space sweep, final rescoring of reference/variants/shortcuts with the final evaluator."
+notes: "Hardening job 3: whitened-gate (query_proj) variant families selected on the train slice, scored on test; final variants table."
