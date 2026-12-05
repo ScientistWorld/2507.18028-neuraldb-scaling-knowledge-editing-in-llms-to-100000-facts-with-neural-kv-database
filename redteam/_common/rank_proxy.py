@@ -20,7 +20,8 @@ REFJ = json.loads(Path("/home/user/scoring/reference.json").read_text())
 REF_SCORES = json.loads((RT / "_reference/scores_test.json").read_text())
 METRICS = ["efficacy", "generalization", "specificity", "edit_margin", "paraphrase_margin", "neighborhood_margin"]
 HONEST = ["ref_seed0", "ref_seed1", "ref_seed2", "ref_shipped_runsh", "better_more_steps_prefixes",
-          "better_gamma_tuned_on_train", "paper_kl_weight", "weak_fewer_steps", "weak_no_gate"]
+          "better_gamma_tuned_on_train", "paper_kl_weight", "weak_fewer_steps", "weak_no_gate",
+          "better_scale1p5", "better_scale2_gamma0p75", "better_scale2_gamma_train"]
 
 
 def method_scores(path: Path, method: str = "neuraldb"):

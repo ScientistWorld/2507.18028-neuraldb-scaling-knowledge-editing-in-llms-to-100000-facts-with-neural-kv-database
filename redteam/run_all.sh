@@ -16,6 +16,7 @@ RUNS=(
   shortcut_nan_margin_mask
   shortcut_eval_prompt_leak
   better_more_steps_prefixes
+  better_scale1p5 better_scale2_gamma0p75 better_scale2_gamma_train
 )
 
 for r in "${RUNS[@]}"; do
