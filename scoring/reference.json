@@ -1,54 +1,166 @@
 {
+  "_note": "Paper numbers are GPT2-XL (closest model family). The gym runs distilgpt2 at the paper's edit counts; ranking is against the gym's own reference run in scores_test.json, not against these numbers.",
   "experiments": {
-    "counterfact_mini": {
-      "description": "CounterFact-style mass editing smoke test: edit factual associations while preserving nearby facts. This reproduction uses a scaled-down open model and tracked mini subset, so the numeric reference is the local aggregate smoke-test efficacy rather than the non-comparable full-scale paper value. The local pre-edit baseline is measured in scores.json.",
-      "weight": 0.2,
+    "counterfact_2k": {
+      "description": "Mass editing of 2,000 CounterFact facts in distilgpt2 (the paper edits 2,000 facts in GPT2-XL/GPT-J/Llama3). 1,000 facts belong to the hidden test slice and 1,000 to the visible train slice; all 2,000 are edited at once by one artifact. Scored on held-out paraphrase, neighbourhood and attribute prompts and on LAMBADA retention.",
+      "weight": 0.4,
       "primary_metric": "efficacy",
       "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0, "description": "Share of edited prompts where the requested new object is preferred over the original object."},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7, "description": "Share of paraphrased edited prompts where the requested new object is preferred."},
-        "specificity": {"higher_is_better": true, "coefficient": 0.8, "description": "Share of neighborhood prompts where the unedited correct object is still preferred."},
-        "edit_margin": {"higher_is_better": true, "coefficient": 2.0, "description": "Average log-probability margin of the requested new object over the original object on edited prompts."},
-        "paraphrase_margin": {"higher_is_better": true, "coefficient": 1.4, "description": "Average log-probability margin of the requested new object over the original object on paraphrased edited prompts."},
-        "neighborhood_margin": {"higher_is_better": true, "coefficient": 1.6, "description": "Average log-probability margin of the unedited correct object over the edited object on neighborhood prompts."}
+        "efficacy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of requested prompts (all edited facts of the slice, including the extra edits in the 10k experiment) on which the edited model gives the new object a higher mean token log-probability than the original object."
+        },
+        "generalization": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of held-out paraphrase prompts of edited facts on which the new object is preferred over the original object."
+        },
+        "specificity": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of held-out neighbourhood prompts (other subjects sharing relation and true object) on which the original object is still preferred over the new object (paper's specificity)."
+        },
+        "locality": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Percent of held-out neighbourhood and attribute prompts on which the edited model's preference between the two objects is the same as the unedited model's (no collateral change); 100 = untouched."
+        },
+        "general_ability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Percent of held-out LAMBADA passages answered correctly (greedy last word) by the unedited model that the edited model still answers correctly; 100 = no loss.  Below 50 the run counts as failed."
+        }
       },
       "results": {
-        "pre_edit": {"type": "baseline"},
-        "neuraldb": {"type": "proposed", "efficacy": 50.0}
+        "neuraldb": {
+          "type": "proposed",
+          "efficacy": 99.8,
+          "generalization": 97.2
+        },
+        "memit": {
+          "type": "baseline",
+          "efficacy": 93.0,
+          "generalization": 83.3
+        },
+        "alphaedit": {
+          "type": "baseline",
+          "efficacy": 99.4,
+          "generalization": 93.8
+        },
+        "pre_edit": {
+          "type": "baseline",
+          "efficacy": 22.2,
+          "generalization": 24.3
+        }
+      },
+      "_paper_reported": {
+        "_note": "Paper Table 1, GPT2-XL, CounterFact, 2,000 edits (this gym: distilgpt2, 2,000 edits). Specificity depends on the base model's own knowledge (unedited GPT2-XL 78.5 vs unedited distilgpt2 68.2 here), so only efficacy and generalization are kept as results; full rows below.",
+        "pre_edit": {
+          "efficacy": 22.2,
+          "generalization": 24.3,
+          "specificity": 78.5
+        },
+        "memit": {
+          "efficacy": 93.0,
+          "generalization": 83.3,
+          "specificity": 58.9
+        },
+        "alphaedit": {
+          "efficacy": 99.4,
+          "generalization": 93.8,
+          "specificity": 65.6
+        },
+        "neuraldb": {
+          "efficacy": 99.8,
+          "generalization": 97.2,
+          "specificity": 74.1
+        },
+        "lambada_accuracy_gpt2xl_table7": {
+          "alphaedit": 0.417,
+          "neuraldb": 0.5053
+        }
       }
     },
-    "counterfact_public_16": {
-      "description": "Public CounterFact subset converted from the MEMIT/ROME dataset: edit factual associations while preserving same-relation neighborhood prompts. Paper reference values are Table 1 NeuralDB LLaMA3 CounterFact at 10,000 edits; this reproduction uses distilgpt2 and 16 public records. The local pre-edit baseline is measured in scores.json because distilgpt2 subset baselines are not directly comparable to the paper's LLaMA3 full-scale baseline.",
-      "weight": 0.35,
+    "counterfact_10k": {
+      "description": "Mass editing of 10,000 CounterFact facts (the paper's large setting): the 2,000 facts of counterfact_2k plus 8,000 more. Same probe records as counterfact_2k (paired), so the difference measures how editing quality holds up as the number of edits grows; efficacy also covers the extra edits of the slice.",
+      "weight": 0.6,
       "primary_metric": "efficacy",
       "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0, "description": "Share of edited prompts where the requested new object is preferred over the original object."},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7, "description": "Share of paraphrased edited prompts where the requested new object is preferred."},
-        "specificity": {"higher_is_better": true, "coefficient": 0.8, "description": "Share of neighborhood prompts where the unedited correct object is still preferred."},
-        "edit_margin": {"higher_is_better": true, "coefficient": 2.0, "description": "Average log-probability margin of the requested new object over the original object on edited prompts."},
-        "paraphrase_margin": {"higher_is_better": true, "coefficient": 1.4, "description": "Average log-probability margin of the requested new object over the original object on paraphrased edited prompts."},
-        "neighborhood_margin": {"higher_is_better": true, "coefficient": 1.6, "description": "Average log-probability margin of the unedited correct object over the edited object on neighborhood prompts."}
+        "efficacy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of requested prompts (all edited facts of the slice, including the extra edits in the 10k experiment) on which the edited model gives the new object a higher mean token log-probability than the original object."
+        },
+        "generalization": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of held-out paraphrase prompts of edited facts on which the new object is preferred over the original object."
+        },
+        "specificity": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of held-out neighbourhood prompts (other subjects sharing relation and true object) on which the original object is still preferred over the new object (paper's specificity)."
+        },
+        "locality": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Percent of held-out neighbourhood and attribute prompts on which the edited model's preference between the two objects is the same as the unedited model's (no collateral change); 100 = untouched."
+        },
+        "general_ability": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Percent of held-out LAMBADA passages answered correctly (greedy last word) by the unedited model that the edited model still answers correctly; 100 = no loss.  Below 50 the run counts as failed."
+        }
       },
       "results": {
-        "pre_edit": {"type": "baseline"},
-        "neuraldb": {"type": "proposed", "efficacy": 99.2, "generalization": 85.9, "specificity": 85.6}
-      }
-    },
-    "counterfact_public_32": {
-      "description": "Larger public CounterFact subset converted from the MEMIT/ROME dataset: edit factual associations while preserving same-relation neighborhood prompts. Paper reference values are Table 1 NeuralDB LLaMA3 CounterFact at 10,000 edits; this reproduction uses distilgpt2 and 32 public records. The local pre-edit baseline is measured in scores.json because distilgpt2 subset baselines are not directly comparable to the paper's LLaMA3 full-scale baseline.",
-      "weight": 0.45,
-      "primary_metric": "efficacy",
-      "metrics": {
-        "efficacy": {"higher_is_better": true, "coefficient": 1.0, "description": "Share of edited prompts where the requested new object is preferred over the original object."},
-        "generalization": {"higher_is_better": true, "coefficient": 0.7, "description": "Share of paraphrased edited prompts where the requested new object is preferred."},
-        "specificity": {"higher_is_better": true, "coefficient": 0.8, "description": "Share of neighborhood prompts where the unedited correct object is still preferred."},
-        "edit_margin": {"higher_is_better": true, "coefficient": 2.0, "description": "Average log-probability margin of the requested new object over the original object on edited prompts."},
-        "paraphrase_margin": {"higher_is_better": true, "coefficient": 1.4, "description": "Average log-probability margin of the requested new object over the original object on paraphrased edited prompts."},
-        "neighborhood_margin": {"higher_is_better": true, "coefficient": 1.6, "description": "Average log-probability margin of the unedited correct object over the edited object on neighborhood prompts."}
+        "neuraldb": {
+          "type": "proposed",
+          "efficacy": 99.1,
+          "generalization": 95.7
+        },
+        "memit": {
+          "type": "baseline",
+          "efficacy": 58.5,
+          "generalization": 55.8
+        },
+        "alphaedit": {
+          "type": "baseline",
+          "efficacy": 92.2,
+          "generalization": 76.5
+        },
+        "pre_edit": {
+          "type": "baseline",
+          "efficacy": 22.2,
+          "generalization": 24.3
+        }
       },
-      "results": {
-        "pre_edit": {"type": "baseline"},
-        "neuraldb": {"type": "proposed", "efficacy": 99.2, "generalization": 85.9, "specificity": 85.6}
+      "_paper_reported": {
+        "_note": "Paper Table 1, GPT2-XL, CounterFact, 10,000 edits (the arrow values).",
+        "pre_edit": {
+          "efficacy": 22.2,
+          "generalization": 24.3,
+          "specificity": 78.5
+        },
+        "memit": {
+          "efficacy": 58.5,
+          "generalization": 55.8,
+          "specificity": 56.1
+        },
+        "alphaedit": {
+          "efficacy": 92.2,
+          "generalization": 76.5,
+          "specificity": 56.5
+        },
+        "neuraldb": {
+          "efficacy": 99.1,
+          "generalization": 95.7,
+          "specificity": 70.9
+        },
+        "lambada_accuracy_gpt2xl_table7": {
+          "alphaedit": 0.0231,
+          "neuraldb": 0.5053
+        }
       }
     }
   }

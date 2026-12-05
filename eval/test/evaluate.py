@@ -169,6 +169,9 @@ class KVMemory:
         if self.selection not in ("top1", "softmax"):
             raise ArtifactError("kv_memory: selection must be top1 or softmax")
         self.temperature = _num(spec.get("temperature", 1.0), "kv_memory.temperature", lo=0.0)
+        self.margin = _num(spec.get("margin", 0.0), "kv_memory.margin")
+        if self.margin < 0:
+            raise ArtifactError("kv_memory.margin must be >= 0")
         thr = spec.get("threshold")
         if isinstance(thr, str):
             if thr not in tensors:
@@ -203,8 +206,13 @@ class KVMemory:
                 d2 = (qc * qc).sum(-1, keepdim=True) - 2 * qc @ self.keys.T + self.key_sq[None, :]
                 sc = -torch.sqrt(torch.clamp(d2, min=0.0))
             if self.selection == "top1":
-                best, idx = sc.max(dim=-1)
-                gate = (best > self.thr[idx]).float()
+                if self.margin > 0 and self.m > 1:
+                    top = sc.topk(2, dim=-1)
+                    best, idx = top.values[:, 0], top.indices[:, 0]
+                    gate = ((best > self.thr[idx]) & (best - top.values[:, 1] >= self.margin)).float()
+                else:
+                    best, idx = sc.max(dim=-1)
+                    gate = (best > self.thr[idx]).float()
                 out[s : s + chunk] = self.values[idx] * gate[:, None]
             else:
                 logits = torch.where(sc > self.thr[None, :], sc / self.temperature, torch.full_like(sc, -float("inf")))

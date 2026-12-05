@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Full hardening run: train-slice selection of NeuralDB layer/gamma and baseline regularisers at 2k edits; reference NeuralDB + pre_edit/MEMIT/AlphaEdit at 2k and 10k edits; seeds, weaker/better variants and shortcuts scored through the new model-scoring train/test evaluators."
+notes: "Hardening job 2: train-selected better-variant families (dual keys, nn thresholds, margin gating, scale-aware gamma), AlphaEdit null-space sweep, final rescoring of reference/variants/shortcuts with the final evaluator."
